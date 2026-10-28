@@ -44,3 +44,17 @@ mtime_ms = 1791470426142
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:955d86de-9f9a-4ec8-8766-9b8fb8c43f4b/e57da817-8ddb-4fb1-9e87-43e364a724c7/bbe94c9d-7106-4499-9a3d-062759ec6058"
 storage_version_token = "1791470437298040"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "17lb-GHNaI6JnBj4yXUIy"
+uri = "file://generated-artifacts/font-bundle/Arabic-Fonts-Requested.zip"
+type = "unspecified"
+title = "تحميل حزمة الخطوط — 48 ملفًا"
+description = "حزمة جزئية تضم 20 اسمًا من أصل 50، بأوزان وأنماط متعددة، مع تقرير عربي بالمصادر وحالة الترخيص لكل اسم. ليست جميع الملفات مرخصة لإعادة النشر."
+logical_id = "73511740-1fce-4b8f-a38e-68802bbd049f"
+content_hash = "sha256:b1ea0c3dbdd1c5fa82845b392790747495321b72573cb364bdf86f9a2f4bb51e"
+size = 3176814
+mtime_ms = 1793145837025
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:955d86de-9f9a-4ec8-8766-9b8fb8c43f4b/73511740-1fce-4b8f-a38e-68802bbd049f/3733d04a-7241-44a6-b6e9-7769fca41211"
+storage_version_token = "1793145845618004"
+content_type = "application/octet-stream"
