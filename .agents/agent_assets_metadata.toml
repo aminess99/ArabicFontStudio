@@ -58,3 +58,17 @@ mtime_ms = 1793145837025
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:955d86de-9f9a-4ec8-8766-9b8fb8c43f4b/73511740-1fce-4b8f-a38e-68802bbd049f/3733d04a-7241-44a6-b6e9-7769fca41211"
 storage_version_token = "1793145845618004"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ogZobq8rP49LV_TDiKxC0"
+uri = "file://generated-artifacts/font-list-2/Arabic-Fonts-List-2.zip"
+type = "unspecified"
+title = "تحميل القائمة الثانية — 60 ملف خط"
+description = "ملف ZIP منفصل يضم 16 من الأسماء العشرين، مع الأوزان والصيغ المتاحة، وتقرير عربي بالمصادر والتراخيص وأسباب عدم إدراج 4 أسماء. الحجم نحو 4.5 ميغابايت."
+logical_id = "ad3f8553-63e0-4060-ad97-de3d1a62da19"
+content_hash = "sha256:62d0434173bf5df674ee9242eace9eae5414ea77f8fe95932921d51491beb280"
+size = 4710860
+mtime_ms = 1794098121400
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:955d86de-9f9a-4ec8-8766-9b8fb8c43f4b/ad3f8553-63e0-4060-ad97-de3d1a62da19/60824294-8bb4-4b9b-988f-3247f7a19685"
+storage_version_token = "1794098125793558"
+content_type = "application/octet-stream"
