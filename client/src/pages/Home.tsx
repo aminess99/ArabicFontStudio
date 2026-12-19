@@ -31,14 +31,19 @@ const TOOL_CARDS = [
   { id: "zakhrafa", href: "/zakhrafa", icon: Sparkles, title: "زخرفة الأسماء", text: "أشكال مزخرفة جاهزة للنسخ في الألعاب ووسائل التواصل." },
 ];
 
+function readPageFromUrl(): number {
+  const raw = new URLSearchParams(window.location.search).get("page");
+  const parsed = raw ? Number.parseInt(raw, 10) : 1;
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+}
+
 export default function Home() {
   // ?q= comes from the header search on other pages.
   const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get("q") ?? "");
-  const [selectedCategory, setSelectedCategory] = useState("الكل");
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [fontSize, setFontSize] = useState(48);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(readPageFromUrl);
   const { toast } = useToast();
 
   const queryParams = new URLSearchParams({ page: String(currentPage), limit: String(FONTS_PER_PAGE) });
@@ -57,8 +62,41 @@ export default function Home() {
   const groupedFonts = useMemo(() => groupFontsByFamily(fonts), [fonts]);
 
   useEffect(() => {
-    setCurrentPage(1);
-  }, [searchQuery, selectedCategory]);
+    const onPopState = () => {
+      setCurrentPage(readPageFromUrl());
+      setSearchQuery(new URLSearchParams(window.location.search).get("q") ?? "");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const syncPageToUrl = (page: number, replace = false) => {
+    const params = new URLSearchParams(window.location.search);
+    if (page > 1) {
+      params.set("page", String(page));
+    } else {
+      params.delete("page");
+    }
+    const qs = params.toString();
+    const nextUrl = qs ? `/?${qs}` : "/";
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history[replace ? "replaceState" : "pushState"](null, "", nextUrl);
+    }
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    syncPageToUrl(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    if (currentPage !== 1) {
+      setCurrentPage(1);
+      syncPageToUrl(1, true);
+    }
+  };
 
   const handleToggleFavorite = (fontId: string) => {
     setFavorites(prev => {
@@ -110,12 +148,13 @@ export default function Home() {
         alternates={[
           { lang: "ar", href: "https://xfontat.com/" },
           { lang: "en", href: "https://xfontat.com/en" },
+          { lang: "fr", href: "https://xfontat.com/fr" },
           { lang: "x-default", href: "https://xfontat.com/" },
         ]}
       />
       <Header 
         searchQuery={searchQuery} 
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
         previewText={previewText}
         onPreviewTextChange={setPreviewText}
         fontSize={fontSize}
@@ -123,14 +162,8 @@ export default function Home() {
       />
       <CategoryFilter
         categories={KNOWN_CATEGORIES}
-        selectedCategory={selectedCategory}
-        onCategoryChange={(cat) => {
-          if (cat === "الكل") {
-            setSelectedCategory(cat);
-          } else {
-            window.location.href = `/fonts/${getCategorySlug(cat)}`;
-          }
-        }}
+        selectedCategory="الكل"
+        getCategoryHref={(cat) => (cat === "الكل" ? "/" : `/fonts/${getCategorySlug(cat)}`)}
       />
 
       <section className="container mx-auto px-3 md:px-4 pt-6 pb-2">
@@ -212,7 +245,7 @@ export default function Home() {
               <Pagination
                 currentPage={currentPage}
                 totalPages={totalPages}
-                onPageChange={setCurrentPage}
+                onPageChange={handlePageChange}
               />
             )}
           </>

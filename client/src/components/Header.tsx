@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Search, Type } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,8 @@ const NAV_LINKS = [
   { href: "/blog", label: "المدونة", testId: "blog" },
 ];
 
+const ARABIC_ONLY_PATHS = new Set(["/zakhrafa", "/arabic-text-to-image"]);
+
 function isActive(location: string, href: string) {
   return href === "/" ? location === "/" : location === href || location.startsWith(`${href}/`);
 }
@@ -34,10 +36,33 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
   const [location, navigate] = useLocation();
   const [localQuery, setLocalQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const englishPath = location === "/" ? "/en" : `/en${location}`;
-  const frenchPath = location === "/" ? "/fr" : `/fr${location}`;
+  const [previewCollapsed, setPreviewCollapsed] = useState(false);
+  const previewFocusedRef = useRef(false);
+  const lastScrollYRef = useRef(0);
+  const isArabicOnly = ARABIC_ONLY_PATHS.has(location);
+  const englishPath = location === "/" || isArabicOnly ? "/en" : `/en${location}`;
+  const frenchPath = location === "/" || isArabicOnly ? "/fr" : `/fr${location}`;
   const query = onSearchChange ? searchQuery ?? "" : localQuery;
   const showPreview = Boolean(onPreviewTextChange);
+
+  useEffect(() => {
+    if (!showPreview) return;
+    const handleScroll = () => {
+      if (previewFocusedRef.current) return;
+      const currentY = window.scrollY;
+      const delta = currentY - lastScrollYRef.current;
+      if (currentY < 72) {
+        setPreviewCollapsed(false);
+      } else if (delta > 12) {
+        setPreviewCollapsed(true);
+      } else if (delta < -12) {
+        setPreviewCollapsed(false);
+      }
+      lastScrollYRef.current = currentY;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [showPreview]);
 
   const submitSearch = (event: React.FormEvent) => {
     event.preventDefault();
@@ -129,7 +154,11 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
       </div>
 
       {showPreview && (
-        <div className="bg-muted/30">
+        <div
+          className={`bg-muted/30 overflow-hidden transition-all duration-200 md:max-h-40 md:opacity-100 ${
+            previewCollapsed ? "max-h-0 opacity-0 pointer-events-none md:pointer-events-auto" : "max-h-40 opacity-100"
+          }`}
+        >
           <div className="container mx-auto px-3 md:px-4 py-2 md:py-3">
             <div className="space-y-3 md:space-y-0 md:flex md:items-center md:gap-3">
               <div className="flex-1 min-w-0 md:min-w-[200px]">
@@ -140,6 +169,13 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
                   placeholder="اكتب نصاً لمعاينته بكل الخطوط..."
                   value={previewText ?? ""}
                   onChange={(e) => onPreviewTextChange?.(e.target.value)}
+                  onFocus={() => {
+                    previewFocusedRef.current = true;
+                    setPreviewCollapsed(false);
+                  }}
+                  onBlur={() => {
+                    previewFocusedRef.current = false;
+                  }}
                   data-testid="input-preview-text"
                   className="h-10 bg-background text-sm md:text-base"
                 />

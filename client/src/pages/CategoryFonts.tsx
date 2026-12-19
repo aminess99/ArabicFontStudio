@@ -171,6 +171,7 @@ export default function CategoryFonts() {
         alternates={[
           { lang: "ar", href: `https://xfontat.com/fonts/${categorySlug}` },
           { lang: "en", href: `https://xfontat.com/en/fonts/${categorySlug}` },
+          { lang: "fr", href: `https://xfontat.com/fr/fonts/${categorySlug}` },
           { lang: "x-default", href: `https://xfontat.com/fonts/${categorySlug}` },
         ]}
       />
@@ -193,13 +194,7 @@ export default function CategoryFonts() {
       <CategoryFilter
         categories={categories}
         selectedCategory={arabicCategory}
-        onCategoryChange={(cat) => {
-          if (cat === "الكل") {
-            window.location.href = "/";
-          } else {
-            window.location.href = `/fonts/${getCategorySlug(cat)}`;
-          }
-        }}
+        getCategoryHref={(cat) => (cat === "الكل" ? "/" : `/fonts/${getCategorySlug(cat)}`)}
       />
 
       <main className="flex-1 container mx-auto px-3 md:px-4 py-4 md:py-6">
