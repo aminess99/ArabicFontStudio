@@ -704,19 +704,6 @@ function resolveUtilityPage(locale: Locale, pagePath: string, fonts: Font[]): Se
   const tool = [zakhrafaPage, textToImagePage].find((item) => item.path === pagePath);
   // The tool pages exist only in Arabic.
   if (tool) return locale === "ar" ? resolveToolPage(tool) : null;
-  if (pagePath === "/youtube-thumbnail-maker") {
-    const title = locale === "fr" ? "Créateur de miniatures YouTube | xfontat" : locale === "en" ? "YouTube Thumbnail Maker | xfontat" : "منشئ صور يوتيوب المصغرة | xfontat";
-    const description = locale === "fr" ? "Créez des miniatures YouTube et prévisualisez des titres en arabe." : locale === "en" ? "Create YouTube thumbnails and preview Arabic titles in the intended layout." : "أنشئ صوراً مصغرة لليوتيوب وعاين العناوين العربية ضمن التصميم.";
-    return {
-      locale,
-      path: pathForLocale(locale, pagePath),
-      title,
-      description,
-      heading: title.replace(" | xfontat", ""),
-      bodyHtml: `<p>${escapeHtml(description)}</p><p><a href="${escapeHtml(pathForLocale(locale, "/"))}">${escapeHtml(locale === "fr" ? "Parcourir les polices arabes" : locale === "en" ? "Browse Arabic fonts" : "تصفح الخطوط العربية")}</a></p>`,
-      alternates: pageAlternates(pagePath),
-    };
-  }
   return null;
 }
 
@@ -971,10 +958,6 @@ async function renderDynamicSitemap(res: Response): Promise<void> {
   for (const tool of [zakhrafaPage, textToImagePage]) {
     add(tool.path, sourceLastmod("client/src/lib/toolPages.ts"));
   }
-  const thumbnailLastmod = sourceLastmod("client/src/pages/YouTubeThumbnailStudio.tsx");
-  add("/youtube-thumbnail-maker", thumbnailLastmod);
-  add("/en/youtube-thumbnail-maker", thumbnailLastmod);
-  add("/fr/youtube-thumbnail-maker", thumbnailLastmod);
 
   const staticPagePaths = [
     { path: "/about", source: "client/src/pages/About.tsx" },
@@ -1018,7 +1001,6 @@ async function renderLlmsTxt(res: Response): Promise<void> {
     "",
     "## Free tools",
     ...tools,
-    `- [منشئ صور يوتيوب المصغرة](${SITE_ORIGIN}/youtube-thumbnail-maker): AI YouTube thumbnail maker with Arabic titles.`,
     "",
     "## Guides",
     ...guides,

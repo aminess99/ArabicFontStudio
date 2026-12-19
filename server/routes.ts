@@ -6,7 +6,6 @@ import { getGeneratedPosts } from "./blogGenerator";
 import { blogPosts as staticBlogPosts } from "../client/src/lib/blogData";
 import { collections } from "../client/src/lib/collectionsData";
 import { getBlogInternalLinks } from "../client/src/lib/blogInternalLinks";
-import { registerThumbnailRoutes } from "./thumbnailGenerator";
 import { registerSeoHtmlRoute } from "./seoHtml";
 import { categoryContent } from "../client/src/lib/arabicCategoryContent";
 import { generateLegacyFontSlug } from "../client/src/lib/slugify";
@@ -240,10 +239,8 @@ const KNOWN_ROUTE_PATTERNS = [
   /^\/fr\/fonts\/[^/]+$/,
   /^\/(?:en|fr)\/(?:font|collection|blog)\/[^/]+$/,
   /^\/(?:en|fr)\/(?:blog|design-fonts|about|contact|privacy|terms)\/?$/,
-  /^\/(?:en|fr)\/youtube-thumbnail-maker\/?$/,
   /^\/design-fonts$/,
   /^\/blog$/,
-  /^\/youtube-thumbnail-maker$/,
   /^\/zakhrafa$/,
   /^\/arabic-text-to-image$/,
   /^\/about$/,
@@ -265,7 +262,6 @@ function isKnownRoute(path: string): boolean {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   registerSeoHtmlRoute(app);
-  registerThumbnailRoutes(app);
 
   // Dynamic rendering for search engine bots
 
@@ -571,60 +567,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
     ];
     res.send(botHTML(title, desc, canonical, 'خطوط عربية للتصميم الحديث', body, jsonLd));
-  });
-
-  app.get("/youtube-thumbnail-maker", (req, res, next) => {
-    if (!isBot(req.headers['user-agent'] || '')) return next();
-
-    const canonical = 'https://xfontat.com/youtube-thumbnail-maker';
-    const title = 'منشئ الصور المصغرة لليوتيوب بالذكاء الاصطناعي | xfontat';
-    const desc = 'أنشئ صوراً مصغرة احترافية لليوتيوب بالذكاء الاصطناعي مع دعم النص العربي واتجاه RTL، بمقاس 1280×720 ومعاينة جاهزة للنشر.';
-    const body = `
-<p>${desc}</p>
-<h2>كيف يعمل منشئ الصور المصغرة؟</h2>
-<p>اكتب فكرة الفيديو أو عنوانه، اختر أسلوباً بصرياً مناسباً، وأضف صورة شخصية أو منتجاً عند الحاجة، ثم أنشئ صورة مصغرة مخصصة لليوتيوب.</p>
-<h2>مميزات الأداة</h2>
-<ul>
-<li>دعم العناوين العربية واتجاه الكتابة من اليمين إلى اليسار.</li>
-<li>إنشاء الصور بمقاس 1280×720 المناسب ليوتيوب.</li>
-<li>رفع صورة شخصية أو منتج بصيغ PNG وJPG وWebP.</li>
-<li>اختيار أساليب بصرية متنوعة دون نسخ هوية صناع محتوى آخرين.</li>
-</ul>
-<p><a href="${canonical}">ابدأ إنشاء صورة مصغرة الآن</a></p>`;
-    const jsonLd = [
-      {
-        "@type": "WebApplication",
-        "name": "منشئ الصور المصغرة لليوتيوب",
-        "alternateName": "AI YouTube Thumbnail Maker",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "url": canonical,
-        "description": desc,
-        "inLanguage": "ar",
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ما المقاس المناسب لصورة Thumbnail في يوتيوب؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "المقاس المستخدم هو 1280×720 بنسبة 16:9، وهو مناسب لعرض الصور المصغرة على يوتيوب."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل يدعم منشئ الصور المصغرة الكتابة العربية؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم، يدعم العناوين العربية واتجاه الكتابة من اليمين إلى اليسار مع الحفاظ على النص الذي تدخله."
-            }
-          }
-        ]
-      }
-    ];
-    res.send(botHTML(title, desc, canonical, 'منشئ الصور المصغرة لليوتيوب بالذكاء الاصطناعي', body, jsonLd));
   });
 
   app.get("/collection/:slug", async (req, res, next) => {
@@ -1501,33 +1443,6 @@ ${articlesSection}
           { lang: "en", href: "https://xfontat.com/en/design-fonts" },
           { lang: "fr", href: "https://xfontat.com/fr/design-fonts" },
           { lang: "ar", href: "https://xfontat.com/design-fonts" },
-        ],
-      }));
-    }
-    if (page === "youtube-thumbnail-maker") {
-      const content = isFrench
-        ? {
-            title: "Créateur de miniatures YouTube par IA | xfontat",
-            description: "Créez une miniature 1280×720 à partir d’une idée, avec un titre arabe lisible et une composition liée au sujet.",
-            heading: "Créateur de miniatures YouTube pour vidéos en arabe",
-            features: ["Texte arabe de droite à gauche", "Styles visuels au choix", "Import d’une personne ou d’un produit"],
-          }
-        : {
-            title: "AI YouTube Thumbnail Maker for Arabic | xfontat",
-            description: "Create a 1280×720 thumbnail from a video idea, with a clear Arabic title and a composition tied to the topic.",
-            heading: "YouTube thumbnail maker for Arabic videos",
-            features: ["Arabic right-to-left text", "Selectable visual styles", "Upload a person or product image"],
-          };
-      const body = `<p>${content.description}</p><ul>${content.features.map((feature) => `<li>${feature}</li>`).join("")}</ul>`;
-      return res.send(botHTML(content.title, content.description, canonical, content.heading, body, {
-        "@type": "WebApplication", "name": content.title, "url": canonical, "inLanguage": locale,
-        "applicationCategory": "MultimediaApplication", "operatingSystem": "Web",
-      }, undefined, {
-        lang: locale,
-        alternates: [
-          { lang: "en", href: "https://xfontat.com/en/youtube-thumbnail-maker" },
-          { lang: "fr", href: "https://xfontat.com/fr/youtube-thumbnail-maker" },
-          { lang: "ar", href: "https://xfontat.com/youtube-thumbnail-maker" },
         ],
       }));
     }

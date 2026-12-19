@@ -27,9 +27,6 @@ const ArabicTextToImage = lazy(() => import("@/pages/ArabicTextToImage"));
 const PurpleLogoPreview = lazy(() =>
   import("@/pages/AIStudioPreview").then((m) => ({ default: m.PurpleLogoPreview })),
 );
-const YouTubeThumbnailPreview = lazy(() =>
-  import("@/pages/AIStudioPreview").then((m) => ({ default: m.YouTubeThumbnailPreview })),
-);
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -45,15 +42,6 @@ function Router() {
     typeof window !== "undefined" ? window.location.pathname : "";
 
   if (import.meta.env.DEV) {
-    if (previewPath === "/__preview/youtube-thumbnail-maker") {
-      return (
-        <Suspense fallback={null}>
-          <ScrollToTop />
-          <YouTubeThumbnailPreview />
-        </Suspense>
-      );
-    }
-
     if (previewPath === "/__preview/logo-maker") {
       return (
         <Suspense fallback={null}>
@@ -91,10 +79,7 @@ function Router() {
         <Route path="/fr/privacy" component={LocalizedContentPage} />
         <Route path="/en/terms" component={LocalizedContentPage} />
         <Route path="/fr/terms" component={LocalizedContentPage} />
-        <Route path="/en/youtube-thumbnail-maker" component={YouTubeThumbnailPreview} />
-        <Route path="/fr/youtube-thumbnail-maker" component={YouTubeThumbnailPreview} />
         <Route path="/" component={Home} />
-        <Route path="/youtube-thumbnail-maker" component={YouTubeThumbnailPreview} />
         <Route path="/zakhrafa" component={Zakhrafa} />
         <Route path="/arabic-text-to-image" component={ArabicTextToImage} />
         <Route path="/design-fonts" component={DesignFonts} />

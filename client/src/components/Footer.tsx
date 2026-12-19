@@ -66,11 +66,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/youtube-thumbnail-maker" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-thumbnail">
-                  صانع صور يوتيوب المصغرة
-                </Link>
-              </li>
-              <li>
                 <Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-about">
                   من نحن
                 </Link>
