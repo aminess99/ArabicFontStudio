@@ -15,6 +15,7 @@ import {
 import { collections } from "../client/src/lib/collectionsData";
 import { blogPosts as staticBlogPosts } from "../client/src/lib/blogData";
 import { fullBlogTranslations, localizedBlogPosts } from "../client/src/lib/blogTranslations";
+import { getBlogInternalLinks } from "../client/src/lib/blogInternalLinks";
 import { generateLegacyFontSlug } from "../client/src/lib/slugify";
 import { categoryContent, categoryDescriptions, categoryUseCases } from "../client/src/lib/arabicCategoryContent";
 import { getLocalizedFontPageContent } from "../client/src/lib/localizedFontDetails";
@@ -645,6 +646,47 @@ function renderMarkdownLite(markdown: string): string {
   return blocks.join("");
 }
 
+function renderBlogRelatedLinks(post: BlogPost, locale: Locale, fonts: Font[]): string {
+  const related = getBlogInternalLinks(post, false);
+  const categoryLinks = related.categories.map((link) => {
+    const name = categoryLabel(locale, link.slug);
+    const label = locale === "ar"
+      ? `خطوط ${name}`
+      : locale === "fr"
+        ? (name.toLowerCase().includes("police") ? name : `Polices arabes ${name}`)
+        : (name.toLowerCase().includes("font") ? name : `Arabic ${name} fonts`);
+    return `<li><a href="${escapeHtml(getCategoryPath(locale, link.slug))}">${escapeHtml(label)}</a></li>`;
+  });
+  const collectionLinks = related.collections.map((collection) => {
+    const localized = locale === "ar" ? null : localizedCollections[locale][collection.slug];
+    const label = locale === "ar"
+      ? collection.titleArabic
+      : localized?.title || collection.title;
+    return `<li><a href="${escapeHtml(pathForLocale(locale, `/collection/${collection.slug}`))}">${escapeHtml(label)}</a></li>`;
+  });
+  const relatedCategories = new Set(related.categories.map((link) => link.category));
+  const fontLinks = fonts
+    .filter((font) => relatedCategories.has(font.category) && !font.duplicateOf)
+    .slice(0, 4)
+    .map((font) => {
+      const label = locale === "ar"
+        ? `تفاصيل خط ${font.nameArabic}`
+        : locale === "fr"
+          ? `Fiche de la police ${font.name}`
+          : `View ${font.name} font details`;
+      return `<li><a href="${escapeHtml(getFontPath(locale, font))}">${escapeHtml(label)}</a></li>`;
+    });
+
+  const links = [...categoryLinks, ...collectionLinks, ...fontLinks];
+  if (links.length === 0) return "";
+  const heading = locale === "ar"
+    ? "خطوط ومجموعات مرتبطة بموضوع المقال"
+    : locale === "fr"
+      ? "Polices et collections liées à cet article"
+      : "Related Arabic fonts and collections";
+  return `<aside aria-labelledby="related-fonts-heading"><h2 id="related-fonts-heading">${escapeHtml(heading)}</h2><ul>${links.join("")}</ul></aside>`;
+}
+
 function resolveBlogIndex(locale: Locale, posts: BlogPost[]): SeoPage {
   const translatedPosts = locale === "ar"
     ? posts.map((post) => ({ ...post, label: post.title, excerpt: post.excerpt || "" }))
@@ -735,9 +777,10 @@ function articleJsonLd(post: BlogPost, locale: Locale, headline: string, descrip
   ];
 }
 
-function resolveBlogArticle(locale: Locale, slug: string, posts: BlogPost[]): SeoPage | null {
+function resolveBlogArticle(locale: Locale, slug: string, posts: BlogPost[], fonts: Font[]): SeoPage | null {
   const post = posts.find((item) => item.slug === slug);
   if (!post) return null;
+  const relatedLinks = renderBlogRelatedLinks(post, locale, fonts);
   if (locale === "ar") {
     const title = post.title;
     const description = post.excerpt || title;
@@ -747,7 +790,7 @@ function resolveBlogArticle(locale: Locale, slug: string, posts: BlogPost[]): Se
       title: `${title} | xfontat`,
       description,
       heading: title,
-      bodyHtml: `${renderMarkdownLite(post.content || description)}<p><a href="/blog">جميع المقالات</a></p>`,
+      bodyHtml: `${renderMarkdownLite(post.content || description)}${relatedLinks}<p><a href="/blog">جميع المقالات</a></p>`,
       alternates: pageAlternates(`/blog/${slug}`),
       jsonLd: articleJsonLd(post, "ar", title, description, `/blog/${slug}`),
     };
@@ -775,7 +818,7 @@ function resolveBlogArticle(locale: Locale, slug: string, posts: BlogPost[]): Se
     title: `${translation.title} | xfontat`,
     description: translation.excerpt || translation.title,
     heading: translation.title,
-    bodyHtml: `${renderMarkdownLite(translation.content)}<p><a href="${escapeHtml(pathForLocale(locale, "/blog"))}">${escapeHtml(locale === "fr" ? "Tous les articles" : "All articles")}</a></p>`,
+    bodyHtml: `${renderMarkdownLite(translation.content)}${relatedLinks}<p><a href="${escapeHtml(pathForLocale(locale, "/blog"))}">${escapeHtml(locale === "fr" ? "Tous les articles" : "All articles")}</a></p>`,
     alternates: pageAlternates(`/blog/${slug}`),
     jsonLd: articleJsonLd(post, locale, translation.title, translation.excerpt || translation.title, pathForLocale(locale, `/blog/${slug}`)),
   };
@@ -890,7 +933,7 @@ async function resolvePage(pathname: string): Promise<SeoPage | null> {
 
   if (pagePath === "/blog") return resolveBlogIndex(locale, posts);
   const blogMatch = /^\/blog\/([^/]+)$/.exec(pagePath);
-  if (blogMatch) return resolveBlogArticle(locale, decodeURIComponent(blogMatch[1]), posts);
+  if (blogMatch) return resolveBlogArticle(locale, decodeURIComponent(blogMatch[1]), posts, fonts);
 
   if (["/about", "/contact", "/privacy", "/terms"].includes(pagePath)) {
     return resolveStaticPage(locale, pagePath.slice(1) as "about" | "contact" | "privacy" | "terms");

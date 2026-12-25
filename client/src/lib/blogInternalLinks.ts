@@ -37,7 +37,7 @@ export function getBlogInternalLinks(post: {
   excerpt?: string;
   content?: string;
   keywords?: string[];
-}): BlogInternalLinks {
+}, includeFallbacks = true): BlogInternalLinks {
   const text = [
     post.title,
     post.excerpt || "",
@@ -61,7 +61,9 @@ export function getBlogInternalLinks(post: {
 
   const categories = scoredCategories.length > 0
     ? scoredCategories
-    : [{ category: "تصميم", slug: "tasmeem", label: "خطوط تصميم عربية" }];
+    : includeFallbacks
+      ? [{ category: "تصميم", slug: "tasmeem", label: "خطوط تصميم عربية" }]
+      : [];
 
   const relevantCategoryNames = new Set(categories.map(item => item.category));
   const matchingCollections = collections
@@ -86,6 +88,8 @@ export function getBlogInternalLinks(post: {
     categories,
     collections: matchingCollections.length > 0
       ? matchingCollections
-      : collections.filter(collection => collection.slug === "khotot-bidoon-hoqooq"),
+      : includeFallbacks
+        ? collections.filter(collection => collection.slug === "khotot-bidoon-hoqooq")
+        : [],
   };
 }
