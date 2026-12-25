@@ -53,6 +53,50 @@ function breadcrumbNode(items: Array<[string, string]>): object {
   };
 }
 
+function collectionPageNode(params: {
+  name: string;
+  description: string;
+  path: string;
+  locale: Locale;
+  numberOfItems: number;
+}): object {
+  return {
+    "@type": "CollectionPage",
+    name: params.name,
+    description: params.description,
+    url: `${SITE_ORIGIN}${params.path}`,
+    inLanguage: params.locale,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "xfontat",
+      url: SITE_ORIGIN,
+    },
+    numberOfItems: params.numberOfItems,
+  };
+}
+
+function fontItemListNode(name: string, fonts: Font[], locale: Locale, limit = 20): object {
+  const visibleFonts = fonts.slice(0, limit);
+  return {
+    "@type": "ItemList",
+    name,
+    numberOfItems: visibleFonts.length,
+    itemListElement: visibleFonts.map((font, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: font.nameArabic,
+        alternateName: font.name,
+        url: `${SITE_ORIGIN}${getFontPath(locale, {
+          ...font,
+          slug: font.duplicateOf || font.slug,
+        })}`,
+      },
+    })),
+  };
+}
+
 function faqNode(faqs: Array<{ question: string; answer: string }>): object {
   return {
     "@type": "FAQPage",
@@ -238,6 +282,24 @@ function resolveHome(locale: Locale, fonts: Font[]): SeoPage {
     heading: copy.heading,
     bodyHtml,
     alternates: pageAlternates("/"),
+    jsonLd: [
+      collectionPageNode({
+        name: locale === "ar"
+          ? "xfontat - مكتبة الخطوط العربية"
+          : locale === "fr"
+            ? "xfontat - Bibliothèque de polices arabes"
+            : "xfontat - Arabic Font Library",
+        description: copy.description,
+        path: pathForLocale(locale, "/"),
+        locale,
+        numberOfItems: fonts.length,
+      }),
+      fontItemListNode(
+        locale === "fr" ? "Polices arabes à découvrir" : locale === "en" ? "Arabic fonts to explore" : "خطوط مقترحة للتصفح",
+        featuredFonts,
+        locale,
+      ),
+    ],
   };
 }
 
@@ -294,7 +356,9 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
   const localized = locale === "ar" ? null : localizedCollections[locale][slug];
   const availableTranslation = locale === "ar" || Boolean(localized);
   const title = localized?.title || collection.title;
-  const description = localized?.description || collection.description;
+  const description = locale === "ar"
+    ? `${collection.description} تختلف صيغ الملفات وشروط استخدامها؛ راجع صفحة كل خط.`
+    : localized?.description || collection.description;
   const collectionFonts = fonts.filter((font) => collection.categories.includes(font.category));
   const bodyIntro = locale === "ar" ? collection.longDescription : localized?.description || description;
   const categoryLinks = collection.categories.map((categoryName) => {
@@ -302,15 +366,46 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
     if (!category) return "";
     return `<li><a href="${escapeHtml(getCategoryPath(locale, category.slug))}">${escapeHtml(categoryLabel(locale, category.slug))}</a></li>`;
   }).join("");
+  const localeHome = locale === "fr" ? "Accueil" : locale === "en" ? "Home" : "الرئيسية";
+  const collectionPath = pathForLocale(locale, `/collection/${slug}`);
+  const collectionSchemas = availableTranslation
+    ? [
+        breadcrumbNode([
+          [localeHome, pathForLocale(locale, "/")],
+          [collection.titleArabic, collectionPath],
+        ]),
+        {
+          ...collectionPageNode({
+            name: collection.title,
+            description,
+            path: collectionPath,
+            locale,
+            numberOfItems: collectionFonts.length,
+          }),
+          keywords: collection.keywords.join(", "),
+        },
+        fontItemListNode(
+          collection.titleArabic,
+          collectionFonts,
+          locale,
+          collectionFonts.length,
+        ),
+        ...(locale === "ar" && collection.faqs.length ? [faqNode(collection.faqs)] : []),
+      ]
+    : undefined;
+  const collectionFaqs = locale === "ar"
+    ? faqHtml(`أسئلة شائعة عن ${collection.titleArabic}`, collection.faqs)
+    : "";
   return {
     locale,
-    path: pathForLocale(locale, `/collection/${slug}`),
+    path: collectionPath,
     title: `${title} | xfontat`,
     description,
     heading: title,
-    bodyHtml: `<p>${escapeHtml(bodyIntro)}</p><section><h2>${escapeHtml(locale === "fr" ? "Styles associés" : locale === "en" ? "Related styles" : "التصنيفات المرتبطة")}</h2><ul>${categoryLinks}</ul></section><section><h2>${escapeHtml(locale === "fr" ? "Fichiers de police de la collection" : locale === "en" ? "Font files in this collection" : "ملفات الخطوط في المجموعة")}</h2>${fontLinkList(collectionFonts, locale)}</section>`,
+    bodyHtml: `<p>${escapeHtml(bodyIntro)}</p><section><h2>${escapeHtml(locale === "fr" ? "Styles associés" : locale === "en" ? "Related styles" : "التصنيفات المرتبطة")}</h2><ul>${categoryLinks}</ul></section><section><h2>${escapeHtml(locale === "fr" ? "Fichiers de police de la collection" : locale === "en" ? "Font files in this collection" : "ملفات الخطوط في المجموعة")}</h2>${fontLinkList(collectionFonts, locale)}</section>${collectionFaqs}`,
     noindex: !availableTranslation,
     alternates: pageAlternates(`/collection/${slug}`),
+    jsonLd: collectionSchemas,
   };
 }
 
@@ -557,6 +652,9 @@ function resolveBlogIndex(locale: Locale, posts: BlogPost[]): SeoPage {
       const translation = translatedBlogPost(post.slug, locale);
       return translation ? [{ ...post, label: translation.title, excerpt: translation.excerpt }] : [];
     });
+  translatedPosts.sort((a, b) =>
+    new Date(b.dateISO || "2025-01-01").getTime() - new Date(a.dateISO || "2025-01-01").getTime()
+  );
   const heading = locale === "fr" ? "Articles sur les polices arabes" : locale === "en" ? "Arabic font articles" : "مقالات عن الخطوط العربية";
   const title = locale === "fr" ? "Blog sur les polices arabes | xfontat" : locale === "en" ? "Arabic Font Blog | xfontat" : "مدونة الخطوط العربية | xfontat";
   const description = locale === "fr"
@@ -567,14 +665,49 @@ function resolveBlogIndex(locale: Locale, posts: BlogPost[]): SeoPage {
   const list = translatedPosts.map((post) =>
     `<li><a href="${escapeHtml(pathForLocale(locale, `/blog/${post.slug}`))}">${escapeHtml(post.label)}</a><p>${escapeHtml(post.excerpt)}</p></li>`
   ).join("");
+  const blogPath = pathForLocale(locale, "/blog");
+  const homeLabel = locale === "fr" ? "Accueil" : locale === "en" ? "Home" : "الرئيسية";
+  const blogLabel = locale === "fr" || locale === "en" ? "Blog" : "المدونة";
   return {
     locale,
-    path: pathForLocale(locale, "/blog"),
+    path: blogPath,
     title,
     description,
     heading,
     bodyHtml: `<p>${escapeHtml(description)}</p><ul>${list}</ul>`,
     alternates: pageAlternates("/blog"),
+    jsonLd: [
+      breadcrumbNode([
+        [homeLabel, pathForLocale(locale, "/")],
+        [blogLabel, blogPath],
+      ]),
+      collectionPageNode({
+        name: heading,
+        description,
+        path: blogPath,
+        locale,
+        numberOfItems: translatedPosts.length,
+      }),
+      {
+        "@type": "ItemList",
+        name: heading,
+        numberOfItems: translatedPosts.length,
+        itemListElement: translatedPosts.map((post, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Article",
+            headline: post.label,
+            ...(post.excerpt ? { description: post.excerpt } : {}),
+            url: `${SITE_ORIGIN}${pathForLocale(locale, `/blog/${post.slug}`)}`,
+            ...(post.dateISO ? { datePublished: post.dateISO } : {}),
+            ...(post.dateModified || post.dateISO
+              ? { dateModified: post.dateModified || post.dateISO }
+              : {}),
+          },
+        })),
+      },
+    ],
   };
 }
 
@@ -691,14 +824,35 @@ function resolveUtilityPage(locale: Locale, pagePath: string, fonts: Font[]): Se
     const title = locale === "fr" ? "Polices arabes pour le design | xfontat" : locale === "en" ? "Arabic Design Fonts | xfontat" : "خطوط عربية للتصميم | xfontat";
     const description = locale === "fr" ? "Parcourez les fichiers de polices arabes classés pour les projets de design." : locale === "en" ? "Browse Arabic font files grouped for design projects and review each file’s format and license." : "تصفح الخطوط العربية المناسبة لمشاريع التصميم وراجع صيغة كل ملف وترخيصه.";
     const designFonts = fonts.filter((font) => ["تصميم", "فوتوشوب"].includes(font.category));
+    const designPagePath = pathForLocale(locale, pagePath);
+    const schemaName = locale === "ar"
+      ? "خطوط التصميم العربية الاحترافية | xfontat"
+      : title;
+    const schemaDescription = locale === "ar"
+      ? "مجموعة من خطوط التصميم الاحترافية للاستخدام في المشاريع الإبداعية"
+      : description;
     return {
       locale,
-      path: pathForLocale(locale, pagePath),
+      path: designPagePath,
       title,
       description,
       heading: locale === "fr" ? "Polices arabes pour le design" : locale === "en" ? "Arabic design fonts" : "خطوط عربية للتصميم",
       bodyHtml: `<p>${escapeHtml(description)}</p>${fontLinkList(designFonts, locale)}`,
       alternates: pageAlternates(pagePath),
+      jsonLd: [
+        collectionPageNode({
+          name: schemaName,
+          description: schemaDescription,
+          path: designPagePath,
+          locale,
+          numberOfItems: designFonts.length,
+        }),
+        fontItemListNode(
+          locale === "fr" ? "Polices arabes pour le design" : locale === "en" ? "Arabic design fonts" : "خطوط التصميم العربية",
+          designFonts,
+          locale,
+        ),
+      ],
     };
   }
   const tool = [zakhrafaPage, textToImagePage].find((item) => item.path === pagePath);
