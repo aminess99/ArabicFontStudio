@@ -23,7 +23,7 @@
   --sidebar-foreground: 0 0% 0%;
   --sidebar-border: 0 0% 85%;
   --sidebar-primary: 9 75% 61%;
-  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-primary-foreground: 0 0% 0%;
   --sidebar-accent: 0 0% 92%;
   --sidebar-accent-foreground: 0 0% 0%;
   --sidebar-ring: 9 75% 61%;
@@ -33,7 +33,7 @@
   --popover-border: 0 0% 85%;
 
   --primary: 9 75% 61%;
-  --primary-foreground: 0 0% 100%;
+  --primary-foreground: 0 0% 0%;
 
   --secondary: 0 0% 92%;
   --secondary-foreground: 0 0% 0%;
@@ -114,7 +114,7 @@
   --sidebar-foreground: 45 25% 85%;
   --sidebar-border: 20 14% 15%;
   --sidebar-primary: 9 75% 61%;
-  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-primary-foreground: 0 0% 0%;
   --sidebar-accent: 25 45% 20%;
   --sidebar-accent-foreground: 45 25% 85%;
   --sidebar-ring: 9 75% 61%;
@@ -124,7 +124,7 @@
   --popover-border: 220 15% 22%;
 
   --primary: 9 75% 61%;
-  --primary-foreground: 0 0% 100%;
+  --primary-foreground: 0 0% 0%;
 
   --secondary: 30 15% 52%;
   --secondary-foreground: 0 0% 100%;

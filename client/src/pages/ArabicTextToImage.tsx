@@ -167,8 +167,8 @@ export default function ArabicTextToImage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2">نوع الخط</label>
-                <div className="flex flex-wrap gap-2">
+                <p id="tti-category-label" className="block text-sm font-medium mb-2">نوع الخط</p>
+                <div className="flex flex-wrap gap-2" role="group" aria-labelledby="tti-category-label">
                   {CATEGORIES.map((item) => (
                     <button
                       key={item}
@@ -183,10 +183,11 @@ export default function ArabicTextToImage() {
               </div>
 
               <div>
-                <label htmlFor="tti-search" className="block text-sm font-medium mb-2">الخط</label>
+                <label htmlFor="tti-search" className="block text-sm font-medium mb-2">ابحث باسم الخط</label>
                 <Input id="tti-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث باسم الخط" className="mb-2" />
                 <Select value={fontId ?? undefined} onValueChange={setFontId}>
-                  <SelectTrigger data-testid="select-tti-font">
+                  <span id="tti-font-label" className="block text-sm font-medium mb-2">الخط</span>
+                  <SelectTrigger id="tti-font-select" aria-labelledby="tti-font-label" data-testid="select-tti-font">
                     <SelectValue placeholder={isLoading ? "جارٍ تحميل الخطوط..." : "اختر خطاً"} />
                   </SelectTrigger>
                   <SelectContent className="max-h-80">
@@ -199,8 +200,8 @@ export default function ArabicTextToImage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-2">الحجم: {size}</label>
-                <Slider value={[size]} min={32} max={200} step={4} onValueChange={([value]) => setSize(value)} />
+                <span id="tti-size-label" className="block text-sm font-medium mb-2">الحجم: {size}</span>
+                <Slider aria-labelledby="tti-size-label" value={[size]} min={32} max={200} step={4} onValueChange={([value]) => setSize(value)} />
               </div>
 
               <div className="flex items-center gap-4">
@@ -234,7 +235,16 @@ export default function ArabicTextToImage() {
                 ) : !family ? (
                   <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" aria-label="جارٍ تحميل الخط" />
                 ) : null}
-                <canvas ref={canvasRef} className={`max-w-full h-auto ${family && !fontError ? "" : "hidden"}`} aria-label="معاينة الصورة" />
+                <canvas
+                  ref={canvasRef}
+                  className={`max-w-full h-auto ${family && !fontError ? "" : "hidden"}`}
+                  role="img"
+                  aria-label="معاينة الصورة"
+                  aria-describedby="tti-canvas-description"
+                />
+                <p id="tti-canvas-description" className="sr-only">
+                  النص المعروض في الصورة: {text || "نص فارغ"}؛ نوع الخط: {selectedFont?.nameArabic || "لم يُحدّد بعد"}.
+                </p>
               </div>
               {selectedFont && (
                 <p className="text-sm text-muted-foreground mt-3">
