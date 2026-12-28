@@ -90,6 +90,15 @@ function cleanFontName(fileName: string): string {
     .trim();
 }
 
+function stripWebsiteNames(value: string): string {
+  const cleaned = value.replace(
+    /(^|[\s._-])(?:alfont|p30[\s._-]*download|phalls)[\s._-]*com(?=$|[\s._-])/gi,
+    " ",
+  );
+  if (cleaned === value) return value;
+  return cleaned.replace(/\s+/g, " ").replace(/^[\s._-]+|[\s._-]+$/g, "").trim();
+}
+
 function getFileFormat(fileName: string): string {
   const ext = path.extname(fileName).toLowerCase();
   return ext.replace(".", "").toUpperCase();
@@ -103,6 +112,7 @@ function findDuplicateFonts(
   fonts: InsertFont[],
   slugs: Map<string, string>,
   hashes: Map<string, string>,
+  originalNames: Map<string, string>,
 ): Map<string, string> {
   const duplicateOf = new Map<string, string>();
   const groupBy = (key: (font: InsertFont, identity: string) => string | undefined) => {
@@ -126,7 +136,7 @@ function findDuplicateFonts(
     }
   };
   markDuplicates(groupBy((_font, identity) => hashes.get(identity)));
-  markDuplicates(groupBy((font) => font.name.trim().toLowerCase()));
+  markDuplicates(groupBy((_font, identity) => originalNames.get(identity)?.trim().toLowerCase()));
 
   // The name pass can demote a primary from the hash pass; follow to the end.
   const identityBySlug = new Map(Array.from(slugs, ([identity, slug]) => [slug, identity]));
@@ -143,6 +153,7 @@ export async function loadFonts() {
   const provenanceByFile = loadFontProvenance();
   const addedDates = loadFontAddedDates();
   const hashByIdentity = new Map<string, string>();
+  const originalNames = new Map<string, string>();
   const categories = Object.keys(categoryMap);
   const fontsToLoad: Array<InsertFont & { legacyHashedSlug: string; legacyNameSlug: string }> = [];
 
@@ -163,29 +174,33 @@ export async function loadFonts() {
 
     for (const file of fontFiles) {
       const metadata = provenanceByFile.get(`${category}/${file}`);
-      const fontName = metadata?.name ?? cleanFontName(file);
+      const originalName = metadata?.name ?? cleanFontName(file);
+      const fontName = stripWebsiteNames(originalName);
       const fileFormat = metadata?.fileFormat ?? getFileFormat(file);
       const fileUrl = `/fonts/${category}/${file}`;
-      const isFeatured = featuredFonts.has(fontName);
+      const isFeatured = featuredFonts.has(originalName);
+      const fontCategory = metadata?.category ?? categoryMap[category];
+      const identity = getFontIdentity(fontCategory, file);
+      originalNames.set(identity, originalName);
       
       const filePath = path.join(categoryPath, file);
       // File mtimes reset on every fresh checkout, so prefer the git date.
       const addedAt = addedDates.get(`${category}/${file}`) ?? fs.statSync(filePath).mtime;
       hashByIdentity.set(
-        getFontIdentity(metadata?.category ?? categoryMap[category], file),
+        identity,
         createHash("sha1").update(fs.readFileSync(filePath)).digest("hex"),
       );
 
       const font: InsertFont = {
         name: fontName,
-        nameArabic: metadata?.nameArabic ?? fontName,
-        description: metadata?.description ?? `خط ${fontName} من فئة ${categoryMap[category]}`,
+        nameArabic: stripWebsiteNames(metadata?.nameArabic ?? originalName),
+        description: stripWebsiteNames(metadata?.description ?? `خط ${fontName} من فئة ${categoryMap[category]}`),
         designer: metadata?.designer ?? undefined,
         sourceUrl: metadata?.sourceUrl ?? null,
         license: metadata?.license ?? null,
         licenseNotice: metadata?.licenseNotice ?? null,
         copyright: metadata?.copyright ?? null,
-        category: metadata?.category ?? categoryMap[category],
+        category: fontCategory,
         style: metadata?.style ?? "عادي",
         fileUrl: fileUrl,
         fileName: file,
@@ -195,19 +210,25 @@ export async function loadFonts() {
       };
       fontsToLoad.push({
         ...font,
-        legacyHashedSlug: generateLegacyFontSlug(fontName, file, font.category),
-        legacyNameSlug: generateLegacyNameSlug(fontName),
+        legacyHashedSlug: generateLegacyFontSlug(originalName, file, font.category),
+        legacyNameSlug: generateLegacyNameSlug(originalName),
       });
     }
   }
 
-  const cleanSlugs = buildCleanFontSlugAssignments(fontsToLoad);
+  const cleanSlugs = buildCleanFontSlugAssignments(
+    fontsToLoad.map((font) => ({
+      name: originalNames.get(getFontIdentity(font.category, font.fileName))!,
+      fileName: font.fileName,
+      category: font.category,
+    })),
+  );
   const legacyNameCounts = new Map<string, number>();
   for (const font of fontsToLoad) {
     legacyNameCounts.set(font.legacyNameSlug, (legacyNameCounts.get(font.legacyNameSlug) || 0) + 1);
   }
 
-  const duplicateOf = findDuplicateFonts(fontsToLoad, cleanSlugs, hashByIdentity);
+  const duplicateOf = findDuplicateFonts(fontsToLoad, cleanSlugs, hashByIdentity, originalNames);
   const inserts: InsertFont[] = fontsToLoad.map((font) => {
     const { legacyHashedSlug, legacyNameSlug, ...insertFont } = font;
     const identity = getFontIdentity(insertFont.category, insertFont.fileName);
