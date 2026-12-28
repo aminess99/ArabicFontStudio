@@ -53,13 +53,21 @@ export function generateLegacyFontSlug(fontName: string, fileName: string, categ
   return `${base}-${stableHash(`${category}/${fileName}`)}-font`;
 }
 
-// Preview images are named after the font's original name. These files had a
-// download site's address in it, since dropped from the displayed name.
+// Preview images are named after the font's original name. These files are
+// displayed under another name (see displayNames in load-fonts.ts).
 const PREVIEW_ORIGINAL_NAMES: Record<string, string> = {
   "A.Thuluth_p30download.com.ttf": "A.Thuluth p30download.com",
   "alfont_com_AlFont_com_4_1A.ttf": "alfont com AlFont com 4 1A",
   "alfont_com_AlFont_com_DTHULUTH-II.ttf": "alfont com AlFont com DTHULUTH II",
   "alfont_com_adoody.ttf": "alfont com adoody",
+  "4.ttf": "4",
+  "4_0.ttf": "4 0",
+  "4_1.ttf": "4 1",
+  "4_5.ttf": "4 5",
+  "4_8.ttf": "4 8",
+  "QWxuYXNlZWItUmVndWxhci5vdGYxNjU2NDg4NDM5ODI3.otf": "QWxuYXNlZWItUmVndWxhci5vdGYxNjU2NDg4NDM5ODI3",
+  "A-Arslan-Wessam-B-A-Arslan-Wessam-B.ttf": "A Arslan Wessam B A Arslan Wessam B",
+  "A Sardar Hoor otf.otf": "A Sardar Hoor otf",
   "pHalls-Khodkar-phalls.com.ttf": "pHalls Khodkar phalls.com",
   "Sp_Morvarid-Normal_p30download.com.ttf": "Sp Morvarid Normal p30download.com",
 };
@@ -99,4 +107,9 @@ export function buildCleanFontSlugAssignments(
     result.set(record.identity, candidate);
   }
   return result;
+}
+
+// Browsers keep these images for 30 days: raise the version after redrawing them.
+export function getFontPreviewUrl(font: { name: string; fileName: string; category: string }): string {
+  return `/font-previews/${getFontPreviewSlug(font)}.webp?v=2`;
 }

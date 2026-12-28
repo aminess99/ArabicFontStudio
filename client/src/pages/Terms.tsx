@@ -101,7 +101,7 @@ export default function Terms() {
             <section>
               <h2 className="text-2xl font-semibold mb-4">الاتصال</h2>
               <p className="text-muted-foreground leading-relaxed">
-                إذا كان لديك أي أسئلة حول شروط الاستخدام هذه، يرجى التواصل معنا عبر البريد الإلكتروني: legal@arabic-fonts.com
+                إذا كان لديك أي أسئلة حول شروط الاستخدام هذه، يرجى التواصل معنا عبر البريد الإلكتروني: info@xfontat.com
               </p>
             </section>
           </div>

@@ -40,6 +40,10 @@ import { arabicFontDescription, getFontProfile, profileDescription } from "../cl
 import { specsFaqs, specsRows } from "../client/src/lib/fontSpecs";
 import { blogPostPath, blogSeo, localizedBlogSlug, originalBlogSlug } from "../client/src/lib/blogSlugs";
 import { nameContent, phraseContent, phraseLabel, type DetailContent } from "../client/src/lib/intlContent";
+import { arabicAbout, arabicCopyright } from "../client/src/lib/arabicStaticPages";
+import { fitTitle } from "../client/src/lib/fitTitle";
+import { missesAllah, missesAllahNote } from "../client/src/lib/fontNotes";
+import type { LocalizedStaticSection } from "../client/src/lib/localizedPagesContent";
 import { nameContentAr, nameMeaningAr, phraseContentAr, phraseDisplayLatin, phraseTransliteration } from "../client/src/lib/arContent";
 import { phraseTextAr } from "../client/src/lib/arabicPhrasesAr";
 import { decorate } from "../client/src/lib/zakhrafa";
@@ -148,23 +152,20 @@ function faqHtml(heading: string, faqs: Array<{ question: string; answer: string
   return `<section><h2>${escapeHtml(heading)}</h2>${faqs.map((faq) => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`).join("")}</section>`;
 }
 
-const arabicStaticCopy: Record<"about" | "contact" | "privacy" | "terms", {
+const arabicStaticCopy: Record<"about" | "contact" | "privacy" | "terms" | "copyright", {
   title: string;
   description: string;
   heading: string;
   intro: string;
+  sections?: LocalizedStaticSection[];
 }> = {
-  about: {
-    title: "من نحن | xfontat",
-    description: "تعرف على xfontat، مكتبة الخطوط العربية التي تساعدك على تصفح الخطوط ومعاينتها ومراجعة تفاصيل كل ملف.",
-    heading: "من نحن",
-    intro: "تساعد xfontat المصممين والمطورين على استكشاف ملفات الخطوط العربية ومعاينة النصوص ومراجعة الصيغة والترخيص والمصدر قبل الاستخدام.",
-  },
+  about: { ...arabicAbout, intro: arabicAbout.description },
+  copyright: { ...arabicCopyright, intro: arabicCopyright.description },
   contact: {
     title: "اتصل بنا | xfontat",
     description: "تواصل مع فريق xfontat للاستفسارات أو الاقتراحات أو الإبلاغ عن مشكلة في صفحات الخطوط.",
     heading: "اتصل بنا",
-    intro: "يمكنك التواصل معنا بشأن معلومات الخطوط أو اقتراح تحسينات للموقع. راجع تفاصيل الملف ومصدره عند الإبلاغ عن مشكلة.",
+    intro: "يمكنك التواصل معنا بشأن معلومات الخطوط أو اقتراح تحسينات للموقع. اذكر اسم الخط أو رابط صفحته عند الإبلاغ عن مشكلة. البريد: info@xfontat.com",
   },
   privacy: {
     title: "سياسة الخصوصية | xfontat",
@@ -227,13 +228,6 @@ function categoryLabel(locale: Locale, slug: string): string {
     return frenchCategories.find((item) => item.slug === slug)?.name || category.name;
   }
   return category.arabicCategory;
-}
-
-const MAX_TITLE_LENGTH = 65;
-
-// Search results truncate long titles; drop the brand suffix first.
-export function fitTitle(title: string): string {
-  return title.length > MAX_TITLE_LENGTH ? title.replace(/\s*\|\s*xfontat$/, "") : title;
 }
 
 function getFontPath(locale: Locale, font: Font): string {
@@ -399,7 +393,9 @@ function resolveHome(locale: Locale, fonts: Font[]): SeoPage {
 function resolveCategory(locale: Locale, slug: string, fonts: Font[]): SeoPage | null {
   const category = englishCategories.find((item) => item.slug === slug);
   if (!category) return null;
-  const categoryFonts = fonts.filter((font) => font.category === category.arabicCategory && !font.duplicateOf);
+  const categoryFonts = fonts
+    .filter((font) => font.category === category.arabicCategory && !font.duplicateOf)
+    .sort((a, b) => Number(missesAllah(a)) - Number(missesAllah(b)));
   const localizedCategory = locale === "fr"
     ? frenchCategories.find((item) => item.slug === slug)
     : category;
@@ -609,6 +605,7 @@ function resolveFont(locale: Locale, font: Font, fonts: Font[]): SeoPage {
   const bodyHtml = [
     profileText ? `<section><h2>${escapeHtml(locale === "ar" ? `عن خط ${font.nameArabic}` : `About ${font.name}`)}</h2>${profileText.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>` : "",
     `<p>${escapeHtml(summary)}</p>`,
+    missesAllah(font) ? `<p>${escapeHtml(missesAllahNote(locale))}</p>` : "",
     `<dl>${details.map(([label, value]) => `<dt>${escapeHtml(label!)}</dt><dd>${escapeHtml(value!)}</dd>`).join("")}</dl>`,
     specRows.length ? `<section><h2>${escapeHtml(t("مواصفات الخط", "Font specifications", "Caractéristiques de la police"))}</h2><dl>${specRows.map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl></section>` : "",
     imagePath !== "/og-image.png" ? `<figure><img src="${escapeHtml(imagePath)}" alt="${escapeHtml(t(`معاينة خط ${fontTitleName(font)} وخريطة حروفه`, `Character map preview of the ${font.name} Arabic font`, `Aperçu des caractères de la police arabe ${font.name}`))}" width="1400" height="760" loading="lazy"></figure>` : "",
@@ -663,8 +660,9 @@ function renderStaticSections(sections: unknown): string {
     if (!section || typeof section !== "object") return "";
     const item = section as Record<string, unknown>;
     const heading = item.heading ? `<h2>${escapeHtml(item.heading)}</h2>` : "";
-    const bodies = Array.isArray(item.body)
-      ? item.body.map((body) => `<p>${escapeHtml(body)}</p>`).join("")
+    const paragraphs = item.paragraphs ?? item.body;
+    const bodies = Array.isArray(paragraphs)
+      ? paragraphs.map((body) => `<p>${escapeHtml(body)}</p>`).join("")
       : "";
     const items = Array.isArray(item.items)
       ? `<ul>${item.items.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>`
@@ -673,7 +671,7 @@ function renderStaticSections(sections: unknown): string {
   }).join("");
 }
 
-function resolveStaticPage(locale: Locale, key: "about" | "contact" | "privacy" | "terms"): SeoPage {
+function resolveStaticPage(locale: Locale, key: "about" | "contact" | "privacy" | "terms" | "copyright"): SeoPage {
   if (locale === "ar") {
     const page = arabicStaticCopy[key];
     return {
@@ -682,7 +680,7 @@ function resolveStaticPage(locale: Locale, key: "about" | "contact" | "privacy" 
       title: page.title,
       description: page.description,
       heading: page.heading,
-      bodyHtml: `<p>${escapeHtml(page.intro)}</p><p><a href="/">${escapeHtml("العودة إلى تصفح الخطوط العربية")}</a></p>`,
+      bodyHtml: `<p>${escapeHtml(page.intro)}</p>${renderStaticSections(page.sections)}<p><a href="/">${escapeHtml("العودة إلى تصفح الخطوط العربية")}</a></p>`,
       alternates: pageAlternates(`/${key}`),
     };
   }
@@ -692,9 +690,7 @@ function resolveStaticPage(locale: Locale, key: "about" | "contact" | "privacy" 
   const heading = String(localizedPage.heading || title);
   const pageTitle = /xfontat/i.test(title) ? title : `${title} | xfontat`;
   const intro = localizedPage.intro ? `<p>${escapeHtml(localizedPage.intro)}</p>` : "";
-  const extraForm = Array.isArray(localizedPage.form)
-    ? `<ul>${localizedPage.form.map((entry) => `<li>${escapeHtml(entry)}</li>`).join("")}</ul>`
-    : "";
+  const contactLine = key === "contact" ? `<p><a href="mailto:info@xfontat.com">info@xfontat.com</a></p>` : "";
   const homeLink = locale === "fr" ? "Retour à l’accueil" : "Return to the home page";
   return {
     locale,
@@ -702,7 +698,7 @@ function resolveStaticPage(locale: Locale, key: "about" | "contact" | "privacy" 
     title: pageTitle,
     description,
     heading,
-    bodyHtml: `${intro}${renderStaticSections(localizedPage.sections)}${extraForm}<p><a href="${escapeHtml(pathForLocale(locale, "/"))}">${escapeHtml(homeLink)}</a></p>`,
+    bodyHtml: `${intro}${renderStaticSections(localizedPage.sections)}${contactLine}<p><a href="${escapeHtml(pathForLocale(locale, "/"))}">${escapeHtml(homeLink)}</a></p>`,
     alternates: pageAlternates(`/${key}`),
   };
 }
@@ -1604,8 +1600,8 @@ async function resolvePage(pathname: string): Promise<SeoPage | null> {
     if (category) throw Object.assign(new Error("Legacy category"), { status: 301, location: getCategoryPath(locale, category.slug) });
   }
 
-  if (["/about", "/contact", "/privacy", "/terms"].includes(pagePath)) {
-    return resolveStaticPage(locale, pagePath.slice(1) as "about" | "contact" | "privacy" | "terms");
+  if (["/about", "/contact", "/privacy", "/terms", "/copyright"].includes(pagePath)) {
+    return resolveStaticPage(locale, pagePath.slice(1) as "about" | "contact" | "privacy" | "terms" | "copyright");
   }
 
   return resolveUtilityPage(locale, pagePath, fonts);
@@ -1874,10 +1870,11 @@ async function renderDynamicSitemap(res: Response): Promise<void> {
   }
 
   const staticPagePaths = [
-    { path: "/about", source: "client/src/pages/About.tsx" },
+    { path: "/about", source: "client/src/lib/arabicStaticPages.ts" },
     { path: "/contact", source: "client/src/pages/Contact.tsx" },
     { path: "/privacy", source: "client/src/pages/Privacy.tsx" },
     { path: "/terms", source: "client/src/pages/Terms.tsx" },
+    { path: "/copyright", source: "client/src/lib/arabicStaticPages.ts" },
   ];
   for (const page of staticPagePaths) {
     const lastmod = sourceLastmod(page.source, "client/src/lib/localizedPagesContent.ts");

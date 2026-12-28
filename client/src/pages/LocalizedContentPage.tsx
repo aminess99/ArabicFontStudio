@@ -1,3 +1,4 @@
+import { missesAllah, missesAllahNote } from "@/lib/fontNotes";
 import { useState, useEffect, useMemo } from "react";
 import { specsFaqs, specsRows } from "@/lib/fontSpecs";
 import { Link } from "wouter";
@@ -11,9 +12,10 @@ import { blogPosts } from "@/lib/blogData";
 import { fullBlogTranslations, localizedBlogPosts } from "@/lib/blogTranslations";
 import { renderMarkdownToHtml } from "@shared/markdown";
 import { generateFontFamily, loadFont } from "@/lib/fontLoader";
-import { getFontPreviewSlug, getCanonicalFontSlug } from "@/lib/slugify";
+import { getFontPreviewUrl, getCanonicalFontSlug } from "@/lib/slugify";
 import { detectFontFamily, groupFontsByFamily } from "@/lib/fontFamily";
 import { LocalizedFontRow } from "@/components/LocalizedFontRow";
+import { CONTACT_EMAIL, ContactForm, contactLabels } from "@/components/ContactForm";
 import { IntlFooter, IntlHeader } from "@/components/IntlShell";
 import { blogPostPath, blogSeo, originalBlogSlug } from "@/lib/blogSlugs";
 import { getFontProfile, profileDescription } from "@/lib/fontProfiles";
@@ -200,8 +202,8 @@ export default function LocalizedContentPage() {
     : summaryBlogPost;
   const localizedBlogContent = fullTranslation?.content || summaryBlogPost?.summary || "";
   const isDesign = rawPath === "/design-fonts";
-  const staticPageKey = rawPath.slice(1) as "about" | "contact" | "privacy" | "terms";
-  const staticPage = ["about", "contact", "privacy", "terms"].includes(staticPageKey)
+  const staticPageKey = rawPath.slice(1) as "about" | "contact" | "privacy" | "terms" | "copyright";
+  const staticPage = ["about", "contact", "privacy", "terms", "copyright"].includes(staticPageKey)
     ? localizedStaticPages[locale][staticPageKey]
     : undefined;
   const collectionData = collectionSlug ? getCollectionBySlug(collectionSlug) : undefined;
@@ -471,7 +473,6 @@ export default function LocalizedContentPage() {
       };
 
   const pageTitle = staticPage?.title;
-  const contactForm = staticPage && "form" in staticPage ? staticPage.form : [];
   const notFound = !fontSlug && !collectionSlug && !staticPage && !isDesign && !isBlogIndex && !(blogPost && localizedBlogPost);
   const handleLocalizedSearchSubmit = () => {
     if (collectionSlug) return;
@@ -655,6 +656,10 @@ export default function LocalizedContentPage() {
                 </section>
               ) : null}
 
+              {missesAllah(font) && (
+                <p className="mt-8 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">{missesAllahNote(locale)}</p>
+              )}
+
               <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-install-heading">
                 <h2 id="font-install-heading" className="text-xl font-semibold">{fontLabels.installHeading}</h2>
                 <p className="mt-2 text-sm text-muted-foreground">{fontLabels.installIntro}</p>
@@ -673,6 +678,12 @@ export default function LocalizedContentPage() {
                   </div>
                 </div>
               </section>
+
+              <p className="mt-4 text-sm">
+                <Link href={`/${locale}/copyright`} className="text-muted-foreground underline underline-offset-4 hover:text-foreground">
+                  {currentLabel ? "Vous détenez les droits de cette police ? Signalez-le" : "Do you own the rights to this font? Let us know"}
+                </Link>
+              </p>
 
               <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-character-map-heading">
                 <h2 id="font-character-map-heading" className="text-xl font-semibold">{fontLabels.characterMapHeading}</h2>
@@ -697,7 +708,7 @@ export default function LocalizedContentPage() {
                 <figure className="mt-6 border-t pt-5">
                   <figcaption className="mb-3 text-center text-sm font-medium">{fontLabels.characterMapImageCaption}</figcaption>
                   <img
-                    src={`/font-previews/${getFontPreviewSlug(font)}.webp`}
+                    src={getFontPreviewUrl(font)}
                     alt={fontLabels.characterMapImageAlt(font.name)}
                     width={1400}
                     height={760}
@@ -958,37 +969,8 @@ export default function LocalizedContentPage() {
               <>
                 <h2 className="mt-6 text-xl font-semibold">{staticPage.heading}</h2>
                 <p className="mt-3 leading-7">{staticPage.intro}</p>
-                <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                  {["info@xfontat.com", "support@xfontat.com", "suggestions@xfontat.com"].map((email, index) => (
-                    <a className="rounded-lg border p-4 hover:bg-muted" href={`mailto:${email}`} key={email}>
-                      <span className="block font-semibold">{currentLabel ? ["Informations", "Assistance", "Suggestions"][index] : ["Information", "Support", "Suggestions"][index]}</span>
-                      <span className="mt-1 block break-all text-sm text-muted-foreground">{email}</span>
-                    </a>
-                  ))}
-                </div>
-                <div className="mt-8 rounded-lg border bg-muted/30 p-6">
-                  <h2 className="text-xl font-semibold">{contactForm[0]}</h2>
-                  <div className="mt-5 space-y-4">
-                    <div>
-                      <label htmlFor="localized-contact-name" className="mb-2 block text-sm font-medium">{contactForm[1]}</label>
-                      <input id="localized-contact-name" type="text" placeholder={contactForm[2]} className="w-full rounded-lg border bg-background px-4 py-2" />
-                    </div>
-                    <div>
-                      <label htmlFor="localized-contact-email" className="mb-2 block text-sm font-medium">{contactForm[3]}</label>
-                      <input id="localized-contact-email" type="email" placeholder={contactForm[4]} className="w-full rounded-lg border bg-background px-4 py-2" />
-                    </div>
-                    <div>
-                      <label htmlFor="localized-contact-subject" className="mb-2 block text-sm font-medium">{contactForm[5]}</label>
-                      <input id="localized-contact-subject" type="text" placeholder={contactForm[6]} className="w-full rounded-lg border bg-background px-4 py-2" />
-                    </div>
-                    <div>
-                      <label htmlFor="localized-contact-message" className="mb-2 block text-sm font-medium">{contactForm[7]}</label>
-                      <textarea id="localized-contact-message" placeholder={contactForm[8]} className="min-h-36 w-full rounded-lg border bg-background px-4 py-2" />
-                    </div>
-                    <button type="button" className="w-full rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground">{contactForm[9]}</button>
-                    <p className="text-center text-sm text-muted-foreground">{contactForm[10]}</p>
-                  </div>
-                </div>
+                <a className="mt-6 block rounded-lg border p-4 font-semibold hover:bg-muted" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                <div className="mt-8"><ContactForm labels={contactLabels[locale]} /></div>
               </>
             ) : staticPage.sections?.map((section) => (
               <section className="mt-8" key={section.heading}>

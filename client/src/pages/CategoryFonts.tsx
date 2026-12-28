@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useRoute } from "wouter";
 import { getCategoryFromSlug, getCategorySlug } from "@/lib/categorySlug";
+import { missesAllah } from "@/lib/fontNotes";
 import { Header } from "@/components/Header";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { FontGrid, FontGridSkeleton } from "@/components/FontGrid";
@@ -65,7 +66,7 @@ export default function CategoryFonts() {
     .sort((a, b) => {
       const dateA = new Date(a.addedAt).getTime();
       const dateB = new Date(b.addedAt).getTime();
-      return dateB - dateA;
+      return Number(missesAllah(a)) - Number(missesAllah(b)) || dateB - dateA;
     });
 
   const groupedFonts = useMemo(() => groupFontsByFamily(filteredFonts), [filteredFonts.length, searchQuery, categorySlug]);

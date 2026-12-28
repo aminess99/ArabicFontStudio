@@ -239,7 +239,7 @@ const KNOWN_ROUTE_PATTERNS = [
   /^\/fr\/?$/,
   /^\/fr\/fonts\/[^/]+$/,
   /^\/(?:en|fr)\/(?:font|collection|blog)\/[^/]+$/,
-  /^\/(?:en|fr)\/(?:blog|design-fonts|about|contact|privacy|terms)\/?$/,
+  /^\/(?:en|fr)\/(?:blog|design-fonts|about|contact|privacy|terms|copyright)\/?$/,
   /^\/design-fonts$/,
   /^\/blog$/,
   /^\/zakhrafa$/,
@@ -266,6 +266,7 @@ const KNOWN_ROUTE_PATTERNS = [
   /^\/contact$/,
   /^\/privacy$/,
   /^\/terms$/,
+  /^\/copyright$/,
   /^\/font\/[^/]+$/,
   /^\/fonts\/[^/]+$/,
   /^\/blog\/[^/]+$/,
@@ -727,7 +728,7 @@ ${faqHtml}`;
     const body = `
 <p>${desc}</p>
 <h2>جمع البيانات</h2>
-<p>نحن نحترم خصوصيتك ولا نجمع أي بيانات شخصية دون موافقتك الصريحة.</p>
+<p>نحترم خصوصيتك. توضح الصفحة البيانات التي نجمعها، وملفات تعريف الارتباط التي تستخدمها إعلانات Google.</p>
 <h2>ملفات تعريف الارتباط</h2>
 <p>نستخدم ملفات تعريف الارتباط لتحسين تجربة المستخدم وتحليل بيانات الزيارات بصورة مجمعة وغير شخصية.</p>`;
     const jsonLd = {
@@ -750,7 +751,7 @@ ${faqHtml}`;
     const body = `
 <p>${desc}</p>
 <h2>استخدام الخطوط</h2>
-<p>جميع الخطوط المتاحة على xfontat مجانية للاستخدام الشخصي والتصميمي. للاستخدام التجاري، يرجى مراجعة ترخيص كل خط على حدة.</p>
+<p>تختلف شروط الاستخدام من خط إلى آخر. راجع ترخيص كل خط على حدة قبل استخدامه، وخصوصاً في الأعمال التجارية.</p>
 <h2>حقوق الملكية الفكرية</h2>
 <p>محتوى الموقع وتصميمه هو ملك لـ xfontat. الخطوط المتاحة للتحميل هي ملك لمصمميها الأصليين.</p>`;
     const jsonLd = {
@@ -1465,12 +1466,12 @@ ${articlesSection}
         ],
       }));
     }
-    const key = page as "about" | "contact" | "privacy" | "terms";
+    const key = page as "about" | "contact" | "privacy" | "terms" | "copyright";
     if (!(key in translatedPages)) return next();
     const content = translatedPages[key];
     const heading = "intro" in content ? content.heading : content.title;
     const body = "intro" in content
-      ? `<p>${content.description}</p><p>${content.intro}</p><p>info@xfontat.com · support@xfontat.com · suggestions@xfontat.com</p><p>${content.form.join(" · ")}</p>`
+      ? `<p>${content.description}</p><p>${content.intro}</p><p>info@xfontat.com</p><p>${content.form.join(" · ")}</p>`
       : `<p>${content.description}</p>${content.sections.map(section => `<section><h2>${section.heading}</h2>${(section.paragraphs ?? section.body ?? []).map((paragraph: string) => `<p>${paragraph}</p>`).join("")}${section.items ? `<ul>${section.items.map((item: string) => `<li>${item}</li>`).join("")}</ul>` : ""}</section>`).join("")}`;
     return res.send(botHTML(content.title, content.description, canonical, heading, body, {
       "@type": "WebPage", "name": content.title, "url": canonical, "inLanguage": locale,

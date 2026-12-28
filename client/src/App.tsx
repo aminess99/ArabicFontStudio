@@ -18,6 +18,7 @@ const About = lazy(() => import("@/pages/About"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Privacy = lazy(() => import("@/pages/Privacy"));
 const Terms = lazy(() => import("@/pages/Terms"));
+const Copyright = lazy(() => import("@/pages/Copyright"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 const Favorites = lazy(() => import("@/pages/Favorites"));
 const FontCollection = lazy(() => import("@/pages/FontCollection"));
@@ -134,6 +135,8 @@ function Router() {
         <Route path="/fr/privacy" component={LocalizedContentPage} />
         <Route path="/en/terms" component={LocalizedContentPage} />
         <Route path="/fr/terms" component={LocalizedContentPage} />
+        <Route path="/en/copyright" component={LocalizedContentPage} />
+        <Route path="/fr/copyright" component={LocalizedContentPage} />
         <Route path="/" component={Home} />
         <Route path="/zakhrafa" component={Zakhrafa} />
         <Route path="/arabic-text-to-image" component={ArabicTextToImage} />
@@ -150,6 +153,7 @@ function Router() {
         <Route path="/contact" component={Contact} />
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />
+        <Route path="/copyright" component={Copyright} />
         <Route component={NotFound} />
       </Switch>
       </Suspense>

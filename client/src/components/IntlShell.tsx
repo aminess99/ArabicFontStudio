@@ -94,6 +94,7 @@ export function IntlFooter({ locale }: { locale: "en" | "fr" }) {
           <li><Link href={`/${locale}/about`} className="text-muted-foreground hover:text-foreground">{locale === "fr" ? "À propos" : "About"}</Link></li>
           <li><Link href={`/${locale}/privacy`} className="text-muted-foreground hover:text-foreground">{locale === "fr" ? "Confidentialité" : "Privacy"}</Link></li>
           <li><Link href={`/${locale}/terms`} className="text-muted-foreground hover:text-foreground">{locale === "fr" ? "Conditions" : "Terms"}</Link></li>
+          <li><Link href={`/${locale}/copyright`} className="text-muted-foreground hover:text-foreground">{locale === "fr" ? "Droits d’auteur" : "Copyright"}</Link></li>
           <li><Link href={`/${locale}/contact`} className="text-muted-foreground hover:text-foreground">Contact</Link></li>
         </ul>
       </div>

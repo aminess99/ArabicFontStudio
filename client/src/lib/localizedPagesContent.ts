@@ -173,7 +173,7 @@ export const localizedCollections: Record<SiteLocale, Record<string, LocalizedCo
   },
 };
 
-type LocalizedStaticSection = {
+export type LocalizedStaticSection = {
   heading: string;
   paragraphs?: string[];
   body?: string[];
@@ -191,6 +191,7 @@ export const localizedStaticPages: Record<SiteLocale, {
   contact: { title: string; description: string; heading: string; intro: string; form: string[] };
   privacy: LocalizedStaticPage;
   terms: LocalizedStaticPage;
+  copyright: LocalizedStaticPage;
 }> = {
   en: {
     about: {
@@ -203,29 +204,41 @@ export const localizedStaticPages: Record<SiteLocale, {
         { heading: "Arabic font styles in the directory", paragraphs: ["The directory groups digital font files under these category labels. The labels are for browsing and do not establish historical origins or classifications."], items: ["Thuluth — a decorative style often used for artwork and headings; test it where details remain legible.", "Diwani — a flowing decorative style that can be tested for invitations, certificates, and headings.", "Ruqah — a compact style to test in handwriting-like uses and short headings; digital legibility depends on the font and size.", "Kufi — a category containing varied styles, including geometric forms for logos and visual work.", "Naskh — commonly encountered in reading and print; test each font and size against the actual content.", "Design fonts — visual styles to explore for advertising, posts, and design projects.", "Expressive fonts — decorative styles to test in headings, posters, and visual design.", "Photoshop fonts — files to test in design software that supports their formats; Arabic support varies by program and version.", "Nastaliq — a style associated with Persian and Urdu calligraphy and used in some literary and decorative contexts."] },
         { heading: "Arabic typography in modern digital design", paragraphs: ["Digital publishing makes Arabic fonts available in files that can be used on compatible devices and software, alongside traditional writing and printing methods.", "Arabic digital design requires attention to text direction, connected letter shaping, and diacritics. Test fonts on the operating systems and browsers you target, and review each file’s details before use.", "For Arabic interfaces, set the correct HTML direction and test text, sizes, and spacing across devices. No single spacing value works for every font and screen."] },
         { heading: "What xfontat offers", paragraphs: ["Features available on the website include:"], items: ["Free downloads for files marked as available; check each font’s license before use or redistribution.", "Interactive previews so you can enter text and see how it looks before downloading.", "Categories for exploring the font files listed in the directory.", "Articles about Arabic fonts and their use in design.", "An Arabic-first interface with right-to-left layout support.", "File, format, and license details when available."] },
-        { heading: "Our vision for the future", paragraphs: ["We aim for xfontat to grow beyond a font directory and serve the Arabic design community, from beginners looking for a first font to professionals and researchers studying Arabic typography.", "We are working toward integrated design tools for customizing fonts on the platform and a search experience that can suggest fonts from a project description."] },
+        { heading: "How we handle licences", paragraphs: ["We only name a licence when it is documented at the source or written inside the font file itself. When we find none, the page says the licence has not been verified.", "Being able to download a file does not mean every use is allowed. Check the licence or ask the designer before commercial work.", "If you own the rights to a font listed here, the copyright page explains how to have it corrected or removed."] },
+        { heading: "How the site is funded", paragraphs: ["Browsing, downloads and tools are free. Google ads on the pages cover the running costs. xfontat is an independent website."] },
       ],
     },
     contact: {
       title: "Contact xfontat",
       description: "Contact xfontat about the Arabic font directory, file information, or website issues.",
       heading: "Get in touch",
-      intro: "Choose the address that best matches your question. For font usage rights, include the font name and its source page.",
+      intro: "For font usage rights, include the font name and its source page.",
       form: ["Send us a message", "Name", "Enter your name", "Email address", "Enter your email address", "Subject", "Message subject", "Message", "Write your message here…", "Send message", "We’ll reply as soon as possible. Thank you for contacting us!"],
+    },
+    copyright: {
+      title: "Report a copyright issue",
+      description: "If you designed a font listed on xfontat or own its rights, this is how to ask for a correction or removal.",
+      sections: [
+        { heading: "Who this page is for", paragraphs: ["Type designers, foundries and their representatives. The fonts listed here belong to their owners. If yours is published without your permission, tell us and we will review it."] },
+        { heading: "What to include", items: ["The font name and the link to its xfontat page.", "Your name or the organisation you represent, and an email address we can reply to.", "Proof that the font is yours, such as its page on your website or shop.", "What you are asking for: removal, a corrected licence or designer name, or a link to your website.", "A statement that the information is accurate and that you own the rights or act for the owner."] },
+        { heading: "What happens next", paragraphs: ["We compare your request with the details inside the font file and may ask for clarification. If the font is published without the right to do so, we remove the file and its page. If you asked for a correction, we update the details."] },
+        { heading: "Where to write", paragraphs: ["Send your request to info@xfontat.com."] },
+      ],
     },
     privacy: {
       title: "Privacy policy",
       description: "Read how xfontat handles information when you use the website.",
       sections: [
-        { heading: "Introduction", body: ["Last updated: November 2025.", "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and protect information when you use our website."] },
+        { heading: "Introduction", body: ["Last updated: December 2026.", "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and protect information when you use our website."] },
         { heading: "Information we collect", body: ["We may collect the following types of information:"], items: ["Browsing information, including IP address, browser type, and pages you visit.", "Usage information, such as the fonts you browse and download.", "Cookies used to improve the user experience."] },
         { heading: "How we use your information", body: ["We use the information we collect for the following purposes:"], items: ["Improve our services and user experience.", "Analyze patterns in how the website is used.", "Save your preferences, such as dark or light mode.", "Provide content tailored to your interests."] },
         { heading: "Cookies", body: ["We use cookies to improve your experience on the website. You can manage cookie preferences in your browser settings. Disabling cookies may affect some website functions."] },
+        { heading: "Advertising", body: ["This site shows ads from Google AdSense. Google and other third-party vendors use cookies to serve ads based on your earlier visits to this site or to other websites.", "Google’s advertising cookies let it and its partners show ads based on your visits to this site and other sites on the Internet. You can turn off personalized ads at https://adssettings.google.com, and read how Google uses data at https://policies.google.com/technologies/partner-sites."] },
         { heading: "Data protection", body: ["We take appropriate security measures to protect information from unauthorized access, alteration, disclosure, or destruction. However, no method of online transmission or electronic storage is 100% secure."] },
-        { heading: "Information sharing", body: ["We do not sell, rent, or share personal information with third parties for marketing purposes. Aggregated and non-identifying information may be shared for analytics."] },
+        { heading: "Information sharing", body: ["We do not sell or rent personal information. Advertising vendors collect data through their own cookies, as described under Advertising. Aggregated and non-identifying information may be shared for analytics."] },
         { heading: "Your rights", body: ["You have the following rights regarding your data:"], items: ["The right to access your personal data.", "The right to correct inaccurate data.", "The right to request deletion of your data.", "The right to object to processing of your data."] },
         { heading: "Changes to this policy", body: ["We may update this privacy policy from time to time. Any changes will be posted on this page with a new last-updated date."] },
-        { heading: "Contact", body: ["For questions about this privacy policy, contact privacy@arabic-fonts.com."] },
+        { heading: "Contact", body: ["For questions about this privacy policy, contact info@xfontat.com."] },
       ],
     },
     terms: {
@@ -240,7 +253,7 @@ export const localizedStaticPages: Record<SiteLocale, {
         { heading: "Limitation of liability", body: ["We are not liable for direct, indirect, incidental, special, or consequential damages resulting from the use of, or inability to use, the website or fonts."] },
         { heading: "Changes", body: ["We reserve the right to modify these terms at any time. Changes will be posted on this page with a new last-updated date. Continued use of the website after changes means you accept them."] },
         { heading: "Governing law", body: ["These terms are governed by and interpreted in accordance with applicable laws, without regard to conflict-of-law provisions."] },
-        { heading: "Contact", body: ["For questions about these terms, contact legal@arabic-fonts.com."] },
+        { heading: "Contact", body: ["For questions about these terms, contact info@xfontat.com."] },
       ],
     },
   },
@@ -255,29 +268,41 @@ export const localizedStaticPages: Record<SiteLocale, {
         { heading: "Styles de polices arabes du répertoire", paragraphs: ["Le répertoire regroupe les fichiers sous les catégories suivantes. Ces intitulés facilitent la navigation et ne constituent pas une classification historique."], items: ["Thuluth — style décoratif souvent utilisé pour des œuvres et des titres ; testez-le à une taille où les détails restent lisibles.", "Diwani — style ornemental fluide à tester pour des invitations, certificats et titres.", "Ruqah — style compact à tester pour des usages manuscrits et des titres courts ; la lisibilité numérique dépend de la police et de sa taille.", "Kufi — catégorie qui réunit divers styles, notamment des formes géométriques pour les logos et les visuels.", "Naskh — rencontré dans la lecture et l’imprimé ; testez chaque police et taille avec le contenu réel.", "Polices de design — styles visuels à explorer pour la publicité, les publications et les projets graphiques.", "Polices expressives — styles décoratifs à tester pour les titres, affiches et créations visuelles.", "Polices pour Photoshop — fichiers à tester dans les logiciels compatibles avec leur format ; la prise en charge de l’arabe varie selon le programme et sa version.", "Nastaliq — style associé à la calligraphie persane et ourdoue, utilisé dans certains contextes littéraires et décoratifs."] },
         { heading: "Typographie arabe dans le design numérique moderne", paragraphs: ["La publication numérique permet d’utiliser des fichiers de polices arabes sur les appareils et logiciels compatibles, en complément des moyens traditionnels d’écriture et d’impression.", "Le design numérique arabe demande de prêter attention au sens d’écriture, à la liaison des lettres et aux signes diacritiques. Testez les polices sur les systèmes et navigateurs visés, et consultez les détails de chaque fichier avant usage.", "Pour une interface arabe, définissez le bon sens d’écriture HTML et testez le texte, les tailles et l’espacement sur différents appareils. Aucune valeur d’espacement ne convient à toutes les polices et à tous les écrans."] },
         { heading: "Ce que propose xfontat", paragraphs: ["Le site propose notamment :"], items: ["Téléchargement gratuit des fichiers indiqués comme disponibles ; vérifiez la licence de chaque police avant usage ou redistribution.", "Aperçus interactifs pour saisir votre texte et voir le rendu avant le téléchargement.", "Catégories pour explorer les fichiers répertoriés.", "Articles sur les polices arabes et leur utilisation en design.", "Une interface pensée pour l’arabe avec prise en charge du sens droite-gauche.", "Informations sur les fichiers, formats et licences lorsqu’elles sont disponibles."] },
-        { heading: "Notre vision pour l’avenir", paragraphs: ["Nous souhaitons que xfontat dépasse le cadre d’un répertoire et accompagne la communauté du design arabe : des débutants aux professionnels et aux chercheurs en typographie arabe.", "Nous travaillons à des outils de design intégrés pour personnaliser les polices sur la plateforme, ainsi qu’à une recherche capable de suggérer des polices à partir de la description d’un projet."] },
+        { heading: "Notre approche des licences", paragraphs: ["Nous n’indiquons une licence que si elle est documentée à la source ou inscrite dans le fichier de police. À défaut, la page précise que la licence n’a pas été vérifiée.", "Pouvoir télécharger un fichier ne signifie pas que tout usage est permis. Consultez la licence ou contactez le créateur avant un usage commercial.", "Si vous détenez les droits d’une police présentée ici, la page sur les droits d’auteur explique comment la faire corriger ou retirer."] },
+        { heading: "Comment le site est financé", paragraphs: ["La consultation, les téléchargements et les outils sont gratuits. Les annonces Google affichées sur les pages couvrent les frais de fonctionnement. xfontat est un site indépendant."] },
       ],
     },
     contact: {
       title: "Contacter xfontat",
       description: "Contactez xfontat au sujet du répertoire de polices arabes, des informations sur les fichiers ou d’un problème du site.",
       heading: "Nous contacter",
-      intro: "Choisissez l’adresse correspondant à votre demande. Pour une question de droits d’utilisation, indiquez le nom de la police et sa page source.",
+      intro: "Pour une question de droits d’utilisation, indiquez le nom de la police et sa page source.",
       form: ["Envoyez-nous un message", "Nom", "Saisissez votre nom", "Adresse e-mail", "Saisissez votre adresse e-mail", "Objet", "Objet du message", "Message", "Rédigez votre message ici…", "Envoyer le message", "Nous vous répondrons dès que possible. Merci de nous avoir contactés !"],
+    },
+    copyright: {
+      title: "Signaler une atteinte aux droits d’auteur",
+      description: "Vous avez créé une police présentée sur xfontat ou en détenez les droits ? Voici comment demander une correction ou un retrait.",
+      sections: [
+        { heading: "À qui s’adresse cette page", paragraphs: ["Aux créateurs de caractères, aux fonderies et à leurs représentants. Les polices présentées ici appartiennent à leurs propriétaires. Si la vôtre est publiée sans votre autorisation, signalez-le et nous examinerons la demande."] },
+        { heading: "Ce qu’il faut indiquer", items: ["Le nom de la police et le lien de sa page sur xfontat.", "Votre nom ou l’organisation que vous représentez, et une adresse e-mail pour vous répondre.", "Une preuve que la police vous appartient, par exemple sa page sur votre site ou votre boutique.", "Votre demande : retrait, correction de la licence ou du nom du créateur, ou ajout d’un lien vers votre site.", "Une déclaration attestant que les informations sont exactes et que vous détenez les droits ou agissez pour leur titulaire."] },
+        { heading: "Et ensuite", paragraphs: ["Nous comparons votre demande aux informations contenues dans le fichier de police et pouvons demander des précisions. Si la police est publiée sans droit, nous retirons le fichier et sa page. S’il s’agit d’une correction, nous mettons les informations à jour."] },
+        { heading: "Où écrire", paragraphs: ["Envoyez votre demande à info@xfontat.com."] },
+      ],
     },
     privacy: {
       title: "Politique de confidentialité",
       description: "Découvrez comment xfontat traite les informations lors de l’utilisation du site.",
       sections: [
-        { heading: "Introduction", body: ["Dernière mise à jour : novembre 2025.", "Nous respectons votre vie privée et nous engageons à protéger vos données personnelles. Cette politique explique comment nous recueillons, utilisons et protégeons les informations lorsque vous utilisez notre site."] },
+        { heading: "Introduction", body: ["Dernière mise à jour : décembre 2026.", "Nous respectons votre vie privée et nous engageons à protéger vos données personnelles. Cette politique explique comment nous recueillons, utilisons et protégeons les informations lorsque vous utilisez notre site."] },
         { heading: "Informations recueillies", body: ["Nous pouvons recueillir les types d’informations suivants :"], items: ["Informations de navigation, notamment l’adresse IP, le type de navigateur et les pages consultées.", "Informations d’utilisation, telles que les polices consultées et téléchargées.", "Cookies utilisés pour améliorer l’expérience utilisateur."] },
         { heading: "Utilisation de vos informations", body: ["Nous utilisons les informations recueillies aux fins suivantes :"], items: ["Améliorer nos services et l’expérience utilisateur.", "Analyser les habitudes d’utilisation du site.", "Enregistrer vos préférences, par exemple le mode sombre ou clair.", "Proposer du contenu adapté à vos centres d’intérêt."] },
         { heading: "Cookies", body: ["Nous utilisons des cookies pour améliorer votre expérience sur le site. Vous pouvez gérer vos préférences dans les paramètres de votre navigateur. Leur désactivation peut affecter certaines fonctions."] },
+        { heading: "Publicité", body: ["Ce site affiche des annonces Google AdSense. Google et d’autres fournisseurs tiers utilisent des cookies pour diffuser des annonces selon vos visites précédentes sur ce site ou sur d’autres sites.", "Les cookies publicitaires permettent à Google et à ses partenaires de diffuser des annonces selon vos visites sur ce site et ailleurs sur Internet. Vous pouvez désactiver les annonces personnalisées sur https://adssettings.google.com et lire comment Google utilise les données sur https://policies.google.com/technologies/partner-sites."] },
         { heading: "Protection des données", body: ["Nous prenons des mesures de sécurité appropriées contre l’accès, la modification, la divulgation ou la destruction non autorisés des informations. Toutefois, aucune transmission en ligne ni méthode de stockage électronique n’est sécurisée à 100 %."] },
-        { heading: "Partage des informations", body: ["Nous ne vendons, ne louons ni ne partageons de données personnelles avec des tiers à des fins marketing. Des informations agrégées et non identifiantes peuvent être partagées à des fins d’analyse."] },
+        { heading: "Partage des informations", body: ["Nous ne vendons ni ne louons de données personnelles. Les régies publicitaires collectent des données au moyen de leurs propres cookies, comme indiqué dans la section Publicité. Des informations agrégées et non identifiantes peuvent être partagées à des fins d’analyse."] },
         { heading: "Vos droits", body: ["Vous disposez des droits suivants concernant vos données :"], items: ["Le droit d’accéder à vos données personnelles.", "Le droit de rectifier des données inexactes.", "Le droit de demander la suppression de vos données.", "Le droit de vous opposer au traitement de vos données."] },
         { heading: "Modifications de cette politique", body: ["Nous pouvons mettre à jour cette politique de confidentialité. Toute modification sera publiée sur cette page avec une nouvelle date de mise à jour."] },
-        { heading: "Contact", body: ["Pour toute question sur cette politique, contactez privacy@arabic-fonts.com."] },
+        { heading: "Contact", body: ["Pour toute question sur cette politique, contactez info@xfontat.com."] },
       ],
     },
     terms: {
@@ -292,7 +317,7 @@ export const localizedStaticPages: Record<SiteLocale, {
         { heading: "Limitation de responsabilité", body: ["Nous ne sommes pas responsables des dommages directs, indirects, accessoires, spéciaux ou consécutifs résultant de l’utilisation du site ou des polices, ou de l’impossibilité de les utiliser."] },
         { heading: "Modifications", body: ["Nous nous réservons le droit de modifier ces conditions à tout moment. Les modifications seront publiées sur cette page avec une nouvelle date de mise à jour. En continuant à utiliser le site, vous acceptez les modifications."] },
         { heading: "Droit applicable", body: ["Ces conditions sont régies et interprétées conformément aux lois applicables, sans égard aux règles de conflit de lois."] },
-        { heading: "Contact", body: ["Pour toute question sur ces conditions, contactez legal@arabic-fonts.com."] },
+        { heading: "Contact", body: ["Pour toute question sur ces conditions, contactez info@xfontat.com."] },
       ],
     },
   },

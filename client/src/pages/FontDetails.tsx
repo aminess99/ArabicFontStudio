@@ -14,8 +14,10 @@ import { arabicFontDescription, getFontProfile } from "@/lib/fontProfiles";
 import { specsFaqs, specsRows } from "@/lib/fontSpecs";
 import { categoryDescriptions, categoryUseCases } from "@/lib/arabicCategoryContent";
 import { Header } from "@/components/Header";
+import { licenseTextUrl } from "@/lib/fontLicense";
+import { missesAllah, missesAllahNote } from "@/lib/fontNotes";
 import { loadFont, generateFontFamily } from "@/lib/fontLoader";
-import { getFontPreviewSlug, getCanonicalFontSlug } from "@/lib/slugify";
+import { getFontPreviewUrl, getCanonicalFontSlug } from "@/lib/slugify";
 import { getCategorySlug } from "@/lib/categorySlug";
 import { detectFontFamily, getWeightLabel } from "@/lib/fontFamily";
 import { createBreadcrumbSchema, SITE_ORIGIN } from "@/lib/schemas";
@@ -110,7 +112,7 @@ export default function FontDetails() {
   const [match, params] = useRoute("/font/:slug");
   const slug = params?.slug;
   
-  const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
+  const [typedText, setPreviewText] = useState<string>();
   const [fontLoaded, setFontLoaded] = useState(false);
   const [favorites, setFavorites] = useFavorites();
   const { toast } = useToast();
@@ -138,10 +140,11 @@ export default function FontDetails() {
     });
   };
 
+  const previewText = typedText ?? (font && missesAllah(font) ? "الخط العربي جمال وإبداع" : "بسم الله الرحمن الرحيم");
   const fontFamily = font ? generateFontFamily(font.name) : '';
   const characterMapPreview = font
     ? {
-        src: `/font-previews/${getFontPreviewSlug(font)}.webp`,
+        src: getFontPreviewUrl(font),
         label: `خريطة حروف خط ${font.nameArabic || font.name} مع علامة مائية من xfontat.com`,
       }
     : undefined;
@@ -386,14 +389,14 @@ export default function FontDetails() {
                 <Button
                   ref={downloadButtonRef}
                   size="lg"
-                  className="flex-1 md:flex-none max-w-full h-auto min-h-11 py-2 whitespace-normal text-base"
+                  className="basis-full sm:basis-auto max-w-full h-auto min-h-11 py-2 whitespace-normal text-base"
                   onClick={handleDownload}
                   data-testid="button-download-font"
                 >
                   <Download className="ml-2 h-5 w-5" />
                   تحميل خط {font.nameArabic}
                 </Button>
-                <Button size="lg" variant="outline" className="text-base" asChild data-testid="link-write-with-font">
+                <Button size="lg" variant="outline" className="flex-1 text-base sm:flex-none" asChild data-testid="link-write-with-font">
                   <Link href={`/arabic-text-to-image?font=${encodeURIComponent(fontSlug)}`}>اكتب اسمك بهذا الخط</Link>
                 </Button>
                 <Button
@@ -456,7 +459,7 @@ export default function FontDetails() {
                         <span className="text-muted-foreground">الترخيص:</span>
                         <a
                           className="mr-2 font-medium underline underline-offset-4"
-                          href="/fonts/licenses/OFL-1.1.txt"
+                          href={licenseTextUrl(font.license)}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -492,6 +495,21 @@ export default function FontDetails() {
                       )}
                     </div>
                   )}
+                  {!font.license && (
+                    <div className="col-span-2 border-t pt-4 text-muted-foreground">
+                      لم يُتحقق من ترخيص هذا الخط بعد. راجع المصمم أو المصدر الأصلي قبل أي استخدام تجاري.
+                    </div>
+                  )}
+                  {missesAllah(font) && (
+                    <div className="col-span-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3" data-testid="note-missing-allah">
+                      {missesAllahNote("ar")}
+                    </div>
+                  )}
+                  <div className="col-span-2">
+                    <a href={`/copyright?font=${encodeURIComponent(font.slug)}`} className="text-muted-foreground underline underline-offset-4 hover:text-foreground" data-testid="link-report-font">
+                      هل أنت صاحب حقوق هذا الخط؟ أبلغنا
+                    </a>
+                  </div>
                   <div>
                     <span className="text-muted-foreground">السعر:</span>
                     <span className="mr-2 font-medium text-green-600 dark:text-green-400">مجاني</span>

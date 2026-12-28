@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { fitTitle } from "@/lib/fitTitle";
 
 interface SEOHeadProps {
   title: string;
@@ -14,13 +15,6 @@ interface SEOHeadProps {
   localized?: boolean;
   // The full hreflang set, for pages whose translations use different paths.
   exactAlternates?: { lang: string; href: string }[];
-}
-
-const MAX_TITLE_LENGTH = 65;
-
-// Mirrors fitTitle in server/seoHtml.ts so the rendered title matches the SSR one.
-function fitTitle(title: string) {
-  return title.length > MAX_TITLE_LENGTH ? title.replace(/\s*\|\s*xfontat$/, "") : title;
 }
 
 function buildAlternates(path: string, supplied: { lang: string; href: string }[]) {

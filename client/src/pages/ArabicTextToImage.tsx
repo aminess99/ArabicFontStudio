@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { textToImagePage, toolFaqSchema, zakhrafaPage } from "@/lib/toolPages";
+import { missesAllah } from "@/lib/fontNotes";
 import { findIntlTool, generatorCopy, ruqaaCopy, toolAlternates, toolPaths, type IntlLocale } from "@/lib/intlTools";
 import { findArabicName, namePath } from "@/lib/arabicNames";
 import { englishCategories, frenchCategories } from "@/lib/internationalContent";
@@ -144,7 +145,7 @@ export default function ArabicTextToImage() {
     return fonts.filter((font) =>
       (category === "الكل" || font.category === category)
       && (!query || font.name.toLowerCase().includes(query) || font.nameArabic.includes(query)),
-    );
+    ).sort((a, b) => Number(missesAllah(a)) - Number(missesAllah(b)));
   }, [fonts, category, search]);
 
   const selectedFont = fonts.find((font) => font.id === fontId);

@@ -1,0 +1,657 @@
+{
+ "تصميم/AE-Sharjah.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "تصميم/AE-Tarablus.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "تصميم/Alexandria-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)"
+ },
+ "تصميم/BadeenDisplay-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": null,
+  "copyright": "Copyright 2024 The Badeen Project Authors (https://github.com/haniadnansd/Badeen-Display)"
+ },
+ "تصميم/BlakaInk-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2019 The Blaka Project Authors (https://github.com/Gue3bara/Blaka)"
+ },
+ "تصميم/Cairo-Black-3.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "تصميم/Cairo-Bold-3.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "تصميم/Cairo-ExtraLight-3.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "تصميم/Cairo-Light-3.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "تصميم/Cairo-Regular-4.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "تصميم/Cairo-SemiBold-4.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "تصميم/UKIJMe.ttf": {
+  "license": "GNU LGPL",
+  "licenseNotice": "LGPL",
+  "copyright": "Uyghur Computer Science Association. Free distributed and all rights reserved. http://www.ukij.org"
+ },
+ "تصميم/Vazirmatn-VariableFont_wght.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)"
+ },
+ "تصميم/ae-rehan.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "تصميم/ae_AlBattar-1.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "تصميم/ae_Granada-1.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "تصميم/ae_Ostorah-1.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "ثلث/AM_Thulth_Regular_0.1.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2020, ali moshref (ali.moshref@yahoo.com), with Reserved Font Name AMoshref-Thulth. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "AMoshref-Thulth was drawn, designed and programed by Ali Moshref, it is an Open Font that distributed under OFL licesnce, appreciated if i got any comments or suggestions at my email addres: ali.moshref@yahoo.com."
+ },
+ "ثلث/DGTofanAlAqsa-Regular.ttf": {
+  "license": "GNU Affero General Public License v3",
+  "licenseNotice": "DG Tofan Al Aqsa This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details. You should have received a copy of the GNU Affero General Public License along with this program.",
+  "copyright": "DG Tofan Al Aqsa Copyright (c) 2023 . All rights reserved Hossam El Deen Ahmed"
+ },
+ "ثلث/DimaThulth2.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "SIL Open Font License 1.1 Copyright (c) 2018 Dima Software Group. All Rights Reserved.",
+  "copyright": "Copyright (c) 2018 Dima Software Group. All Rights Reserved."
+ },
+ "خطوط الحرة/Alkalami.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2015-2023, SIL International (http://www.sil.org/), with Reserved Font Names \"Alkalami\" and \"SIL\". This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with an FAQ at: http://scripts.sil.org/OFL ---------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ---------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under…",
+  "copyright": "Copyright (c) SIL International, 2015-2023"
+ },
+ "خطوط الحرة/Azar-Mehr-MSRS1.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Azar-Mehr-MSRS2.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Azar-Mehr-MSRS3.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Azar-Mehr-Monospaced-Sans-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Azar-Mehr-Monospaced-Sans-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Azar-Mehr-Monospaced-Serif-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Azar-Mehr-Monospaced-Serif-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2018, opentypeshop (opentypeshop.com), with Reserved Font Name AzarMehrMonospaced. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Dima-Barf-2-Bold.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Ver 2.0",
+  "copyright": "Copyright (c) 2016 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima-Barf-Bold.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Ver 2.0",
+  "copyright": "Copyright (c) 2016 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima-Fantasy2.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Ver 2.0",
+  "copyright": "Copyright (c) 2014 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima-Hall-Fetica-Bold.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Ver 2.0",
+  "copyright": "Copyright (c) 2016 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima-Mabella-Bold.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Ver 2.0",
+  "copyright": "Copyright (c) 2016 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima-Naskh.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Ver 2.0",
+  "copyright": "Copyright (c) 2016 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima-Nastaligh-Tahriri-regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2017 Dima Software Group. This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+  "copyright": "Copyright (c) 2017 Dima Software Group. This Font Software is licensed under the SIL Open Font License, Version 1.1."
+ },
+ "خطوط الحرة/Dima-Niloofar.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2013-2017, R.Balvardi - Dima Software Group",
+  "copyright": "Copyright (c) 2013-2017, R.Balvardi - Dima Software Group"
+ },
+ "خطوط الحرة/Dima-Salam.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Ver 2.0",
+  "copyright": "Copyright (c) 2016 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima-Shekasteh-Free.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "GNU/GPL Licence Version 2.0",
+  "copyright": "Copyright (c) 2016 by Dima Group. All rights reserved."
+ },
+ "خطوط الحرة/Dima.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) 2016 by Dima Software Group. All rights reserved."
+ },
+ "خطوط الحرة/Mikhak-Black.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain…",
+  "copyright": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+ },
+ "خطوط الحرة/Mikhak-Bold-2.ttf": {
+  "license": "Public domain (Unlicense)",
+  "licenseNotice": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means. In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. For more information, please refer to…",
+  "copyright": null
+ },
+ "خطوط الحرة/Mikhak-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain…",
+  "copyright": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+ },
+ "خطوط الحرة/Mikhak-Light-2.ttf": {
+  "license": "Public domain (Unlicense)",
+  "licenseNotice": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means. In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. For more information, please refer to…",
+  "copyright": null
+ },
+ "خطوط الحرة/Mikhak-Light.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain…",
+  "copyright": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+ },
+ "خطوط الحرة/Mikhak-Medium-2.ttf": {
+  "license": "Public domain (Unlicense)",
+  "licenseNotice": "This is free and unencumbered software released into the public domain. Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means. In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. For more information, please refer to…",
+  "copyright": null
+ },
+ "خطوط الحرة/Mikhak-Medium.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain…",
+  "copyright": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+ },
+ "خطوط الحرة/Mikhak-Thin-2.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2019, Amin Abedi (www.opentypeshop.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain…",
+  "copyright": "Copyright (c) 2019, Amin Abedi (www.opentypeshop.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+ },
+ "خطوط الحرة/Mikhak-Thin.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain…",
+  "copyright": "Copyright (c) 2019, Amin Abedi (www.fontamin.com|aminabedi68@gmail.com), with Reserved Font Name Mikhak. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL"
+ },
+ "خطوط الحرة/Pak-Type-Ajrak.ttf": {
+  "license": "GNU General Public License v2",
+  "licenseNotice": "PakType Ajrak Version 4.0 Latin script characters are taken from Universalis ADF Std Regular which has following license: \"Copyright Arkandis Digital Foundry, under GNU General Public Licence V2 and later, with font exception.\" Arabic glyphs designed by Ayaz Gul Soomro and OTF made by Lateef Sagar Shaikh. This font is free for distribution under GPL. Please visit groups.yahoo.com/group/paktype for more details. Copyright (c) Pakistani Typography. Source code can be found at: http://tech.groups.yahoo.com/group/paktype/files/PakType%20Fonts/ http://sourceforge.net/projects/paktype/ https://paktype.svn.sourceforge.net/svnroot/paktype/Fonts/ Features: Supports the following code pages in Unicode 6.1: * Arabic (0600 - 06FF) * Arabic Supplement (0750 - 077F) * Arabic Extended A (08A0 - 08FF) * Arabic Presentation Forms-A (FDF0 - FDFD) * Basic Latin (0000 - 007F) * Latin-1 Supplement (0080 - 00FF) * General Punctuation (2000 - 206F) * Currency Symbols (20A0 - 20CF) * Letterlike Symbols (2103, 2109, 2116, 2117, 211E, 2120, 2121, 2122, 2138) Embedding: Installable embedding allowed This is a free font; you can redistribute it and/or modify it under the terms of the GNU General Public…",
+  "copyright": "Latin script characters are taken from Universalis ADF Std Regular which has following license: \"Copyright Arkandis Digital Foundry, under GNU General Public Licence V2 and later, with font exception.\" Arabic glyphs designed by Ayaz Gul Soomro and OTF made by Lateef Sagar Shaikh. This font is free for distribution under GPL. Please visit groups.yahoo.com/group/paktype for more details. Copyright ("
+ },
+ "خطوط الحرة/Tanha-2.ttf": {
+  "license": "Bitstream Vera License",
+  "licenseNotice": "Changes by Saber Rastikerdar are in public domain. Fonts are (c) Bitstream (see below). DejaVu changes are in public domain. Bitstream Vera Fonts Copyright ------------------------------ Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license (\"Fonts\") and associated documentation files (the \"Font Software\"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions: The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces. The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words \"Bitstream\" or the…",
+  "copyright": "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. DejaVu changes are in public domain Changes by Saber Rastikerdar are in public domain."
+ },
+ "خطوط الحرة/Tanha.ttf": {
+  "license": "Bitstream Vera License",
+  "licenseNotice": "Changes by Saber Rastikerdar are in public domain. Fonts are (c) Bitstream (see below). DejaVu changes are in public domain. Bitstream Vera Fonts Copyright ------------------------------ Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license (\"Fonts\") and associated documentation files (the \"Font Software\"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions: The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces. The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing either the words \"Bitstream\" or the…",
+  "copyright": "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. DejaVu changes are in public domain Changes by Saber Rastikerdar are in public domain."
+ },
+ "خطوط الحرة/Vazir-Code.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Changes by Saber Rastikerdar are in public domain. Glyphs and data from Inconsolata font are licensed under the SIL Open Font License. Fonts are (c) Bitstream (see below). DejaVu changes are in public domain. Bitstream Vera Fonts Copyright ------------------------------ Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license (\"Fonts\") and associated documentation files (the \"Font Software\"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions: The above copyright and trademark notices and this permission notice shall be included in all copies of one or more of the Font Software typefaces. The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if…",
+  "copyright": "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. DejaVu changes are in public domain Changes by Saber Rastikerdar are in public domain. Non-Arabic(Latin) glyphs and data are imported from Inconsolata font under the the SIL Open Font License. Inconsolata Font Created by Raph Levien using his own tools and FontForge. Copyright 2006 Raph Levien. Released under the SIL Open Font License, htt"
+ },
+ "خطوط الحرة/XM-Vahid-Bold-Italic.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/XM-Vahid-Bold.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/XM-Vahid-Italic.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/XM-Vahid.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/XP-Ziba-Bold-Italic.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/XP-Ziba-Bold.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/XP-Ziba-Italic.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/XP-Ziba.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "GNU General Public License",
+  "copyright": "Copyright (c) Irmug.org, 2007. All rights reserved."
+ },
+ "خطوط الحرة/ae-Arab.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "خطوط الحرة/ae-Dimnah.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "خطوط الحرة/ae-Graph.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "خطوط الحرة/ae-Hor.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "خطوط الحرة/ae-Japan.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "خطوط الحرة/ae-Nice.ttf": {
+  "license": "GNU General Public License",
+  "licenseNotice": "http://www.gnu.org/copyleft/gpl.html",
+  "copyright": "Typeface and data © 2003, Arabeyes.org. This font is distributed under the terms of GPL license."
+ },
+ "رقعة/ArefRuqaa-Bold-1.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015-2021 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa), with Reserved Font Name EURM10."
+ },
+ "رقعة/Tasees-Bold.ttf": {
+  "license": "GNU LGPL",
+  "licenseNotice": "LGPL",
+  "copyright": "Uyghur Computer Science Association. Free distributed and all rights reserved. http://www.ukij.org"
+ },
+ "فوتوشوب/Amiri Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2010, 2012, Khaled Hosny (<khaledhosny@eglug.org>), with Reserved Font Name Amiri. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2010, 2012, Khaled Hosny <khaledhosny@eglug.org>. Portions copyright (c) 2010, Sebastian Kosch <sebastian@aldusleaf.org> This Font Software is licensed under the Open Font License, Version 1.1."
+ },
+ "فوتوشوب/Amiri Boldslanted.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2010, 2012, Khaled Hosny (<khaledhosny@eglug.org>), with Reserved Font Name Amiri. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2010, 2012, Khaled Hosny <khaledhosny@eglug.org>. Portions copyright (c) 2010, Sebastian Kosch <sebastian@aldusleaf.org> This Font Software is licensed under the Open Font License, Version 1.1."
+ },
+ "فوتوشوب/Amiri Quran.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2010, 2012, Khaled Hosny (<khaledhosny@eglug.org>), with Reserved Font Name Amiri. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2010, 2012, Khaled Hosny <khaledhosny@eglug.org>. Portions copyright (c) 2010, Sebastian Kosch <sebastian@aldusleaf.org> This Font Software is licensed under the Open Font License, Version 1.1."
+ },
+ "فوتوشوب/Amiri Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2010, 2012, Khaled Hosny (<khaledhosny@eglug.org>), with Reserved Font Name Amiri. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2010, 2012, Khaled Hosny <khaledhosny@eglug.org>. Portions copyright (c) 2010, Sebastian Kosch <sebastian@aldusleaf.org> This Font Software is licensed under the Open Font License, Version 1.1."
+ },
+ "فوتوشوب/Amiri Slanted.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "Copyright (c) 2010, 2012, Khaled Hosny (<khaledhosny@eglug.org>), with Reserved Font Name Amiri. This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL ----------------------------------------------------------- SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007 ----------------------------------------------------------- PREAMBLE The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others. The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this…",
+  "copyright": "Copyright (c) 2010, 2012, Khaled Hosny <khaledhosny@eglug.org>. Portions copyright (c) 2010, Sebastian Kosch <sebastian@aldusleaf.org> This Font Software is licensed under the Open Font License, Version 1.1."
+ },
+ "فوتوشوب/Cairo-Black.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Cairo-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Cairo-ExtraLight.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Cairo-Light.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Cairo-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Cairo-SemiBold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/DroidNaskh-Bold.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Digitized data copyright © 2010, Google Corporation."
+ },
+ "فوتوشوب/DroidNaskh-Regular.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Digitized data copyright © 2010, Google Corporation."
+ },
+ "فوتوشوب/DroidSansArabic.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Digitized data copyright © 2010, Google Corporation."
+ },
+ "فوتوشوب/ElMessiri-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015 The El Messiri Project Authors."
+ },
+ "فوتوشوب/ElMessiri-Medium.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015 The El Messiri Project Authors."
+ },
+ "فوتوشوب/ElMessiri-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015 The El Messiri Project Authors."
+ },
+ "فوتوشوب/ElMessiri-SemiBold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015 The El Messiri Project Authors."
+ },
+ "فوتوشوب/Hafs Font v0.09.otf": {
+  "license": "ترخيص مجمع الملك فهد لطباعة المصحف الشريف: الاستخدام والنسخ والتوزيع مجاناً بشرط عدم البيع أو التعديل",
+  "licenseNotice": "ELECTRONIC END-USER LICENSE AGREEMENT By installing this Font You accept all the terms and conditions of this Agreement. Copyright (c) 2010 by King Fahd Glorious Quran Printing Complex (KFGQPC), AlMadinah AlMunawarrah, Kingdom of Saudi Arabia. All Rights Reserved. KFGQPC retains full title and ownership of this Typeface both as artwork and font software. This Agreement does not grant you any intellectual property rights in the Font. Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions: 1. The Font Software cannot be Sold, Modified, Altered, Translated, Reverse Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the Source Code of this Font in no means. 2. The Font Software is provided \"AS IS\", and KFGQPC makes no warranties as to its use or performance, fitness for a particular purpose. KFGQPC does not and cannot warrant the performance or results you may obtain by using the Font. In no event shall KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, arising from, out of the use or inability to…",
+  "copyright": "The digitally signed machine readable Typeface(Font) licensed to you is copyrighted ©, (2010), King Fahd Glorious Quran Printing Complex. ISBN: 978-603-8010-15-0, Accession No. 1430/7278 All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex."
+ },
+ "فوتوشوب/Lalezar-Regular.otf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015 Borna Izadpanah (www.borna.design)."
+ },
+ "فوتوشوب/Lemonada-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2011 The Lemonada Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Lemonada-Light.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2011 The Lemonada Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Lemonada-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2011 The Lemonada Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Lemonada-SemiBold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2011 The Lemonada Project Authors (gaber@gaberism.net)"
+ },
+ "فوتوشوب/Sukar Black.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright (c) 2016, Dario Manuel Muhafara, Ghiath Alsory (only Arabic glyphs), with Reserved Font Name \"Sukar\"."
+ },
+ "فوتوشوب/Sukar Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright (c) 2016, Dario Manuel Muhafara, Ghiath Alsory (only Arabic glyphs), with Reserved Font Name \"Sukar\"."
+ },
+ "فوتوشوب/Sukar Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright (c) 2016, Dario Manuel Muhafara, Ghiath Alsory (only Arabic glyphs), with Reserved Font Name \"Sukar\"."
+ },
+ "فوتوشوب/Tajawal-Black.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "http://scripts.sil.org/OFL",
+  "copyright": "(c) 2017 by Boutros International. All rights reserved."
+ },
+ "فوتوشوب/Tajawal-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "http://scripts.sil.org/OFL",
+  "copyright": "(c) 2017 by Boutros International. All rights reserved."
+ },
+ "فوتوشوب/Tajawal-ExtraBold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "http://scripts.sil.org/OFL",
+  "copyright": "(c) 2017 by Boutros International. All rights reserved."
+ },
+ "فوتوشوب/Tajawal-ExtraLight.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "http://scripts.sil.org/OFL",
+  "copyright": "(c) 2017 by Boutros International. All rights reserved."
+ },
+ "فوتوشوب/Tajawal-Light.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "http://scripts.sil.org/OFL",
+  "copyright": "(c) 2017 by Boutros International. All rights reserved."
+ },
+ "فوتوشوب/Tajawal-Medium.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "http://scripts.sil.org/OFL",
+  "copyright": "(c) 2017 by Boutros International. All rights reserved."
+ },
+ "فوتوشوب/Tajawal-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "http://scripts.sil.org/OFL",
+  "copyright": "(c) 2017 by Boutros International. All rights reserved."
+ },
+ "كوفي/DroidKufi-Regular.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Digitized data copyright © 2010, Google Corporation."
+ },
+ "كوفي/KFGQPC_KufiSty_v11 (1).ttf": {
+  "license": "ترخيص مجمع الملك فهد لطباعة المصحف الشريف: الاستخدام والنسخ والتوزيع مجاناً بشرط عدم البيع أو التعديل",
+  "licenseNotice": "ELECTRONIC END-USER LICENSE AGREEMENT By installing this Font You accept all the terms and conditions of this Agreement. Copyright (c) 2023 by King Fahd Glorious Quran Printing Complex (KFGQPC), AlMadinah AlMunawarrah, Kingdom of Saudi Arabia. All Rights Reserved. KFGQPC retains full title and ownership of this Typeface both as artwork and font software. This Agreement does not grant you any intellectual property rights in the Font. Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions: 1. The Font Software cannot be Sold, Modified, Altered, Translated, Reverse Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the Source Code of this Font in no means. 2. The Font Software is provided \"AS IS\", and KFGQPC makes no warranties as to its use or performance, fitness for a particular purpose. KFGQPC does not and cannot warrant the performance or results you may obtain by using the Font. In no event shall KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, arising from, out of the use or inability to…",
+  "copyright": "The digitally signed machine readable Typeface(Font) licensed to you is copyrighted, (2023), King Fahd Glorious Quran Printing Complex. All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex."
+ },
+ "كوفي/Noto Kufi Arabic.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+  "copyright": "Copyright 2010 Google Inc. All Rights Reserved."
+ },
+ "كوفي/NotoKufiArabic-Bold.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Copyright 2010 Google Inc. All Rights Reserved."
+ },
+ "كوفي/NotoKufiArabic-Regular.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Copyright 2010 Google Inc. All Rights Reserved."
+ },
+ "كوفي/ReemKufiFun-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015-2022 The Reem Kufi Fun Project Authors (https://github.com/aliftype/reem-kufi)."
+ },
+ "كوفي/ReemKufiFun-Medium.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+  "copyright": "Copyright 2015-2022 The Reem Kufi Fun Project Authors (https://github.com/aliftype/reem-kufi)."
+ },
+ "نستعليق/NotoNastaliqUrdu-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+  "copyright": "Copyright 2017 Google Inc. All Rights Reserved."
+ },
+ "نستعليق/NotoNastaliqUrdu-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.",
+  "copyright": "Copyright 2014 Google Inc. All Rights Reserved."
+ },
+ "نسخ/Cairo-Play-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+ },
+ "نسخ/Cairo-Play-ExtraBold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+ },
+ "نسخ/Cairo-Play-ExtraLight.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+ },
+ "نسخ/Cairo-Play-Light.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+ },
+ "نسخ/Cairo-Play-Medium.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+ },
+ "نسخ/Cairo-Play-Regular-2.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+ },
+ "نسخ/Cairo-Play-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
+ },
+ "نسخ/DroidNaskh-Bold.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Digitized data copyright © 2010, Google Corporation."
+ },
+ "نسخ/DroidNaskh-Regular.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Digitized data copyright © 2010, Google Corporation."
+ },
+ "نسخ/DroidSansArabic.ttf": {
+  "license": "Apache License 2.0",
+  "licenseNotice": "Licensed under the Apache License, Version 2.0",
+  "copyright": "Digitized data copyright © 2010, Google Corporation."
+ },
+ "نسخ/Marhey-Bold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2022 The Marhey Project Authors (https://github.com/namelatype/Marhey)"
+ },
+ "نسخ/Marhey-Light.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2022 The Marhey Project Authors (https://github.com/namelatype/Marhey)"
+ },
+ "نسخ/Marhey-Medium.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2022 The Marhey Project Authors (https://github.com/namelatype/Marhey)"
+ },
+ "نسخ/Marhey-Regular.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2022 The Marhey Project Authors (https://github.com/namelatype/Marhey)"
+ },
+ "نسخ/Marhey-SemiBold.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright 2022 The Marhey Project Authors (https://github.com/namelatype/Marhey)"
+ },
+ "نسخ/Sukar-Black-1.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright (c) 2016, Dario Manuel Muhafara, Ghiath Alsory (only Arabic glyphs), with Reserved Font Name \"Sukar\"."
+ },
+ "نسخ/Sukar-Bold-1.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright (c) 2016, Dario Manuel Muhafara, Ghiath Alsory (only Arabic glyphs), with Reserved Font Name \"Sukar\"."
+ },
+ "نسخ/Sukar-Regular-1.ttf": {
+  "license": "SIL Open Font License 1.1",
+  "licenseNotice": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+  "copyright": "Copyright (c) 2016, Dario Manuel Muhafara, Ghiath Alsory (only Arabic glyphs), with Reserved Font Name \"Sukar\"."
+ },
+ "نسخ/UthmanTN1_Ver07.otf": {
+  "license": "ترخيص مجمع الملك فهد لطباعة المصحف الشريف: الاستخدام والنسخ والتوزيع مجاناً بشرط عدم البيع أو التعديل",
+  "licenseNotice": "ELECTRONIC END-USER LICENSE AGREEMENT By installing this Font You accept all the terms and conditions of this Agreement. Copyright (c) 2008 by King Fahd Glorious Quran Printing Complex (KFGQPC), Al-?Madinah Munawarrah, Kingdom of Saudi Arabia. All Rights Reserved. The Font is ?owned by KFGQPC and its structure, organization and code are the valuable asset of ?KFGQPC. This Agreement does not grant you any intellectual property rights in the Font. Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font ?accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions: 1. The Font Software cannot be Sold, Modified, Altered, Translated, Reverse ?Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the ?Source Code of this Font in no means. 2. The Font Software is provided \"AS IS\", and KFGQPC makes no warranties as to its ?use or performance, fitness for a particular purpose. KFGQPC does not and cannot ?warrant the performance or results you may obtain by using the Font. In no event shall ?KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, ?arising from, out of the…",
+  "copyright": "The digitally signed machine readable Typeface(Font) licensed to you is copyrighted ©, (2008), King Fahd Glorious Quran Printing Complex. All rights reserved. This Font is now the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex."
+ },
+ "نسخ/UthmanicHafs1 Ver09.otf": {
+  "license": "ترخيص مجمع الملك فهد لطباعة المصحف الشريف: الاستخدام والنسخ والتوزيع مجاناً بشرط عدم البيع أو التعديل",
+  "licenseNotice": "ELECTRONIC END-USER LICENSE AGREEMENT By installing this Font You accept all the terms and conditions of this Agreement. Copyright (c) 2010 by King Fahd Glorious Quran Printing Complex (KFGQPC), AlMadinah AlMunawarrah, Kingdom of Saudi Arabia. All Rights Reserved. KFGQPC retains full title and ownership of this Typeface both as artwork and font software. This Agreement does not grant you any intellectual property rights in the Font. Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions: 1. The Font Software cannot be Sold, Modified, Altered, Translated, Reverse Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the Source Code of this Font in no means. 2. The Font Software is provided \"AS IS\", and KFGQPC makes no warranties as to its use or performance, fitness for a particular purpose. KFGQPC does not and cannot warrant the performance or results you may obtain by using the Font. In no event shall KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, arising from, out of the use or inability to…",
+  "copyright": "The digitally signed machine readable Typeface(Font) licensed to you is copyrighted ©, (2010), King Fahd Glorious Quran Printing Complex. ISBN: 978-603-8010-15-0, Accession No. 1430/7278 All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex."
+ }
+}

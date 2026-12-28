@@ -141,6 +141,11 @@ export function Footer() {
                   شروط الاستخدام
                 </Link>
               </li>
+              <li>
+                <Link href="/copyright" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-copyright">
+                  الإبلاغ عن حقوق الملكية
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
