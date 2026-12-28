@@ -324,7 +324,7 @@ export function templateLabel(id: string, arabicLabel: string, locale: CardLocal
 }
 
 const FONT_LABELS: Record<CardFontId, string> = {
-  thuluth: "Thuluth — Layla",
+  thuluth: "Thuluth — A. Moshref",
   gulzar: "Nastaliq — Gulzar",
   rakkas: "Rakkas",
   katibeh: "Katibeh",

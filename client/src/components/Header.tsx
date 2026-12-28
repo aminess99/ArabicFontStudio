@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { Heart, Menu, Search, Type } from "lucide-react";
+import { useState } from "react";
+import { Heart, Menu, Search } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useFavorites } from "@/hooks/use-favorites";
+import { PreviewBar } from "./PreviewBar";
 import { ThemeToggle } from "./ThemeToggle";
 import { localeSwitchPath } from "@/lib/intlTools";
 
@@ -38,34 +38,10 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
   const [favorites] = useFavorites();
   const [localQuery, setLocalQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [previewCollapsed, setPreviewCollapsed] = useState(false);
-  const previewFocusedRef = useRef(false);
-  const lastScrollYRef = useRef(0);
-  // The favourites page exists only in Arabic.
-  const switchFrom = location === "/favorites" ? "/" : location;
-  const englishPath = localeSwitchPath("en", switchFrom);
-  const frenchPath = localeSwitchPath("fr", switchFrom);
+  const englishPath = localeSwitchPath("en", location);
+  const frenchPath = localeSwitchPath("fr", location);
   const query = onSearchChange ? searchQuery ?? "" : localQuery;
   const showPreview = Boolean(onPreviewTextChange);
-
-  useEffect(() => {
-    if (!showPreview) return;
-    const handleScroll = () => {
-      if (previewFocusedRef.current) return;
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollYRef.current;
-      if (currentY < 72) {
-        setPreviewCollapsed(false);
-      } else if (delta > 12) {
-        setPreviewCollapsed(true);
-      } else if (delta < -12) {
-        setPreviewCollapsed(false);
-      }
-      lastScrollYRef.current = currentY;
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [showPreview]);
 
   const submitSearch = (event: React.FormEvent) => {
     event.preventDefault();
@@ -178,54 +154,8 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
         </div>
       </div>
 
-      {showPreview && (
-        <div
-          className={`bg-muted/30 overflow-hidden transition-all duration-200 md:max-h-40 md:opacity-100 ${
-            previewCollapsed ? "max-h-0 opacity-0 pointer-events-none md:pointer-events-auto" : "max-h-40 opacity-100"
-          }`}
-        >
-          <div className="container mx-auto px-3 md:px-4 py-2 md:py-3">
-            <div className="space-y-3 md:space-y-0 md:flex md:items-center md:gap-3">
-              <div className="flex-1 min-w-0 md:min-w-[200px]">
-                <label htmlFor="header-preview-text" className="sr-only">نص معاينة الخطوط</label>
-                <Input
-                  id="header-preview-text"
-                  type="text"
-                  placeholder="اكتب نصاً لمعاينته بكل الخطوط..."
-                  value={previewText ?? ""}
-                  onChange={(e) => onPreviewTextChange?.(e.target.value)}
-                  onFocus={() => {
-                    previewFocusedRef.current = true;
-                    setPreviewCollapsed(false);
-                  }}
-                  onBlur={() => {
-                    previewFocusedRef.current = false;
-                  }}
-                  data-testid="input-preview-text"
-                  className="h-10 bg-background text-sm md:text-base"
-                />
-              </div>
-
-              {onFontSizeChange && (
-                <div className="flex items-center gap-2 md:gap-3 w-full md:w-auto">
-                  <Type className="h-4 w-4 text-muted-foreground shrink-0" aria-hidden="true" />
-                  <div className="flex-1 md:w-32">
-                    <Slider
-                      value={[fontSize]}
-                      onValueChange={(value) => onFontSizeChange(value[0])}
-                      min={16}
-                      max={72}
-                      step={2}
-                      aria-label={`حجم خط المعاينة: ${fontSize} بكسل`}
-                      data-testid="slider-font-size-header"
-                    />
-                  </div>
-                  <span className="text-xs md:text-sm text-muted-foreground shrink-0 min-w-[2.5rem]">{fontSize}px</span>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+      {onPreviewTextChange && (
+        <PreviewBar previewText={previewText ?? ""} onPreviewTextChange={onPreviewTextChange} fontSize={fontSize} onFontSizeChange={onFontSizeChange} />
       )}
     </header>
   );

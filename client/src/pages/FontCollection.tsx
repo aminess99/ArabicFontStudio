@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { FontGrid, FontGridSkeleton } from "@/components/FontGrid";
 import { FontListItem } from "@/components/FontListItem";
 import { Pagination } from "@/components/Pagination";
+import { CollectionGuide } from "@/components/CollectionGuide";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
 import { localizedCollections } from "@/lib/localizedPagesContent";
@@ -165,15 +166,7 @@ export default function FontCollection() {
             </Link>
           </div>
         )}
-        {collection.guide && (
-          <section className="mb-4 rounded-lg border p-4 md:p-5">
-            <h2 className="text-lg md:text-xl font-bold mb-3">{collection.guide.heading}</h2>
-            <ol className="list-decimal space-y-2 ps-5 text-sm md:text-base leading-relaxed">
-              {collection.guide.steps.map((step) => <li key={step}>{step}</li>)}
-            </ol>
-            {collection.guide.note && <p className="mt-3 text-xs md:text-sm text-muted-foreground">{collection.guide.note}</p>}
-          </section>
-        )}
+        {collection.guide && <CollectionGuide guide={collection.guide} />}
       </div>
 
       <main className="flex-1 container mx-auto px-3 md:px-4 py-4 md:py-6">

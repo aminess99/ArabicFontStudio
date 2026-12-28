@@ -19,6 +19,8 @@ export type ToolTile = { href: string; icon: ToolIcon; title: string; text: stri
 // of small icon tiles on phones, so the font list stays near the top, and
 // cards with a description from md up.
 export function ToolTiles({ tools, heading }: { tools: ToolTile[]; heading?: string }) {
+  // Seven tiles in a row leave no room for the icon beside the text.
+  const stacked = tools.length > 6;
   return (
     <section className="mt-4" aria-label={heading}>
       {heading && <h2 className="mb-3 hidden text-xl font-semibold md:block">{heading}</h2>}
@@ -32,7 +34,7 @@ export function ToolTiles({ tools, heading }: { tools: ToolTile[]; heading?: str
             <li key={tool.href} className="w-[104px] shrink-0 md:w-[180px] lg:w-auto">
               <Link
                 href={tool.href}
-                className="group flex h-full flex-col items-center gap-2 rounded-lg border bg-card p-3 text-center transition-colors hover:border-primary md:flex-row md:items-start md:gap-3 md:p-4 md:text-start"
+                className={`group flex h-full flex-col items-center gap-2 rounded-lg border bg-card p-3 text-center transition-colors hover:border-primary md:items-start md:gap-3 md:p-4 md:text-start ${stacked ? "" : "md:flex-row"}`}
                 data-testid={`card-tool-${tool.icon}`}
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">

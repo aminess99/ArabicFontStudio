@@ -3,18 +3,27 @@ import { useState, useEffect, useMemo } from "react";
 import { specsFaqs, specsRows } from "@/lib/fontSpecs";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { Heart } from "lucide-react";
+import { Download, Heart } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
-import { getCollectionBySlug } from "@/lib/collectionsData";
-import { localizedCollections, localizedStaticPages } from "@/lib/localizedPagesContent";
-import { englishCategories, englishHome, frenchCategories, frenchHome } from "@/lib/internationalContent";
+import { collectionFonts as collectionMembers, getCollectionBySlug } from "@/lib/collectionsData";
+import { localizedCollectionGuides, localizedCollections, localizedStaticPages } from "@/lib/localizedPagesContent";
+import { categoryLabelFor, englishCategories, englishHome, frenchCategories, frenchHome } from "@/lib/internationalContent";
 import { blogPosts } from "@/lib/blogData";
 import { fullBlogTranslations, localizedBlogPosts } from "@/lib/blogTranslations";
 import { renderMarkdownToHtml } from "@shared/markdown";
 import { generateFontFamily, loadFont } from "@/lib/fontLoader";
 import { getFontPreviewUrl, getCanonicalFontSlug } from "@/lib/slugify";
 import { detectFontFamily, groupFontsByFamily } from "@/lib/fontFamily";
-import { LocalizedFontRow } from "@/components/LocalizedFontRow";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { CollectionGuide } from "@/components/CollectionGuide";
+import { FontGrid, FontGridSkeleton } from "@/components/FontGrid";
+import { FontListItem } from "@/components/FontListItem";
+import { Pagination } from "@/components/Pagination";
+import { RelatedFontCard } from "@/components/RelatedFontCard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { licenseTextUrl } from "@/lib/fontLicense";
+import { toolPaths } from "@/lib/intlTools";
 import { CONTACT_EMAIL, ContactForm, contactLabels } from "@/components/ContactForm";
 import { IntlFooter, IntlHeader } from "@/components/IntlShell";
 import { blogPostPath, blogSeo, originalBlogSlug } from "@/lib/blogSlugs";
@@ -44,91 +53,6 @@ const categoryArticleKeywords: Record<string, string[]> = {
   "فوتوشوب": ["فوتوشوب", "تصميم", "سوشال"],
   "نستعليق": ["نستعليق", "فارسي", "خطوط عربية"],
 };
-
-function LocalizedHeader({
-  locale,
-  languages,
-  searchQuery,
-  onSearchChange,
-  previewText,
-  onPreviewTextChange,
-  previewSize,
-  onPreviewSizeChange,
-  onSearchSubmit,
-}: {
-  locale: "en" | "fr";
-  languages: { ar: string; en: string; fr: string };
-  searchQuery: string;
-  onSearchChange: (value: string) => void;
-  previewText: string;
-  onPreviewTextChange: (value: string) => void;
-  previewSize: number;
-  onPreviewSizeChange: (value: number) => void;
-  onSearchSubmit: () => void;
-}) {
-  const homeCopy = locale === "fr" ? frenchHome : englishHome;
-  const [showPreviewTools, setShowPreviewTools] = useState(false);
-  return (
-    <IntlHeader locale={locale} languages={languages}>
-        <form
-          className="mt-3 grid grid-cols-[1fr_auto] gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(180px,1fr)_minmax(180px,1fr)_240px_auto]"
-          onSubmit={(event) => {
-            event.preventDefault();
-            onSearchSubmit();
-          }}
-        >
-          <label className="order-1 grid gap-1 text-xs font-medium sm:order-none">
-            {homeCopy.searchLabel}
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(event) => onSearchChange(event.target.value)}
-              placeholder={homeCopy.searchPlaceholder}
-              className="h-10 rounded-md border bg-background px-3 text-base font-normal"
-            />
-          </label>
-          {/* Preview controls fold away on phones so content starts near the top. */}
-          <button
-            type="button"
-            onClick={() => setShowPreviewTools((value) => !value)}
-            aria-expanded={showPreviewTools}
-            className="order-3 col-span-2 text-start text-xs text-muted-foreground underline underline-offset-4 sm:hidden"
-          >
-            {locale === "fr" ? "Options de prévisualisation" : "Preview options"}
-          </button>
-          <label className={`order-4 col-span-2 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:col-span-1 sm:grid`}>
-            {homeCopy.previewLabel}
-            <input
-              value={previewText}
-              onChange={(event) => onPreviewTextChange(event.target.value)}
-              placeholder={homeCopy.previewPlaceholder}
-              dir="auto"
-              className="h-10 rounded-md border bg-background px-3 text-base font-normal"
-            />
-          </label>
-          <label className={`order-5 col-span-2 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:col-span-1 sm:grid`}>
-            <span className="flex items-center justify-between gap-3">
-              <span>{homeCopy.previewSizeLabel}</span>
-              <span className="text-xs text-muted-foreground">{previewSize}px</span>
-            </span>
-            <input
-              type="range"
-              min={16}
-              max={72}
-              step={2}
-              value={previewSize}
-              onChange={(event) => onPreviewSizeChange(Number(event.target.value))}
-              aria-label={`${homeCopy.previewSizeLabel}: ${previewSize}px`}
-              className="h-10 w-full accent-primary"
-            />
-          </label>
-          <button type="submit" className="order-2 h-10 self-end rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground sm:order-none">
-            {locale === "fr" ? "Rechercher" : "Search"}
-          </button>
-        </form>
-    </IntlHeader>
-  );
-}
 
 function LocalizedFontVariantCard({
   font,
@@ -209,7 +133,7 @@ export default function LocalizedContentPage() {
   const collectionData = collectionSlug ? getCollectionBySlug(collectionSlug) : undefined;
   const translatedCollection = collectionSlug ? localizedCollections[locale][collectionSlug] : undefined;
   const categoriesParam = collectionData?.categories.map((category) => encodeURIComponent(category)).join(",") || "";
-  const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
+  const [typedText, setPreviewText] = useState<string>();
   const [previewSize, setPreviewSize] = useState(48);
   const [searchQuery, setSearchQuery] = useState("");
   const [collectionPage, setCollectionPage] = useState(1);
@@ -229,14 +153,16 @@ export default function LocalizedContentPage() {
     enabled: Boolean(font?.category),
   });
 
+  const previewText = typedText ?? (font && missesAllah(font) ? "الخط العربي جمال وإبداع" : "بسم الله الرحمن الرحيم");
+
   const filteredCollectionFonts = useMemo(
-    () => collectionFonts
+    () => (collectionData ? collectionMembers(collectionData, collectionFonts) : collectionFonts)
       .filter((item) => !searchQuery.trim()
         || item.name.toLowerCase().includes(searchQuery.trim().toLowerCase())
         || item.nameArabic.includes(searchQuery.trim())
         || Boolean(item.designer?.toLowerCase().includes(searchQuery.trim().toLowerCase())))
       .sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime()),
-    [collectionFonts, searchQuery],
+    [collectionData, collectionFonts, searchQuery],
   );
   const groupedCollectionFonts = useMemo(() => groupFontsByFamily(filteredCollectionFonts), [filteredCollectionFonts]);
   const collectionPageSize = 15;
@@ -268,7 +194,7 @@ export default function LocalizedContentPage() {
     ? sameCategoryFonts.filter((item) => item.id !== font.id && detectFontFamily(item.name) === fontFamily)
     : [];
   const relatedFonts = font
-    ? sameCategoryFonts.filter((item) => item.id !== font.id && detectFontFamily(item.name) !== fontFamily).slice(0, 6)
+    ? sameCategoryFonts.filter((item) => item.id !== font.id && !item.duplicateOf && detectFontFamily(item.name) !== fontFamily).slice(0, 6)
     : [];
   const articleKeywords = font ? (categoryArticleKeywords[font.category] || ["خطوط عربية"]) : [];
   const relatedArticles = font
@@ -472,13 +398,15 @@ export default function LocalizedContentPage() {
         inLanguage: locale,
       };
 
+  const collectionGuide = collectionSlug ? localizedCollectionGuides[locale][collectionSlug] : undefined;
+  const toggleFavorite = (fontId: string) => setFavorites((current) => {
+    const next = new Set(current);
+    if (next.has(fontId)) next.delete(fontId);
+    else next.add(fontId);
+    return next;
+  });
   const pageTitle = staticPage?.title;
   const notFound = !fontSlug && !collectionSlug && !staticPage && !isDesign && !isBlogIndex && !(blogPost && localizedBlogPost);
-  const handleLocalizedSearchSubmit = () => {
-    if (collectionSlug) return;
-    const query = searchQuery.trim();
-    window.location.assign(`/${locale}${query ? `?q=${encodeURIComponent(query)}` : ""}`);
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground" dir="ltr">
@@ -492,104 +420,106 @@ export default function LocalizedContentPage() {
         direction="ltr"
         alternates={alternates}
       />
-      <LocalizedHeader
+      <IntlHeader
         locale={locale}
         languages={languagePaths}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        previewText={previewText}
-        onPreviewTextChange={setPreviewText}
-        previewSize={previewSize}
-        onPreviewSizeChange={setPreviewSize}
-        onSearchSubmit={handleLocalizedSearchSubmit}
+        {...(collectionSlug ? {
+          searchQuery,
+          onSearchChange: setSearchQuery,
+          previewText,
+          onPreviewTextChange: setPreviewText,
+          fontSize: previewSize,
+          onFontSizeChange: setPreviewSize,
+        } : {})}
       />
-      <main className="container mx-auto max-w-5xl px-4 py-8 md:py-12">
+      {translatedCollection && (
+        <Breadcrumb dir="ltr" items={[{ label: currentLabel ? "Accueil" : "Home", href: `/${locale}` }, { label: translatedCollection.title, href: canonicalPath }]} />
+      )}
+      <main className={`container mx-auto px-3 py-6 md:px-4 md:py-8 ${fontSlug || collectionSlug ? "" : "max-w-5xl"}`}>
         {fontSlug ? (
           fontLoading ? <p>{currentLabel ? "Chargement…" : "Loading…"}</p> : !font ? (
             <section><h1 className="text-3xl font-bold">{currentLabel ? "Police introuvable" : "Font not found"}</h1><Link className="mt-4 inline-block underline" href={`/${locale}`}>{currentLabel ? "Retour à l’accueil" : "Return home"}</Link></section>
           ) : (
             <article>
-              <nav className="mb-5 text-sm text-muted-foreground" aria-label={currentLabel ? "Fil d’Ariane" : "Breadcrumb"}>
-                <Link href={`/${locale}`}>{currentLabel ? "Accueil" : "Home"}</Link>
-                {" / "}
-                <Link href={`/${locale}/fonts/${localizedFont?.category?.slug || "kufi"}`}>
-                  {localizedFont?.categoryName}
-                </Link>
-                {" / "}
-                <span aria-current="page">{font.name}</span>
-              </nav>
+              <div className="mb-6 [&_.container]:max-w-none [&_.container]:px-0">
+                <Breadcrumb
+                  dir="ltr"
+                  items={[
+                    { label: currentLabel ? "Accueil" : "Home", href: `/${locale}` },
+                    ...(localizedFont?.category ? [{ label: localizedFont.categoryName, href: `/${locale}/fonts/${localizedFont.category.slug}` }] : []),
+                    { label: font.name, href: canonicalPath },
+                  ]}
+                />
+              </div>
               <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
                 <div className="min-w-0">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h1 className="text-3xl font-bold">{fontLabels.heading(font.name)}</h1>
-                      <p className="mt-2 text-lg text-muted-foreground" lang="ar" dir="rtl">{font.nameArabic}</p>
+                  <h1 className="text-2xl font-bold md:text-3xl">{fontLabels.heading(font.name)}</h1>
+                  {font.nameArabic !== font.name && <p className="mt-2 text-lg text-muted-foreground"><span lang="ar" dir="rtl">{font.nameArabic}</span></p>}
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{localizedFont?.summary}</p>
+
+                  <section className="mt-6" aria-label={fontLabels.previewSizesHeading}>
+                    <p
+                      className="break-words rounded-lg bg-muted/40 p-6"
+                      lang="ar"
+                      dir="rtl"
+                      style={{ fontFamily: generateFontFamily(font.name), fontSize: "clamp(32px, 9vw, 48px)", lineHeight: 1.6 }}
+                      data-testid="text-font-preview"
+                    >
+                      {previewText}
+                    </p>
+                    <label className="mt-4 block text-sm text-muted-foreground" htmlFor="localized-font-preview">{fontLabels.previewLabel}</label>
+                    <Input
+                      id="localized-font-preview"
+                      className="mt-2 text-base"
+                      placeholder={fontLabels.previewPlaceholder}
+                      value={previewText}
+                      onChange={(event) => setPreviewText(event.target.value)}
+                      dir="auto"
+                    />
+                    <div className="mt-6 rounded-lg border p-5 sm:p-6">
+                      <h2 className="mb-4 text-xl font-bold">{fontLabels.previewSizesHeading}</h2>
+                      <div className="grid gap-5">
+                        {[48, 32, 20, 14].map((size, index) => (
+                          <div key={size}>
+                            <p className="mb-1 text-xs text-muted-foreground">{fontLabels.previewSizeLabels[index]} ({size}px)</p>
+                            <p
+                              className="break-words"
+                              lang="ar"
+                              dir="rtl"
+                              style={{ fontFamily: generateFontFamily(font.name), fontSize: `${size}px`, lineHeight: 1.6 }}
+                            >
+                              {previewText}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border ${favorites.has(font.id) ? "text-rose-500" : "text-muted-foreground"}`}
-                      onClick={() => setFavorites((current) => {
-                        const next = new Set(current);
-                        if (next.has(font.id)) next.delete(font.id);
-                        else next.add(font.id);
-                        return next;
-                      })}
+                  </section>
+
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Button asChild size="lg" className="h-auto min-h-11 max-w-full basis-full whitespace-normal py-2 text-base sm:basis-auto">
+                      <a href={font.fileUrl} download={font.fileName} data-testid="button-download-font">
+                        <Download className="me-2 h-5 w-5 shrink-0" aria-hidden="true" />
+                        {currentLabel ? `Télécharger ${font.name}` : `Download ${font.name}`}
+                      </a>
+                    </Button>
+                    <Button asChild size="lg" variant="outline" className="flex-1 text-base sm:flex-none">
+                      <Link href={`${toolPaths.generator[locale]}?font=${encodeURIComponent(font.duplicateOf || font.slug)}`} data-testid="link-write-with-font">
+                        {currentLabel ? "Écrire avec cette police" : "Write with this font"}
+                      </Link>
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className={favorites.has(font.id) ? "border-red-500 text-red-500" : ""}
+                      onClick={() => toggleFavorite(font.id)}
                       aria-label={favorites.has(font.id) ? fontLabels.removeFavorite : fontLabels.addFavorite}
                       aria-pressed={favorites.has(font.id)}
+                      data-testid="button-favorite"
                     >
                       <Heart className={`h-5 w-5 ${favorites.has(font.id) ? "fill-current" : ""}`} aria-hidden="true" />
-                    </button>
+                    </Button>
                   </div>
-
-              <section className="mt-6 rounded-lg border bg-muted/20 p-5" aria-labelledby="font-about-heading">
-                <h2 id="font-about-heading" className="text-xl font-semibold">{fontLabels.aboutHeading}</h2>
-                {locale === "en" && fontProfile?.en.map((paragraph) => (
-                  <p key={paragraph} className="mt-3 max-w-3xl leading-7">{paragraph}</p>
-                ))}
-                <p className="mt-3 max-w-3xl leading-7">{localizedFont?.summary}</p>
-                <p className="mt-3 max-w-3xl leading-7">{localizedFont?.categoryDescription}</p>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {fontLabels.softwareCompatibility}
-                </p>
-              </section>
-
-              <section className="mt-7" aria-labelledby="font-preview-heading">
-                <h2 id="font-preview-heading" className="text-xl font-semibold">{fontLabels.previewSizesHeading}</h2>
-                <p
-                  className="mt-4 rounded-lg bg-muted/40 p-5 text-4xl leading-relaxed sm:text-5xl"
-                  lang="ar"
-                  dir="rtl"
-                  style={{ fontFamily: generateFontFamily(font.name), fontSize: `${previewSize}px`, lineHeight: 1.6 }}
-                >
-                  {previewText}
-                </p>
-                <label className="mt-4 grid gap-2 text-sm font-medium" htmlFor="localized-font-preview">
-                  {fontLabels.previewLabel}
-                  <input
-                    id="localized-font-preview"
-                    className="rounded-md border bg-background px-3 py-2"
-                    placeholder={fontLabels.previewPlaceholder}
-                    value={previewText}
-                    onChange={(event) => setPreviewText(event.target.value)}
-                    dir="auto"
-                  />
-                </label>
-                <div className="mt-6 grid gap-5 rounded-lg border p-5">
-                  {[48, 32, 20, 14].map((size, index) => (
-                    <div key={size}>
-                      <p className="mb-1 text-xs text-muted-foreground">{fontLabels.previewSizeLabels[index]} ({size}px)</p>
-                      <p
-                        className="break-words leading-relaxed"
-                        lang="ar"
-                        dir="rtl"
-                        style={{ fontFamily: generateFontFamily(font.name), fontSize: `${size}px`, lineHeight: 1.6 }}
-                      >
-                        {previewText}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </section>
 
               <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-details-heading">
                 <h2 id="font-details-heading" className="text-xl font-semibold">{fontLabels.detailsHeading}</h2>
@@ -603,12 +533,16 @@ export default function LocalizedContentPage() {
                   <div><dt className="text-sm text-muted-foreground">{fontLabels.formatLabel}</dt><dd className="mt-1 font-medium">{font.fileFormat || fontLabels.notListed}</dd></div>
                   <div><dt className="text-sm text-muted-foreground">{fontLabels.styleLabel}</dt><dd className="mt-1 font-medium">{localizedFont?.style || fontLabels.notListed}</dd></div>
                   {font.designer && <div><dt className="text-sm text-muted-foreground">{fontLabels.designerLabel}</dt><dd className="mt-1 font-medium">{font.designer}</dd></div>}
-                  {font.license && (
-                    <div className="sm:col-span-2">
-                      <dt className="text-sm text-muted-foreground">{fontLabels.licenseLabel}</dt>
-                      <dd className="mt-1 font-medium">{font.license}</dd>
-                    </div>
-                  )}
+                  <div className="sm:col-span-2">
+                    <dt className="text-sm text-muted-foreground">{fontLabels.licenseLabel}</dt>
+                    <dd className="mt-1 font-medium">
+                      {font.license
+                        ? <a className="underline underline-offset-4" href={licenseTextUrl(font.license)} target="_blank" rel="noopener noreferrer">{font.license}</a>
+                        : currentLabel
+                          ? "Non vérifiée. Renseignez-vous auprès du créateur ou de la source avant tout usage commercial."
+                          : "Not verified. Check with the designer or original source before commercial use."}
+                    </dd>
+                  </div>
                   {font.copyright && <div className="sm:col-span-2"><dt className="text-sm text-muted-foreground">{fontLabels.copyrightLabel}</dt><dd className="mt-1">{font.copyright}</dd></div>}
                   {font.sourceUrl && (
                     <div>
@@ -629,10 +563,6 @@ export default function LocalizedContentPage() {
                 </dl>
               </section>
 
-              <a className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 font-medium text-primary-foreground" href={font.fileUrl} download={font.fileName}>
-                {fontLabels.download}
-              </a>
-
               {fontSpecRows.length ? (
                 <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-specs-heading">
                   <h2 id="font-specs-heading" className="text-xl font-semibold">{locale === "fr" ? "Caractéristiques de la police" : "Font specifications"}</h2>
@@ -646,6 +576,17 @@ export default function LocalizedContentPage() {
                   </dl>
                 </section>
               ) : null}
+
+              <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-about-heading">
+                <h2 id="font-about-heading" className="text-xl font-semibold">{fontLabels.aboutHeading}</h2>
+                {locale === "en" && fontProfile?.en.map((paragraph) => (
+                  <p key={paragraph} className="mt-3 max-w-3xl leading-7">{paragraph}</p>
+                ))}
+                <p className="mt-3 max-w-3xl leading-7">{localizedFont?.categoryDescription}</p>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {fontLabels.softwareCompatibility}
+                </p>
+              </section>
 
               {localizedFont?.useCases.length ? (
                 <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-uses-heading">
@@ -754,17 +695,7 @@ export default function LocalizedContentPage() {
                 <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="related-fonts-heading">
                   <h2 id="related-fonts-heading" className="text-xl font-semibold">{fontLabels.relatedHeading}</h2>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {relatedFonts.map((item) => (
-                      <Link
-                        key={item.id}
-                        href={`/${locale}/font/${getCanonicalFontSlug(item)}`}
-                        className="rounded-md border p-4 hover:bg-muted/50"
-                      >
-                        <span className="block font-medium">{item.name}</span>
-                        <span className="mt-1 block text-sm text-muted-foreground" lang="ar" dir="rtl">{item.nameArabic}</span>
-                        <span className="mt-2 block text-xs text-muted-foreground">{item.fileFormat || fontLabels.notListed}</span>
-                      </Link>
-                    ))}
+                    {relatedFonts.map((item) => <RelatedFontCard key={item.id} font={item} locale={locale} previewText="بسم الله الرحمن الرحيم" />)}
                   </div>
                   {localizedFont?.category?.slug && (
                     <Link className="mt-4 inline-block text-sm underline underline-offset-4" href={`/${locale}/fonts/${localizedFont.category.slug}`}>
@@ -789,35 +720,31 @@ export default function LocalizedContentPage() {
                 </section>
               )}
                 </div>
-                <aside className="self-start space-y-5 lg:sticky lg:top-40">
-                  <section className="rounded-lg border p-5" aria-labelledby="font-sidebar-heading">
-                    <h2 id="font-sidebar-heading" className="text-lg font-semibold">{fontLabels.sidebarHeading}</h2>
-                    <dl className="mt-4 space-y-3 text-sm">
-                      <div><dt className="text-muted-foreground">{fontLabels.categoryLabel}</dt><dd className="mt-1 font-medium">{localizedFont?.categoryName}</dd></div>
-                      <div><dt className="text-muted-foreground">{fontLabels.formatLabel}</dt><dd className="mt-1 font-medium">{font.fileFormat || fontLabels.notListed}</dd></div>
-                      <div><dt className="text-muted-foreground">{fontLabels.styleLabel}</dt><dd className="mt-1 font-medium">{localizedFont?.style || fontLabels.notListed}</dd></div>
-                      {font.designer && <div><dt className="text-muted-foreground">{fontLabels.designerLabel}</dt><dd className="mt-1 font-medium">{font.designer}</dd></div>}
-                      {font.license && <div><dt className="text-muted-foreground">{fontLabels.licenseLabel}</dt><dd className="mt-1 font-medium">{font.license}</dd></div>}
-                      {font.sourceUrl && <div><dt className="text-muted-foreground">{fontLabels.sourceLabel}</dt><dd className="mt-1"><a className="underline underline-offset-4" href={font.sourceUrl} target="_blank" rel="noopener noreferrer">{fontLabels.sourceLabel}</a></dd></div>}
-                    </dl>
-                    <a className="mt-5 inline-flex w-full justify-center rounded-md bg-primary px-4 py-3 font-medium text-primary-foreground" href={font.fileUrl} download={font.fileName}>
-                      {fontLabels.download}
-                    </a>
-                  </section>
-                  <section className="rounded-lg border p-5" aria-labelledby="font-categories-heading">
-                    <h2 id="font-categories-heading" className="text-lg font-semibold">{fontLabels.categoriesHeading}</h2>
-                    <ul className="mt-4 space-y-2 text-sm">
-                      {pageCategories.map((item) => (
+                <aside className="self-start space-y-5 lg:sticky lg:top-24">
+                  <section className="rounded-lg border p-5 sm:p-6" aria-labelledby="font-categories-heading">
+                    {localizedFont?.category && (
+                      <>
+                        <h2 className="mb-3 text-lg font-semibold">{fontLabels.categoryLabel}</h2>
+                        <Link href={`/${locale}/fonts/${localizedFont.category.slug}`} className="inline-block rounded-md bg-muted px-3 py-1.5 text-sm hover:bg-muted/70">{localizedFont.categoryName}</Link>
+                      </>
+                    )}
+                    <h2 id="font-categories-heading" className="mb-3 mt-6 text-lg font-semibold">{fontLabels.categoriesHeading}</h2>
+                    <ul className="flex flex-wrap gap-2 text-sm">
+                      {pageCategories.filter((item) => item.arabicCategory !== font.category).map((item) => (
                         <li key={item.slug}>
-                          <Link
-                            className={`hover:underline ${item.arabicCategory === font.category ? "font-semibold text-primary" : "text-muted-foreground"}`}
-                            href={`/${locale}/fonts/${item.slug}`}
-                          >
-                            {item.name}
+                          <Link href={`/${locale}/fonts/${item.slug}`} className="inline-block rounded-md bg-muted px-3 py-1.5 hover:bg-muted/70">
+                            {categoryLabelFor(item.arabicCategory, locale)}
                           </Link>
                         </li>
                       ))}
                     </ul>
+                    <Button asChild className="mt-6 w-full">
+                      <a href={font.fileUrl} download={font.fileName}>
+                        <Download className="me-2 h-4 w-4" aria-hidden="true" />
+                        {fontLabels.download}
+                      </a>
+                    </Button>
+                    <p className="mt-2 text-center text-xs text-muted-foreground">{fontLabels.formatLabel}: {font.fileFormat || fontLabels.notListed}</p>
                   </section>
                 </aside>
               </div>
@@ -825,68 +752,39 @@ export default function LocalizedContentPage() {
           )
         ) : translatedCollection && collectionData ? (
           <section>
-            <nav className="mb-5 text-sm text-muted-foreground" aria-label={currentLabel ? "Fil d’Ariane" : "Breadcrumb"}>
-              <Link href={`/${locale}`}>{currentLabel ? "Accueil" : "Home"}</Link>
-              {" / "}
-              <span aria-current="page">{translatedCollection.title}</span>
-            </nav>
-            <h1 className="text-3xl font-bold">{translatedCollection.title}</h1>
-            <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">{translatedCollection.description}</p>
+            <h1 className="text-2xl font-bold md:text-3xl">{translatedCollection.title}</h1>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">{translatedCollection.description}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {translatedCollection.useCases.map((use) => <li key={use} className="rounded-md bg-muted px-3 py-1 text-sm">{use}</li>)}
             </ul>
+            <div className="mt-4">{collectionGuide && <CollectionGuide guide={collectionGuide} />}</div>
             {collectionLoading ? (
-              <p className="py-10 text-center text-muted-foreground">{currentLabel ? "Chargement des fichiers…" : "Loading font files…"}</p>
+              <FontGridSkeleton />
             ) : groupedCollectionFonts.length === 0 ? (
               <p className="py-10 text-center text-muted-foreground">{homeCopy.noResults}</p>
             ) : (
               <>
-                <p className="border-b py-3 text-sm text-muted-foreground">
+                <p className="mb-3 mt-4 border-b pb-3 text-xs text-muted-foreground md:mb-4 md:text-sm">
                   {currentLabel
                     ? `Familles de polices ${(collectionPage - 1) * collectionPageSize + 1}–${Math.min(collectionPage * collectionPageSize, groupedCollectionFonts.length)} sur ${groupedCollectionFonts.length} ${homeCopy.familyCountLabel(groupedCollectionFonts.length)} (${filteredCollectionFonts.length} ${homeCopy.fileCountLabel(filteredCollectionFonts.length)})`
                     : `Showing font families ${(collectionPage - 1) * collectionPageSize + 1}–${Math.min(collectionPage * collectionPageSize, groupedCollectionFonts.length)} of ${groupedCollectionFonts.length} ${homeCopy.familyCountLabel(groupedCollectionFonts.length)} (${filteredCollectionFonts.length} ${homeCopy.fileCountLabel(filteredCollectionFonts.length)})`}
                 </p>
-                <div aria-live="polite">
+                <FontGrid>
                   {currentCollectionGroups.map((group) => (
-                    <LocalizedFontRow
+                    <FontListItem
                       key={group.primary.id}
-                      font={group.primary}
+                      {...group.primary}
+                      locale={locale}
+                      categoryLabel={categoryLabelFor(group.primary.category, locale)}
                       previewText={previewText}
-                      previewSize={previewSize}
+                      fontSize={previewSize}
                       variantCount={group.variants.length}
                       isFavorite={favorites.has(group.primary.id)}
-                      onToggleFavorite={() => setFavorites((current) => {
-                        const next = new Set(current);
-                        if (next.has(group.primary.id)) next.delete(group.primary.id);
-                        else next.add(group.primary.id);
-                        return next;
-                      })}
-                      copy={homeCopy}
-                      locale={locale}
+                      onToggleFavorite={() => toggleFavorite(group.primary.id)}
                     />
                   ))}
-                </div>
-                {collectionPageCount > 1 && (
-                  <nav className="flex items-center justify-center gap-4 py-7" aria-label={currentLabel ? "Pagination" : "Pagination"}>
-                    <button
-                      onClick={() => setCollectionPage((page) => Math.max(1, page - 1))}
-                      disabled={collectionPage <= 1}
-                      className="rounded-md border px-4 py-2 disabled:opacity-50"
-                    >
-                      {homeCopy.previous}
-                    </button>
-                    <span className="text-sm text-muted-foreground">
-                      {currentLabel ? "Page" : "Page"} {collectionPage} {currentLabel ? "sur" : "of"} {collectionPageCount}
-                    </span>
-                    <button
-                      onClick={() => setCollectionPage((page) => Math.min(collectionPageCount, page + 1))}
-                      disabled={collectionPage >= collectionPageCount}
-                      className="rounded-md border px-4 py-2 disabled:opacity-50"
-                    >
-                      {homeCopy.next}
-                    </button>
-                  </nav>
-                )}
+                </FontGrid>
+                {collectionPageCount > 1 && <Pagination locale={locale} currentPage={collectionPage} totalPages={collectionPageCount} onPageChange={setCollectionPage} />}
               </>
             )}
             <section className="mt-12 rounded-lg border p-6">

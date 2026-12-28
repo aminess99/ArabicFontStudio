@@ -11,9 +11,10 @@ export const CARD_DIMENSIONS: Record<CardSize, { w: number; h: number }> = {
 };
 
 // SIL OFL fonts from the library, so cards are safe to share and reuse.
-// Layla Ruqaa is left out: it drops medial meem (الرحمن renders as الرحن).
+// The Layla fonts are left out: neither draws الله, and Layla Ruqaa also drops
+// medial meem (الرحمن renders as الرحن).
 export const CARD_FONTS = [
-  { id: "thuluth", label: "ثلث — ليلى", url: "/fonts/ثلث/Layla-Thuluth.ttf" },
+  { id: "thuluth", label: "ثلث — علي مشرف", url: "/fonts/ثلث/AMoshref-Thulth.ttf" },
   { id: "gulzar", label: "نستعليق — گلزار", url: "/fonts/نستعليق/Gulzar.ttf" },
   { id: "rakkas", label: "رقاص", url: "/fonts/تصميم/Rakkas.ttf" },
   { id: "katibeh", label: "كاتبة", url: "/fonts/تصميم/Katibeh.ttf" },

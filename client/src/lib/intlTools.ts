@@ -469,7 +469,7 @@ export const intlNav: Record<"en" | "fr", Array<{ id: IntlToolId | "fonts" | "bl
 // Fonts used to show names and phrases in calligraphy. All are published under
 // the SIL Open Font License and join every letter correctly.
 export const CALLIGRAPHY_FONTS = [
-  { slug: "layla-thuluth", style: "Thuluth", url: "/fonts/ثلث/Layla-Thuluth.ttf" },
+  { slug: "a-moshref-thulth", style: "Thuluth", url: "/fonts/ثلث/AMoshref-Thulth.ttf" },
   { slug: "gulzar", style: "Nastaliq", url: "/fonts/نستعليق/Gulzar.ttf" },
   { slug: "rakkas", style: "Display", url: "/fonts/تصميم/Rakkas.ttf" },
   { slug: "reem-kufi", style: "Kufi", url: "/fonts/كوفي/Reem-Kufi.ttf" },

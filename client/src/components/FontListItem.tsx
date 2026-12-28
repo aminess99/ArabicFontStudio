@@ -1,9 +1,45 @@
-import { ArrowLeft, ChevronLeft, Heart, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Heart, Layers } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLazyFont } from "@/hooks/use-lazy-font";
 import { getCanonicalFontSlug } from "@/lib/slugify";
+
+type CardLocale = "ar" | "en" | "fr";
+
+const CARD_TEXT: Record<CardLocale, {
+  weights: (count: number) => string;
+  add: (name: string) => string;
+  remove: (name: string) => string;
+  preview: (name: string) => string;
+  designer: (name: string) => string;
+  view: string;
+}> = {
+  ar: {
+    weights: (count) => `${count} أوزان`,
+    add: (name) => `إضافة خط ${name} إلى المفضلة`,
+    remove: (name) => `إزالة خط ${name} من المفضلة`,
+    preview: (name) => `معاينة خط ${name}`,
+    designer: (name) => `تصميم: ${name}`,
+    view: "عرض الخط",
+  },
+  en: {
+    weights: (count) => `${count} styles`,
+    add: (name) => `Add ${name} to favorites`,
+    remove: (name) => `Remove ${name} from favorites`,
+    preview: (name) => `Preview ${name}`,
+    designer: (name) => `By ${name}`,
+    view: "View font",
+  },
+  fr: {
+    weights: (count) => `${count} styles`,
+    add: (name) => `Ajouter ${name} aux favoris`,
+    remove: (name) => `Retirer ${name} des favoris`,
+    preview: (name) => `Aperçu de ${name}`,
+    designer: (name) => `Par ${name}`,
+    view: "Voir la police",
+  },
+};
 
 interface FontListItemProps {
   name: string;
@@ -18,6 +54,9 @@ interface FontListItemProps {
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
   variantCount?: number;
+  locale?: CardLocale;
+  // Category name in the page language; defaults to the Arabic one.
+  categoryLabel?: string;
 }
 
 export function FontListItem({
@@ -33,24 +72,33 @@ export function FontListItem({
   isFavorite = false,
   onToggleFavorite,
   variantCount = 1,
+  locale = "ar",
+  categoryLabel = category,
 }: FontListItemProps) {
   const { ref, fontFamily } = useLazyFont<HTMLDivElement>(name, fileUrl);
-  const fontPath = `/font/${getCanonicalFontSlug({ slug, name, fileName, category })}`;
+  const text = CARD_TEXT[locale];
+  const isArabic = locale === "ar";
+  // Arabic pages lead with the Arabic name, the others with the Latin one.
+  const title = isArabic ? nameArabic : name;
+  const otherName = isArabic ? name : nameArabic;
+  const Chevron = isArabic ? ChevronLeft : ChevronRight;
+  const Arrow = isArabic ? ArrowLeft : ArrowRight;
+  const fontPath = `${isArabic ? "" : `/${locale}`}/font/${getCanonicalFontSlug({ slug, name, fileName, category })}`;
 
   return (
     <div ref={ref} className="flex min-w-0 flex-col rounded-lg border bg-card px-4 py-2 transition-colors hover:border-primary/60 md:p-5" data-testid={`font-item-${name}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-h-11 min-w-0 flex-wrap items-center gap-2">
           <h3 className="min-w-0 truncate text-sm font-semibold md:text-base">
-            <Link href={fontPath} className="hover:text-primary transition-colors">{nameArabic}</Link>
+            <Link href={fontPath} className="hover:text-primary transition-colors">{title}</Link>
           </h3>
           {/* Several fonts can share an Arabic name, such as "ثلث". */}
-          {nameArabic !== name && <span dir="ltr" className="min-w-0 truncate text-xs text-muted-foreground">{name}</span>}
-          <Badge variant="outline" className="shrink-0 text-xs font-normal text-muted-foreground">{category}</Badge>
+          {otherName !== title && <span dir={isArabic ? "ltr" : "rtl"} lang={isArabic ? "en" : "ar"} className="min-w-0 truncate text-xs text-muted-foreground">{otherName}</span>}
+          <Badge variant="outline" className="shrink-0 text-xs font-normal text-muted-foreground">{categoryLabel}</Badge>
           {variantCount > 1 && (
             <Badge variant="secondary" className="shrink-0 gap-1 text-xs">
               <Layers className="h-3 w-3" aria-hidden="true" />
-              {variantCount} أوزان
+              {text.weights(variantCount)}
             </Badge>
           )}
         </div>
@@ -59,7 +107,7 @@ export function FontListItem({
           size="icon"
           className={`h-11 w-11 shrink-0 ${isFavorite ? "text-red-500" : ""}`}
           onClick={onToggleFavorite}
-          aria-label={isFavorite ? `إزالة خط ${nameArabic} من المفضلة` : `إضافة خط ${nameArabic} إلى المفضلة`}
+          aria-label={isFavorite ? text.remove(title) : text.add(title)}
           aria-pressed={isFavorite}
           data-testid={`button-favorite-${name}`}
         >
@@ -69,7 +117,7 @@ export function FontListItem({
 
       <Link
         href={fontPath}
-        aria-label={`معاينة خط ${nameArabic}`}
+        aria-label={text.preview(title)}
         className="flex min-h-16 flex-1 items-center justify-between gap-2 break-words pb-2 md:min-h-24 md:py-2 transition-opacity hover:opacity-80"
         style={{
           fontFamily,
@@ -78,17 +126,17 @@ export function FontListItem({
         }}
         data-testid={`text-preview-${name}`}
       >
-        <span className="min-w-0">{previewText}</span>
-        <ChevronLeft className="h-5 w-5 shrink-0 text-muted-foreground md:hidden" aria-hidden="true" />
+        <span className="min-w-0" dir="auto">{previewText}</span>
+        <Chevron className="h-5 w-5 shrink-0 text-muted-foreground md:hidden" aria-hidden="true" />
       </Link>
 
       {/* On phones the whole preview is the link, which keeps the list short. */}
       <div className="mt-2 hidden items-center justify-between gap-3 md:flex">
-        <p className="min-w-0 truncate text-xs text-muted-foreground">{designer ? `تصميم: ${designer}` : ""}</p>
+        <p className="min-w-0 truncate text-xs text-muted-foreground">{designer ? text.designer(designer) : ""}</p>
         <Button asChild variant="outline" className="h-11 shrink-0 hover:bg-primary hover:text-primary-foreground hover:border-primary">
           <Link href={fontPath} data-testid={`button-view-${name}`}>
-            عرض الخط
-            <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
+            {text.view}
+            <Arrow className="ms-2 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
       </div>

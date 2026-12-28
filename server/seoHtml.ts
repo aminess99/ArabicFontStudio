@@ -9,7 +9,7 @@ import {
   frenchHome,
 } from "../client/src/lib/internationalContent";
 import {
-  localizedCollections,
+  localizedCollections, localizedCollectionGuides,
   localizedStaticPages,
 } from "../client/src/lib/localizedPagesContent";
 import { collections, collectionFonts } from "../client/src/lib/collectionsData";
@@ -458,6 +458,7 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
     if (!category) return "";
     return `<li><a href="${escapeHtml(getCategoryPath(locale, category.slug))}">${escapeHtml(categoryLabel(locale, category.slug))}</a></li>`;
   }).join("");
+  const guide = locale === "ar" ? collection.guide : localizedCollectionGuides[locale][slug];
   const localeHome = locale === "fr" ? "Accueil" : locale === "en" ? "Home" : "الرئيسية";
   const collectionPath = pathForLocale(locale, `/collection/${slug}`);
   const collectionSchemas = availableTranslation
@@ -494,7 +495,7 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
     bodyHtml: [
       `<p>${escapeHtml(bodyIntro)}</p>`,
       locale === "ar" && collection.callout ? `<p>${escapeHtml(collection.callout.text)} <a href="${escapeHtml(collection.callout.href)}">${escapeHtml(collection.callout.label)}</a></p>` : "",
-      locale === "ar" && collection.guide ? `<section><h2>${escapeHtml(collection.guide.heading)}</h2><ol>${collection.guide.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>${collection.guide.note ? `<p>${escapeHtml(collection.guide.note)}</p>` : ""}</section>` : "",
+      guide ? `<section><h2>${escapeHtml(guide.heading)}</h2><ol>${guide.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>${guide.note ? `<p>${escapeHtml(guide.note)}</p>` : ""}</section>` : "",
       `<section><h2>${escapeHtml(locale === "fr" ? "Styles associés" : locale === "en" ? "Related styles" : "التصنيفات المرتبطة")}</h2><ul>${categoryLinks}</ul></section>`,
       `<section><h2>${escapeHtml(locale === "fr" ? "Fichiers de police de la collection" : locale === "en" ? "Font files in this collection" : "ملفات الخطوط في المجموعة")}</h2>${fontLinkList(collectionFontList, locale)}</section>`,
       locale === "ar" ? faqHtml("أسئلة شائعة", collection.faqs) : "",
@@ -506,10 +507,10 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
       : { ar: `${SITE_ORIGIN}/collection/${slug}`, "x-default": `${SITE_ORIGIN}/collection/${slug}` },
     jsonLd: collectionSchemas && [
       ...collectionSchemas,
-      ...(locale === "ar" && collection.guide ? [{
+      ...(guide ? [{
         "@type": "HowTo",
-        name: collection.guide.heading,
-        step: collection.guide.steps.map((text, index) => ({ "@type": "HowToStep", position: index + 1, text })),
+        name: guide.heading,
+        step: guide.steps.map((text, index) => ({ "@type": "HowToStep", position: index + 1, text })),
       }] : []),
     ],
   };
@@ -1099,15 +1100,16 @@ function resolveUtilityPage(locale: Locale, pagePath: string, fonts: Font[]): Se
   // English and French versions of these tools live at their own paths.
   if (tool) return locale === "ar" ? resolveToolPage(tool) : null;
   // The list lives in the visitor's browser, so there is nothing to index.
-  if (pagePath === "/favorites" && locale === "ar") {
+  if (pagePath === "/favorites") {
+    const heading = locale === "ar" ? "خطوطي المفضلة" : locale === "fr" ? "Mes polices favorites" : "My favorite fonts";
     return {
       locale,
-      path: "/favorites",
-      title: "خطوطي المفضلة | xfontat",
-      description: "الخطوط التي حفظتها على هذا الجهاز.",
-      heading: "خطوطي المفضلة",
+      path: pathForLocale(locale, "/favorites"),
+      title: `${heading} | xfontat`,
+      description: locale === "ar" ? "الخطوط التي حفظتها على هذا الجهاز." : locale === "fr" ? "Les polices enregistrées sur cet appareil." : "The fonts you saved on this device.",
+      heading,
       noindex: true,
-      bodyHtml: `<p><a href="/">تصفّح الخطوط</a></p>`,
+      bodyHtml: `<p><a href="${escapeHtml(pathForLocale(locale, "/"))}">${locale === "ar" ? "تصفّح الخطوط" : locale === "fr" ? "Parcourir les polices" : "Browse fonts"}</a></p>`,
     };
   }
   return null;

@@ -11,7 +11,9 @@ const SHOWCASE = [
 ];
 const INTERVAL_MS = 3200;
 
-export function HomeHero() {
+const LINK_TEXT = { ar: "شاهد هذا الخط", en: "See this font", fr: "Voir cette police" };
+
+export function HomeHero({ locale = "ar" }: { locale?: "ar" | "en" | "fr" }) {
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -61,11 +63,11 @@ export function HomeHero() {
         جمال الحرف
       </p>
       <Link
-        href={`/font/${font.slug}`}
+        href={`${locale === "ar" ? "" : `/${locale}`}/font/${font.slug}`}
         className="flex min-h-11 items-center justify-between border-t border-primary-foreground/20 px-4 text-sm font-medium hover:underline underline-offset-4"
       >
         <span dir="ltr">{font.name}</span>
-        <span>شاهد هذا الخط</span>
+        <span>{LINK_TEXT[locale]}</span>
       </Link>
     </div>
   );

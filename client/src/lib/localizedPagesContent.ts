@@ -322,3 +322,91 @@ export const localizedStaticPages: Record<SiteLocale, {
     },
   },
 };
+
+// English and French versions of the guides in collectionsData.ts.
+export const localizedCollectionGuides: Record<SiteLocale, Record<string, { heading: string; steps: string[]; note?: string }>> = {
+  en: {
+    "khotot-inshot": {
+      heading: "How to add an Arabic font to InShot",
+      steps: [
+        "Open the page of a font you like, press the download button and keep the TTF or OTF file on your device. On iPhone, save it in the Files app.",
+        "If the download is a ZIP, unzip it first so you can see the font file itself.",
+        "Open your project in InShot, tap Text and type your Arabic text.",
+        "Open the fonts tab, tap the add or Import button and pick the font file.",
+        "The font now appears in the list. Select it, then set its size, color and position.",
+      ],
+      note: "Button names and positions vary with the app and system version. If letters look disconnected, try another font or update the app.",
+    },
+    "khotot-capcut": {
+      heading: "How to add an Arabic font to CapCut",
+      steps: [
+        "Download the TTF or OTF file from the font’s page, and unzip it if it is a ZIP.",
+        "On a phone: open the project, tap Text, then Add text, and open the fonts tab. If your version shows an upload or add button, tap it and pick the font file.",
+        "On a computer: install the font first (Windows: right-click the file and choose Install; Mac: open it in Font Book), then restart CapCut.",
+        "Choose the font from the list (on a computer it is among the system fonts), then set its size, color and animation.",
+      ],
+      note: "Uploading fonts on a phone depends on your CapCut version and country. If there is no upload button, write the text with our Arabic font generator and add it as a transparent PNG.",
+    },
+    "khotot-android": {
+      heading: "How do I use an Arabic font on an Android phone?",
+      steps: [
+        "Open the font’s page, press the download button and save the TTF file in Downloads.",
+        "If the download is a ZIP, unzip it first so you can see the font file itself.",
+        "In apps that accept fonts, such as InShot and CapCut, open the text settings, choose to import a font and pick the file from Downloads.",
+        "Type your Arabic text, choose the font from the list, then set its size and color.",
+      ],
+      note: "Most Android phones cannot change the system font with an outside file. Some brands, such as Samsung, offer fonts from their own store in Settings. Steps vary by brand and version.",
+    },
+    "khotot-iphone": {
+      heading: "Can I change the iPhone font to an Arabic font?",
+      steps: [
+        "iOS does not let you change the system font itself; the iPhone keeps Apple’s font.",
+        "You can use the font in apps that accept outside fonts, such as InShot and CapCut: save the file in the Files app, then import it from the text settings.",
+        "To design on a computer, download the font and install it, then use it in your design app for iPhone-style images.",
+      ],
+      note: "Steps change with the app and system version.",
+    },
+  },
+  fr: {
+    "khotot-inshot": {
+      heading: "Comment ajouter une police arabe à InShot",
+      steps: [
+        "Ouvrez la page d’une police, appuyez sur le bouton de téléchargement et gardez le fichier TTF ou OTF sur votre appareil. Sur iPhone, enregistrez-le dans l’app Fichiers.",
+        "Si le téléchargement est un ZIP, décompressez-le d’abord pour voir le fichier de police.",
+        "Ouvrez votre projet dans InShot, touchez Texte et saisissez votre texte arabe.",
+        "Ouvrez l’onglet des polices, touchez le bouton d’ajout ou Importer, puis choisissez le fichier.",
+        "La police apparaît dans la liste. Sélectionnez-la, puis réglez la taille, la couleur et la position.",
+      ],
+      note: "Le nom et la place des boutons varient selon la version de l’app et du système. Si les lettres sont détachées, essayez une autre police ou mettez l’app à jour.",
+    },
+    "khotot-capcut": {
+      heading: "Comment ajouter une police arabe à CapCut",
+      steps: [
+        "Téléchargez le fichier TTF ou OTF depuis la page de la police, et décompressez-le s’il s’agit d’un ZIP.",
+        "Sur téléphone : ouvrez le projet, touchez Texte puis Ajouter du texte, et ouvrez l’onglet des polices. Si votre version affiche un bouton d’import, touchez-le et choisissez le fichier.",
+        "Sur ordinateur : installez d’abord la police (Windows : clic droit sur le fichier puis Installer ; Mac : ouvrez-la dans Livre des polices), puis redémarrez CapCut.",
+        "Choisissez la police dans la liste (sur ordinateur, elle figure parmi les polices du système), puis réglez la taille, la couleur et l’animation.",
+      ],
+      note: "L’import de polices sur téléphone dépend de la version de CapCut et du pays. Sans bouton d’import, écrivez le texte avec notre générateur de police arabe et ajoutez-le en PNG transparent.",
+    },
+    "khotot-android": {
+      heading: "Comment utiliser une police arabe sur un téléphone Android ?",
+      steps: [
+        "Ouvrez la page de la police, appuyez sur le bouton de téléchargement et enregistrez le fichier TTF dans Téléchargements.",
+        "Si le téléchargement est un ZIP, décompressez-le d’abord pour voir le fichier de police.",
+        "Dans les apps qui acceptent les polices, comme InShot et CapCut, ouvrez les réglages du texte, importez une police et choisissez le fichier dans Téléchargements.",
+        "Saisissez votre texte arabe, choisissez la police dans la liste, puis réglez la taille et la couleur.",
+      ],
+      note: "La plupart des téléphones Android ne permettent pas de changer la police du système avec un fichier externe. Certaines marques, comme Samsung, proposent des polices de leur boutique dans les Réglages. Les étapes varient selon la marque et la version.",
+    },
+    "khotot-iphone": {
+      heading: "Peut-on remplacer la police de l’iPhone par une police arabe ?",
+      steps: [
+        "iOS ne permet pas de changer la police du système : l’iPhone garde celle d’Apple.",
+        "Vous pouvez utiliser la police dans les apps qui acceptent des polices externes, comme InShot et CapCut : enregistrez le fichier dans l’app Fichiers, puis importez-le depuis les réglages du texte.",
+        "Pour créer sur ordinateur, téléchargez et installez la police, puis utilisez-la dans votre logiciel pour des visuels de style iPhone.",
+      ],
+      note: "Les étapes changent selon l’app et la version du système.",
+    },
+  },
+};

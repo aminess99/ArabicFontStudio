@@ -1,68 +1,126 @@
-import type { ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { Heart, Search } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { LocalizedMobileMenu } from "@/components/LocalizedMobileMenu";
+import { PreviewBar } from "@/components/PreviewBar";
+import { Input } from "@/components/ui/input";
+import { useFavorites } from "@/hooks/use-favorites";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { intlNav, type IntlLocale } from "@/lib/intlTools";
 import { englishCategories, frenchCategories } from "@/lib/internationalContent";
 
 const LANGUAGE_LABELS: Record<IntlLocale, string> = { en: "EN", fr: "FR", ar: "العربية" };
 
-// Header shared by every English and French page. `languages` holds this
-// page's path in each language it exists in; `children` adds a row below the
-// navigation, such as the font search and preview controls.
+const HEADER_TEXT = {
+  en: { home: "xfontat home", nav: "Main navigation", search: "Search fonts", placeholder: "Search fonts...", favorites: "Favorites", theme: "Toggle theme" },
+  fr: { home: "Accueil xfontat", nav: "Navigation principale", search: "Rechercher une police", placeholder: "Rechercher...", favorites: "Favoris", theme: "Changer le thème" },
+};
+
+// Header shared by every English and French page, laid out like the Arabic
+// Header. `languages` holds this page's path in each language it exists in.
+// Pages that list fonts pass the search and preview props; on the others the
+// search box opens the results on the home page.
 export function IntlHeader({
   locale,
   languages,
-  children,
+  searchQuery,
+  onSearchChange,
+  previewText,
+  onPreviewTextChange,
+  fontSize,
+  onFontSizeChange,
 }: {
   locale: "en" | "fr";
   languages: Partial<Record<IntlLocale, string>>;
-  children?: ReactNode;
+  searchQuery?: string;
+  onSearchChange?: (value: string) => void;
+  previewText?: string;
+  onPreviewTextChange?: (value: string) => void;
+  fontSize?: number;
+  onFontSizeChange?: (value: number) => void;
 }) {
   const [location] = useLocation();
+  const [favorites] = useFavorites();
+  const [localQuery, setLocalQuery] = useState("");
+  const text = HEADER_TEXT[locale];
   const nav = intlNav[locale];
   const categories = locale === "fr" ? frenchCategories : englishCategories;
   const isActive = (href: string) => location === href || (href.length > 3 && location.startsWith(`${href}/`))
     || (href === `/${locale}` && location.startsWith(`/${locale}/fonts/`));
   const menuLinks = [
     ...nav.map(({ href, label }) => ({ href, label })),
+    { href: `/${locale}/favorites`, label: favorites.size > 0 ? `${text.favorites} (${favorites.size})` : text.favorites },
     ...categories.map((category) => ({ href: `/${locale}/fonts/${category.slug}`, label: category.name })),
   ];
+  const languageLinks = (["ar", "en", "fr"] as const)
+    .filter((lang) => lang !== locale && languages[lang])
+    .map((lang) => ({ lang, href: languages[lang]!, label: LANGUAGE_LABELS[lang] }));
+  const submitSearch = (event: FormEvent) => {
+    event.preventDefault();
+    // A full page load: the home page reads ?q= when it starts.
+    if (!onSearchChange && localQuery.trim()) window.location.assign(`/${locale}?q=${encodeURIComponent(localQuery.trim())}`);
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-      <div className="container mx-auto px-3 py-3 md:px-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1">
-            <LocalizedMobileMenu locale={locale} links={menuLinks} />
-            <Link href={`/${locale}`} className="flex shrink-0 items-center hover:opacity-80" aria-label={`xfontat ${locale} home`}>
-              <img src="/logo-header.webp" width={267} height={80} alt="xfontat" className="h-8 w-auto md:h-10" />
-            </Link>
-          </div>
-          <nav className="hidden items-center gap-4 text-sm lg:flex" aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <div className={onPreviewTextChange ? "border-b" : ""}>
+        <div className="container mx-auto flex items-center justify-between gap-2 px-3 py-2 md:gap-4 md:px-4 md:py-3">
+          <LocalizedMobileMenu locale={locale} links={menuLinks} languages={languageLinks} />
+          <Link href={`/${locale}`} className="flex shrink-0 items-center transition-opacity hover:opacity-80" aria-label={text.home}>
+            <img src="/logo-header.webp" width={267} height={80} alt="xfontat" className="h-8 w-auto md:h-10" />
+          </Link>
+          <nav className="hidden items-center gap-4 text-sm xl:flex" aria-label={text.nav}>
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={isActive(item.href) ? "font-semibold" : "text-muted-foreground hover:text-foreground"}
+                // Two of the tools wait for a wider screen; the menu, the home page and the footer list them all.
+                className={`whitespace-nowrap ${item.id === "tattoo" || item.id === "phrases" ? "hidden 2xl:block" : ""} ${isActive(item.href) ? "font-semibold text-foreground" : "text-muted-foreground transition-colors hover:text-foreground"}`}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-2 text-sm">
-            {(["ar", "en", "fr"] as const)
-              .filter((lang) => lang !== locale && languages[lang])
-              .map((lang) => (
-                <a key={lang} href={languages[lang]} hrefLang={lang} className="rounded-md border px-2 py-2 hover:bg-muted">
-                  {LANGUAGE_LABELS[lang]}
-                </a>
-              ))}
-            <ThemeToggle label={locale === "fr" ? "Changer le thème" : "Toggle theme"} />
+          <form role="search" onSubmit={submitSearch} className="relative max-w-xs flex-1 md:max-w-md">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 shrink-0 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <label htmlFor="header-font-search" className="sr-only">{text.search}</label>
+            <Input
+              id="header-font-search"
+              type="search"
+              placeholder={text.placeholder}
+              className="h-10 pl-10 text-sm md:text-base"
+              value={onSearchChange ? searchQuery ?? "" : localQuery}
+              onChange={(event) => (onSearchChange ? onSearchChange(event.target.value) : setLocalQuery(event.target.value))}
+              data-testid="input-search"
+            />
+          </form>
+          <Link
+            href={`/${locale}/favorites`}
+            className="relative hidden h-10 w-10 shrink-0 place-items-center rounded-md hover:bg-muted sm:grid"
+            aria-label={`${text.favorites}: ${favorites.size}`}
+            data-testid="link-favorites"
+          >
+            <Heart className="h-5 w-5" aria-hidden="true" />
+            {favorites.size > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground" aria-hidden="true">
+                {favorites.size}
+              </span>
+            )}
+          </Link>
+          <div className="hidden shrink-0 gap-1 sm:flex">
+            {languageLinks.map(({ lang, href, label }) => (
+              <a key={lang} href={href} hrefLang={lang} className="grid h-10 min-w-10 place-items-center rounded-md border px-2 text-xs hover:bg-muted md:text-sm">
+                {label}
+              </a>
+            ))}
           </div>
+          <ThemeToggle label={text.theme} />
         </div>
-        {children}
       </div>
+      {onPreviewTextChange && (
+        <PreviewBar locale={locale} previewText={previewText ?? ""} onPreviewTextChange={onPreviewTextChange} fontSize={fontSize} onFontSizeChange={onFontSizeChange} />
+      )}
     </header>
   );
 }

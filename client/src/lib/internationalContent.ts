@@ -654,3 +654,15 @@ export function getEnglishCategory(slug: string | undefined) {
 export function getFrenchCategory(slug: string | undefined) {
   return frenchCategories.find((category) => category.slug === slug);
 }
+
+// Short category names for badges and filters.
+const SHORT_CATEGORY_NAMES: Record<"en" | "fr", Record<string, string>> = {
+  en: { tasmeem: "Display", graffiti: "Freehand", photoshop: "Photoshop" },
+  fr: { tasmeem: "Décoratives", graffiti: "Libres", photoshop: "Photoshop" },
+};
+
+export function categoryLabelFor(arabicCategory: string, locale: "ar" | "en" | "fr"): string {
+  if (locale === "ar") return arabicCategory;
+  const category = (locale === "fr" ? frenchCategories : englishCategories).find((item) => item.arabicCategory === arabicCategory);
+  return category ? SHORT_CATEGORY_NAMES[locale][category.slug] ?? category.name : arabicCategory;
+}

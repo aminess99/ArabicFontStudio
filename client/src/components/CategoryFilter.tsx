@@ -6,6 +6,9 @@ interface CategoryFilterProps {
   selectedCategory: string;
   onCategoryChange?: (category: string) => void;
   getCategoryHref?: (category: string) => string;
+  // Names shown instead of the Arabic categories, keyed by Arabic category.
+  labels?: Record<string, string>;
+  navLabel?: string;
 }
 
 export function CategoryFilter({
@@ -13,6 +16,8 @@ export function CategoryFilter({
   selectedCategory,
   onCategoryChange,
   getCategoryHref,
+  labels,
+  navLabel = "تصنيفات الخطوط",
 }: CategoryFilterProps) {
   const renderItem = (category: string, label: string, testId: string) => {
     const variant = selectedCategory === category ? "default" : "outline";
@@ -53,12 +58,12 @@ export function CategoryFilter({
   };
 
   return (
-    <nav aria-label="تصنيفات الخطوط" className="border-b bg-background">
+    <nav aria-label={navLabel} className="border-b bg-background">
       <div className="container mx-auto px-3 md:px-4 py-2 md:py-3">
         <div className="flex gap-2 overflow-x-auto pb-1">
-          {renderItem("الكل", "الكل", "button-category-all")}
+          {renderItem("الكل", labels?.["الكل"] ?? "الكل", "button-category-all")}
           {categories.map((category) =>
-            renderItem(category, category, `button-category-${category}`)
+            renderItem(category, labels?.[category] ?? category, `button-category-${category}`)
           )}
         </div>
       </div>

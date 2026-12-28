@@ -2,27 +2,29 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { SEOHead } from "@/components/SEOHead";
-import { LocalizedFontRow } from "@/components/LocalizedFontRow";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { CategoryFilter } from "@/components/CategoryFilter";
+import { FontGrid, FontGridSkeleton } from "@/components/FontGrid";
+import { FontListItem } from "@/components/FontListItem";
+import { HomeHero } from "@/components/HomeHero";
+import { Pagination } from "@/components/Pagination";
 import { IntlFooter, IntlHeader } from "@/components/IntlShell";
 import { ToolTiles } from "@/components/ToolTiles";
 import { getCanonicalFontSlug } from "@/lib/slugify";
 import { localizedCollections } from "@/lib/localizedPagesContent";
 import { groupFontsByFamily } from "@/lib/fontFamily";
 import {
+  categoryLabelFor,
   englishCategories,
   englishHome,
   frenchCategories,
   frenchHome,
 } from "@/lib/internationalContent";
 import { useFavorites } from "@/hooks/use-favorites";
+import { missesAllah } from "@/lib/fontNotes";
 import type { Font } from "@shared/schema";
 
 const PAGE_SIZE = 15;
-
-const SHORT_CATEGORY_NAMES: Record<"en" | "fr", Record<string, string>> = {
-  en: { tasmeem: "Display", graffiti: "Freehand", photoshop: "Photoshop" },
-  fr: { tasmeem: "Décoratives", graffiti: "Libres", photoshop: "Photoshop" },
-};
 
 export default function EnglishDirectory() {
   const pathname = typeof window === "undefined" ? "/en" : window.location.pathname;
@@ -41,7 +43,6 @@ export default function EnglishDirectory() {
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [previewSize, setPreviewSize] = useState(48);
   const [favorites, setFavorites] = useFavorites();
-  const [showPreviewTools, setShowPreviewTools] = useState(false);
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -59,14 +60,16 @@ export default function EnglishDirectory() {
   const fonts = useMemo(
     () => allFonts
       .filter((font) => {
+        // A duplicate copy lives in another category; list the primary only.
+        if (font.duplicateOf && !category) return false;
         if (!search.trim()) return true;
         const needle = search.trim().toLowerCase();
         return font.name.toLowerCase().includes(needle)
           || font.nameArabic.includes(search.trim())
           || Boolean(font.designer?.toLowerCase().includes(needle));
       })
-      .sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime()),
-    [allFonts, search],
+      .sort((a, b) => Number(missesAllah(a)) - Number(missesAllah(b)) || new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime()),
+    [allFonts, search, category],
   );
   const groupedFonts = useMemo(() => groupFontsByFamily(fonts), [fonts]);
   const total = groupedFonts.length;
@@ -183,112 +186,59 @@ export default function EnglishDirectory() {
           en: category ? `/en/fonts/${category.slug}` : "/en",
           fr: category ? `/fr/fonts/${category.slug}` : "/fr",
         }}
-      >
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(180px,1fr)_minmax(180px,1fr)_240px]">
-            {/* Preview controls fold away on phones so the font list starts near the top. */}
-            <label className="order-1 grid gap-1 text-xs font-medium sm:order-none">
-              {homeCopy.searchLabel}
-              <input
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder={homeCopy.searchPlaceholder}
-                className="h-10 rounded-md border bg-background px-3 text-base font-normal"
-                data-testid="english-font-search"
-              />
-            </label>
-            <button
-              type="button"
-              onClick={() => setShowPreviewTools((value) => !value)}
-              aria-expanded={showPreviewTools}
-              className="order-2 text-start text-xs text-muted-foreground underline underline-offset-4 sm:hidden"
-            >
-              {isFrench ? "Options de prévisualisation" : "Preview options"}
-            </button>
-            <label className={`order-3 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:grid`}>
-              {homeCopy.previewLabel}
-              <input
-                type="text"
-                value={previewText}
-                onChange={(event) => setPreviewText(event.target.value)}
-                placeholder={homeCopy.previewPlaceholder}
-                className="h-10 rounded-md border bg-background px-3 text-base font-normal"
-                dir="auto"
-                data-testid="english-font-preview"
-              />
-            </label>
-            <label className={`order-4 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:grid`}>
-              <span className="flex items-center justify-between gap-3">
-                <span>{homeCopy.previewSizeLabel}</span>
-                <span className="text-xs text-muted-foreground">{previewSize}px</span>
-              </span>
-              <input
-                type="range"
-                min={16}
-                max={72}
-                step={2}
-                value={previewSize}
-                onChange={(event) => setPreviewSize(Number(event.target.value))}
-                aria-label={`${homeCopy.previewSizeLabel}: ${previewSize}px`}
-                className="h-10 w-full accent-primary"
-                data-testid="international-preview-size"
-              />
-            </label>
-          </div>
-      </IntlHeader>
+        searchQuery={search}
+        onSearchChange={setSearch}
+        previewText={previewText}
+        onPreviewTextChange={setPreviewText}
+        fontSize={previewSize}
+        onFontSizeChange={setPreviewSize}
+      />
 
-      <main className="container mx-auto px-4 py-6 md:py-10">
-        {/* One scrollable row on phones, as on the Arabic home, so fonts start near the top. */}
-        <nav className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" aria-label={homeCopy.allCategories}>
-          <Link
-            href={`/${locale}`}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm hover:bg-muted ${!category ? "border-primary bg-primary text-primary-foreground" : ""}`}
-          >
-            {isFrench ? "Toutes" : "All"}
-          </Link>
-          {categories.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/${locale}/fonts/${item.slug}`}
-              className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm hover:bg-muted ${
-                item.slug === category?.slug ? "border-primary bg-primary text-primary-foreground" : ""
-              }`}
-            >
-              {SHORT_CATEGORY_NAMES[locale][item.slug] ?? item.name}
-            </Link>
-          ))}
-        </nav>
+      {category && (
+        <Breadcrumb dir="ltr" items={[{ label: isFrench ? "Accueil" : "Home", href: `/${locale}` }, { label: category.name, href: path }]} />
+      )}
 
-        <section className="pb-4">
-          <h1 className="text-2xl font-bold md:text-4xl">{heading}</h1>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground md:mt-3 md:text-base md:leading-7">{intro}</p>
-          {category && (
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Common uses">
-              {category.uses.map((use) => (
-                <li key={use} className="rounded-md bg-muted px-3 py-1 text-sm">{use}</li>
-              ))}
-            </ul>
-          )}
+      <CategoryFilter
+        categories={categories.map((item) => item.arabicCategory)}
+        selectedCategory={category?.arabicCategory ?? "الكل"}
+        getCategoryHref={(arabicCategory) => {
+          const target = categories.find((item) => item.arabicCategory === arabicCategory);
+          return target ? `/${locale}/fonts/${target.slug}` : `/${locale}`;
+        }}
+        labels={{
+          الكل: isFrench ? "Toutes" : "All",
+          ...Object.fromEntries(categories.map((item) => [item.arabicCategory, categoryLabelFor(item.arabicCategory, locale)])),
+        }}
+        navLabel={homeCopy.allCategories}
+      />
+
+      {category ? (
+        <section className="container mx-auto px-3 pt-4 md:px-4 md:pt-6">
+          <h1 className="mb-2 text-2xl font-bold md:text-3xl">{heading}</h1>
+          <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{intro}</p>
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label={isFrench ? "Usages courants" : "Common uses"}>
+            {category.uses.map((use) => (
+              <li key={use} className="rounded-md bg-muted px-3 py-1 text-sm">{use}</li>
+            ))}
+          </ul>
         </section>
-
-        {!category && (
-          <div className="border-b pb-4">
-            <ToolTiles heading={homeCopy.toolsHeading} tools={homeCopy.tools.map((tool) => ({ href: tool.href, icon: tool.icon, title: tool.title, text: tool.description }))} />
+      ) : (
+        <section className="container mx-auto px-3 pb-2 pt-4 md:px-4 md:pt-8">
+          <div className={search ? "" : "grid gap-4 md:grid-cols-2 md:gap-6"}>
+            {!search && <div className="md:order-2"><HomeHero locale={locale} /></div>}
+            <div className="flex flex-col justify-center">
+              <h1 className="mb-2 text-balance text-2xl font-bold leading-snug md:mb-3 md:text-4xl md:leading-snug">{heading}</h1>
+              <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{intro}</p>
+            </div>
           </div>
-        )}
+          {!search && <ToolTiles tools={homeCopy.tools.map((tool) => ({ href: tool.href, icon: tool.icon, title: tool.title, text: tool.description }))} />}
+        </section>
+      )}
 
+      <main className="container mx-auto px-3 py-4 md:px-4 md:py-6">
         <section aria-live="polite">
           {isLoading ? (
-            // Holds roughly the height of the list so the sections below do not jump.
-            <div className="min-h-[2400px]" aria-busy="true">
-              <p className="py-10 text-center text-muted-foreground">{homeCopy.loading}</p>
-              {Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="animate-pulse border-b py-6">
-                  <div className="mb-3 h-4 w-32 rounded bg-muted" />
-                  <div className="h-12 w-3/4 rounded bg-muted" />
-                </div>
-              ))}
-            </div>
+            <div aria-busy="true" aria-label={homeCopy.loading}><FontGridSkeleton count={PAGE_SIZE} /></div>
           ) : isError ? (
             <div className="py-10 text-center">
               <p className="text-muted-foreground">{homeCopy.error}</p>
@@ -300,43 +250,27 @@ export default function EnglishDirectory() {
             <p className="py-10 text-center text-muted-foreground">{homeCopy.noResults}</p>
           ) : (
             <>
-              <p className="border-b py-3 text-sm text-muted-foreground">
+              <p className="mb-3 border-b pb-3 text-xs text-muted-foreground md:mb-4 md:text-sm">
                 {isFrench
                   ? `Affichage ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} sur ${total} ${homeCopy.familyCountLabel(total)} (${fonts.length} ${homeCopy.fileCountLabel(fonts.length)})`
                   : `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total} ${homeCopy.familyCountLabel(total)} (${fonts.length} ${homeCopy.fileCountLabel(fonts.length)})`}
               </p>
-              {currentGroups.map((group) => (
-                <LocalizedFontRow
-                  key={group.primary.id}
-                  font={group.primary}
-                  previewText={previewText}
-                  previewSize={previewSize}
-                  variantCount={group.variants.length}
-                  isFavorite={favorites.has(group.primary.id)}
-                  onToggleFavorite={() => toggleFavorite(group.primary.id)}
-                  copy={homeCopy}
-                  locale={locale}
-                />
-              ))}
-              {totalPages > 1 && (
-                <nav className="flex items-center justify-center gap-4 py-7" aria-label="Pagination">
-                  <button
-                    onClick={() => setPage((current) => Math.max(1, current - 1))}
-                    disabled={page <= 1}
-                    className="rounded-md border px-4 py-2 disabled:opacity-50"
-                  >
-                    {homeCopy.previous}
-                  </button>
-                  <span className="text-sm text-muted-foreground">{isFrench ? "Page" : "Page"} {page} {isFrench ? "sur" : "of"} {totalPages}</span>
-                  <button
-                    onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
-                    disabled={page >= totalPages}
-                    className="rounded-md border px-4 py-2 disabled:opacity-50"
-                  >
-                    {homeCopy.next}
-                  </button>
-                </nav>
-              )}
+              <FontGrid>
+                {currentGroups.map((group) => (
+                  <FontListItem
+                    key={group.primary.id}
+                    {...group.primary}
+                    locale={locale}
+                    categoryLabel={categoryLabelFor(group.primary.category, locale)}
+                    previewText={previewText}
+                    fontSize={previewSize}
+                    variantCount={group.variants.length}
+                    isFavorite={favorites.has(group.primary.id)}
+                    onToggleFavorite={() => toggleFavorite(group.primary.id)}
+                  />
+                ))}
+              </FontGrid>
+              {totalPages > 1 && <Pagination locale={locale} currentPage={page} totalPages={totalPages} onPageChange={setPage} />}
             </>
           )}
         </section>

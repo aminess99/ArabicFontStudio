@@ -141,6 +141,8 @@ function Router() {
         <Route path="/zakhrafa" component={Zakhrafa} />
         <Route path="/arabic-text-to-image" component={ArabicTextToImage} />
         <Route path="/favorites" component={Favorites} />
+        <Route path="/en/favorites" component={Favorites} />
+        <Route path="/fr/favorites" component={Favorites} />
         <Route path="/tahnia" component={GreetingCards} />
         <Route path="/tahnia/:slug" component={GreetingCards} />
         <Route path="/design-fonts" component={DesignFonts} />

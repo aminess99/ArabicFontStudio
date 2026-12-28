@@ -4,9 +4,16 @@ interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  locale?: "ar" | "en" | "fr";
 }
 
-export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
+const TEXT = {
+  ar: { next: "التالي", previous: "السابق" },
+  en: { next: "Next", previous: "Previous" },
+  fr: { next: "Suivant", previous: "Précédent" },
+};
+
+export function Pagination({ currentPage, totalPages, onPageChange, locale = "ar" }: PaginationProps) {
   const getPageNumbers = () => {
     const pages: number[] = [];
     const maxVisible = 7;
@@ -37,7 +44,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
   const pageNumbers = getPageNumbers();
 
   return (
-    <div className="flex items-center justify-center gap-2 py-6 md:py-8 flex-wrap" dir="rtl">
+    <div className="flex items-center justify-center gap-2 py-6 md:py-8 flex-wrap">
       <Button
         variant="default"
         size="sm"
@@ -45,7 +52,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         disabled={currentPage >= totalPages}
         data-testid="button-next-page"
       >
-        التالي
+        {TEXT[locale].next}
       </Button>
 
       {pageNumbers.map((page) => (
@@ -70,7 +77,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         disabled={currentPage <= 1}
         data-testid="button-prev-page"
       >
-        السابق
+        {TEXT[locale].previous}
       </Button>
     </div>
   );
