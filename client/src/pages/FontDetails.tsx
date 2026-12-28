@@ -11,7 +11,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { categoryDescriptions, categoryUseCases } from "@/lib/arabicCategoryContent";
 import { Header } from "@/components/Header";
 import { loadFont, generateFontFamily } from "@/lib/fontLoader";
-import { generateLegacyFontSlug, getCanonicalFontSlug } from "@/lib/slugify";
+import { getFontPreviewSlug, getCanonicalFontSlug } from "@/lib/slugify";
 import { getCategorySlug } from "@/lib/categorySlug";
 import { detectFontFamily, getWeightLabel } from "@/lib/fontFamily";
 import { createBreadcrumbSchema, SITE_ORIGIN } from "@/lib/schemas";
@@ -125,7 +125,7 @@ export default function FontDetails() {
   const fontFamily = font ? generateFontFamily(font.name) : '';
   const characterMapPreview = font
     ? {
-        src: `/font-previews/${generateLegacyFontSlug(font.name, font.fileName, font.category)}.webp`,
+        src: `/font-previews/${getFontPreviewSlug(font)}.webp`,
         label: `خريطة حروف خط ${font.nameArabic || font.name} مع علامة مائية من xfontat.com`,
       }
     : undefined;

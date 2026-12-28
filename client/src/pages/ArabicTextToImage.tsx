@@ -16,6 +16,8 @@ import { SITE_ORIGIN, createBreadcrumbSchema } from "@/lib/schemas";
 import { getCanonicalFontSlug } from "@/lib/slugify";
 
 const CATEGORIES = ["الكل", "ثلث", "ديواني", "رقعة", "كوفي", "نسخ", "نستعليق", "تصميم", "فوتوشوب", "خطوط الحرة"];
+// The first Thuluth font in the list drops the word "الله", so open on one that draws it.
+const DEFAULT_FONT_SLUG = "a-thuluth";
 const PADDING = 48;
 const loadedFaces = new Map<string, Promise<string>>();
 
@@ -81,6 +83,7 @@ export default function ArabicTextToImage() {
     if (!fonts.length || fontId) return;
     const requested = new URLSearchParams(window.location.search).get("font");
     const initial = fonts.find((font) => font.slug === requested)
+      || fonts.find((font) => font.slug === DEFAULT_FONT_SLUG)
       || fonts.find((font) => font.category === category);
     if (initial) {
       setFontId(initial.id);

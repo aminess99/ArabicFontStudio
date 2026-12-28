@@ -16,7 +16,7 @@ import { collections } from "../client/src/lib/collectionsData";
 import { blogPosts as staticBlogPosts } from "../client/src/lib/blogData";
 import { fullBlogTranslations, localizedBlogPosts } from "../client/src/lib/blogTranslations";
 import { getBlogInternalLinks } from "../client/src/lib/blogInternalLinks";
-import { generateLegacyFontSlug } from "../client/src/lib/slugify";
+import { getFontPreviewSlug } from "../client/src/lib/slugify";
 import { categoryContent, categoryDescriptions, categoryUseCases } from "../client/src/lib/arabicCategoryContent";
 import { getLocalizedFontPageContent } from "../client/src/lib/localizedFontDetails";
 import { textToImagePage, toolFaqSchema, zakhrafaPage, type ToolPageCopy } from "../client/src/lib/toolPages";
@@ -483,7 +483,7 @@ function resolveFont(locale: Locale, font: Font, fonts: Font[]): SeoPage {
   const toolLink = locale === "ar"
     ? `<p><a href="/arabic-text-to-image?font=${encodeURIComponent(font.duplicateOf || font.slug)}">اكتب اسمك بخط ${escapeHtml(font.nameArabic)} وحمّله صورة</a></p>`
     : "";
-  const previewSlug = generateLegacyFontSlug(font.name, font.fileName, font.category);
+  const previewSlug = getFontPreviewSlug(font);
   const previewFile = path.join(process.cwd(), "client/public/font-previews", `${previewSlug}.webp`);
   const imagePath = fs.existsSync(previewFile) ? `/font-previews/${previewSlug}.webp` : "/logo.png";
   const pagePath = getFontPath(locale, font);

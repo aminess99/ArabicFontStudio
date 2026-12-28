@@ -83,6 +83,11 @@ const featuredFonts = new Set([
   "Al Kharashi 58 Naskh",
 ]);
 
+// Files whose name says nothing about the font: the name stored inside the file.
+const displayNames: Record<string, string> = {
+  "ثلث/alfont_com_AlFont_com_4_1A.ttf": "A Suls",
+};
+
 function cleanFontName(fileName: string): string {
   return fileName
     .replace(/\.(ttf|otf|woff|woff2)$/i, "")
@@ -175,7 +180,8 @@ export async function loadFonts() {
     for (const file of fontFiles) {
       const metadata = provenanceByFile.get(`${category}/${file}`);
       const originalName = metadata?.name ?? cleanFontName(file);
-      const fontName = stripWebsiteNames(originalName);
+      const displayName = displayNames[`${category}/${file}`];
+      const fontName = displayName ?? stripWebsiteNames(originalName);
       const fileFormat = metadata?.fileFormat ?? getFileFormat(file);
       const fileUrl = `/fonts/${category}/${file}`;
       const isFeatured = featuredFonts.has(originalName);
@@ -193,7 +199,7 @@ export async function loadFonts() {
 
       const font: InsertFont = {
         name: fontName,
-        nameArabic: stripWebsiteNames(metadata?.nameArabic ?? originalName),
+        nameArabic: displayName ?? stripWebsiteNames(metadata?.nameArabic ?? originalName),
         description: stripWebsiteNames(metadata?.description ?? `خط ${fontName} من فئة ${categoryMap[category]}`),
         designer: metadata?.designer ?? undefined,
         sourceUrl: metadata?.sourceUrl ?? null,

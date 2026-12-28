@@ -10,7 +10,7 @@ import { blogPosts } from "@/lib/blogData";
 import { fullBlogTranslations, localizedBlogPosts } from "@/lib/blogTranslations";
 import { renderMarkdownToHtml } from "@shared/markdown";
 import { generateFontFamily, loadFont } from "@/lib/fontLoader";
-import { generateLegacyFontSlug, getCanonicalFontSlug } from "@/lib/slugify";
+import { getFontPreviewSlug, getCanonicalFontSlug } from "@/lib/slugify";
 import { detectFontFamily, groupFontsByFamily } from "@/lib/fontFamily";
 import { LocalizedFontRow } from "@/components/LocalizedFontRow";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -695,7 +695,7 @@ export default function LocalizedContentPage() {
                 <figure className="mt-6 border-t pt-5">
                   <figcaption className="mb-3 text-center text-sm font-medium">{fontLabels.characterMapImageCaption}</figcaption>
                   <img
-                    src={`/font-previews/${generateLegacyFontSlug(font.name, font.fileName, font.category)}.webp`}
+                    src={`/font-previews/${getFontPreviewSlug(font)}.webp`}
                     alt={fontLabels.characterMapImageAlt(font.name)}
                     width={1400}
                     height={760}

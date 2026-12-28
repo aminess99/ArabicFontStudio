@@ -8,7 +8,7 @@ import { collections } from "../client/src/lib/collectionsData";
 import { getBlogInternalLinks } from "../client/src/lib/blogInternalLinks";
 import { registerSeoHtmlRoute } from "./seoHtml";
 import { categoryContent } from "../client/src/lib/arabicCategoryContent";
-import { generateLegacyFontSlug } from "../client/src/lib/slugify";
+import { getFontPreviewSlug } from "../client/src/lib/slugify";
 import { renderMarkdownToHtml } from "@shared/markdown";
 import {
   englishCategories,
@@ -1118,7 +1118,7 @@ ${faqHtml}
       const localizedFont = getLocalizedFontPageContent(font, locale);
       const copy = localizedFontDetailCopy[locale];
       const categoryPath = `/${locale}/fonts/${localizedFont.category?.slug || "kufi"}`;
-      const previewPath = `/font-previews/${generateLegacyFontSlug(font.name, font.fileName, font.category)}.webp`;
+      const previewPath = `/font-previews/${getFontPreviewSlug(font)}.webp`;
       const infoRows = [
         `<div><dt>${copy.nameLabel}</dt><dd>${escapeHtml(font.name)}</dd></div>`,
         `<div><dt>${copy.arabicNameLabel}</dt><dd lang="ar" dir="rtl">${escapeHtml(font.nameArabic)}</dd></div>`,

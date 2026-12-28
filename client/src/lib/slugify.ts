@@ -53,6 +53,22 @@ export function generateLegacyFontSlug(fontName: string, fileName: string, categ
   return `${base}-${stableHash(`${category}/${fileName}`)}-font`;
 }
 
+// Preview images are named after the font's original name. These files had a
+// download site's address in it, since dropped from the displayed name.
+const PREVIEW_ORIGINAL_NAMES: Record<string, string> = {
+  "A.Thuluth_p30download.com.ttf": "A.Thuluth p30download.com",
+  "alfont_com_AlFont_com_4_1A.ttf": "alfont com AlFont com 4 1A",
+  "alfont_com_AlFont_com_DTHULUTH-II.ttf": "alfont com AlFont com DTHULUTH II",
+  "alfont_com_adoody.ttf": "alfont com adoody",
+  "pHalls-Khodkar-phalls.com.ttf": "pHalls Khodkar phalls.com",
+  "Sp_Morvarid-Normal_p30download.com.ttf": "Sp Morvarid Normal p30download.com",
+};
+
+export function getFontPreviewSlug(font: { name: string; fileName: string; category: string }): string {
+  const name = PREVIEW_ORIGINAL_NAMES[font.fileName] ?? font.name;
+  return generateLegacyFontSlug(name, font.fileName, font.category);
+}
+
 export function getFontIdentity(category: string, fileName: string): string {
   return `${category}/${fileName}`;
 }
