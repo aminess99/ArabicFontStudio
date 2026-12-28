@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useFavorites } from "@/hooks/use-favorites";
 import { ThemeToggle } from "./ThemeToggle";
+import { localeSwitchPath } from "@/lib/intlTools";
 
 // Every prop is optional: pages that list fonts pass the search and preview
 // controls; other pages get the same header, with search sending the visitor
@@ -23,11 +24,10 @@ const NAV_LINKS = [
   { href: "/", label: "الرئيسية", testId: "home" },
   { href: "/design-fonts", label: "خطوط التصميم", testId: "design" },
   { href: "/arabic-text-to-image", label: "اكتب اسمك بالخط", testId: "text-to-image" },
+  { href: "/tahnia", label: "بطاقات تهنئة", testId: "tahnia" },
   { href: "/zakhrafa", label: "زخرفة", testId: "zakhrafa" },
   { href: "/blog", label: "المدونة", testId: "blog" },
 ];
-
-const ARABIC_ONLY_PATHS = new Set(["/favorites", "/zakhrafa", "/arabic-text-to-image"]);
 
 function isActive(location: string, href: string) {
   return href === "/" ? location === "/" : location === href || location.startsWith(`${href}/`);
@@ -41,9 +41,10 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
   const [previewCollapsed, setPreviewCollapsed] = useState(false);
   const previewFocusedRef = useRef(false);
   const lastScrollYRef = useRef(0);
-  const isArabicOnly = ARABIC_ONLY_PATHS.has(location);
-  const englishPath = location === "/" || isArabicOnly ? "/en" : `/en${location}`;
-  const frenchPath = location === "/" || isArabicOnly ? "/fr" : `/fr${location}`;
+  // The favourites page exists only in Arabic.
+  const switchFrom = location === "/favorites" ? "/" : location;
+  const englishPath = localeSwitchPath("en", switchFrom);
+  const frenchPath = localeSwitchPath("fr", switchFrom);
   const query = onSearchChange ? searchQuery ?? "" : localQuery;
   const showPreview = Boolean(onPreviewTextChange);
 
@@ -118,7 +119,7 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
             </Sheet>
 
             <Link href="/" className="flex items-center hover:opacity-80 transition-opacity shrink-0" data-testid="link-home">
-              <img src="/logo.png" alt="xfontat - إكس فونتات" className="h-8 md:h-10 w-auto" />
+              <img src="/logo-header.webp" width={267} height={80} alt="xfontat - إكس فونتات" className="h-8 md:h-10 w-auto" />
             </Link>
 
             <nav className="hidden lg:flex items-center gap-4 text-sm">

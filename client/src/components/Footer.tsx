@@ -24,6 +24,10 @@ export function Footer() {
     { name: "خطوط لليوتيوبرز", path: "/collection/khotot-lil-youtubiyeen" },
     { name: "خطوط للدعوات", path: "/collection/khotot-lil-dawaat" },
     { name: "خطوط مجانية", path: "/collection/khotot-bidoon-hoqooq" },
+    { name: "خطوط انشوت", path: "/collection/khotot-inshot" },
+    { name: "خطوط كاب كات", path: "/collection/khotot-capcut" },
+    { name: "خطوط أندرويد", path: "/collection/khotot-android" },
+    { name: "خطوط الآيفون", path: "/collection/khotot-iphone" },
   ];
 
   return (
@@ -58,6 +62,26 @@ export function Footer() {
               <li>
                 <Link href="/arabic-text-to-image" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-text-to-image">
                   كتابة الاسم بالخط العربي
+                </Link>
+              </li>
+              <li>
+                <Link href="/keyboard" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-keyboard">
+                  كيبورد عربي
+                </Link>
+              </li>
+              <li>
+                <Link href="/tahnia" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-tahnia">
+                  بطاقات تهنئة باسمك
+                </Link>
+              </li>
+              <li>
+                <Link href="/captions" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-captions">
+                  كابشن للصور
+                </Link>
+              </li>
+              <li>
+                <Link href="/alternatives" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-alternatives">
+                  بدائل الخطوط المدفوعة
                 </Link>
               </li>
               <li>

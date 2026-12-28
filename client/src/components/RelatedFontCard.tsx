@@ -13,7 +13,10 @@ export function RelatedFontCard({ font, previewText }: { font: Font; previewText
       data-testid={`link-related-font-${font.id}`}
     >
       <span className="flex items-center justify-between gap-2">
-        <h3 className="truncate text-sm font-medium">{font.nameArabic}</h3>
+        <h3 className="truncate text-sm font-medium">
+          {font.nameArabic}
+          {font.nameArabic !== font.name && <span dir="ltr" className="ms-2 text-xs font-normal text-muted-foreground">{font.name}</span>}
+        </h3>
         <span className="shrink-0 text-xs text-muted-foreground">{font.fileFormat}</span>
       </span>
       <span className="mt-2 block h-16 overflow-hidden whitespace-nowrap text-2xl leading-[4rem]" style={{ fontFamily }} aria-hidden="true">

@@ -1,4 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
+import { fontTitleName } from "@/lib/fontArabicNames";
+import { familyName, familyPath, familySlug } from "@/lib/fontFamilies";
 import { useQuery } from "@tanstack/react-query";
 import { useRoute, Link } from "wouter";
 import { Download, Heart, Monitor, Apple, Layers } from "lucide-react";
@@ -8,6 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SEOHead } from "@/components/SEOHead";
+import { arabicFontDescription, getFontProfile } from "@/lib/fontProfiles";
+import { specsFaqs, specsRows } from "@/lib/fontSpecs";
 import { categoryDescriptions, categoryUseCases } from "@/lib/arabicCategoryContent";
 import { Header } from "@/components/Header";
 import { loadFont, generateFontFamily } from "@/lib/fontLoader";
@@ -246,8 +250,11 @@ export default function FontDetails() {
   ];
 
   // Duplicate copies share the primary's name, so qualify them by category.
-  const seoTitle = `تحميل خط ${font.nameArabic}${font.duplicateOf ? ` (${font.category})` : ""} مجاناً | xfontat`;
-  const seoDescription = `حمّل خط ${font.nameArabic} (${font.name}) مجاناً بصيغة ${font.fileFormat}. خط عربي من فئة ${font.category} مناسب لـ${useCases.slice(0, 3).join(" و")}. معاينة مباشرة وتحميل فوري من مكتبة xfontat.`;
+  const seoTitle = `تحميل خط ${fontTitleName(font)}${font.duplicateOf ? ` (${font.category})` : ""} مجاناً | xfontat`;
+  const profile = font.duplicateOf ? undefined : getFontProfile(font.slug);
+  const seoDescription = arabicFontDescription(font);
+  const specRows = specsRows("ar", font);
+  const specFaqs = specsFaqs("ar", font);
 
   const fontPageSchema = {
     "@context": "https://schema.org",
@@ -302,7 +309,8 @@ export default function FontDetails() {
               "@type": "Answer",
               "text": `خط ${font.nameArabic} من فئة ${font.category} ومناسب لـ${useCases.join("، ")}. ${categoryDesc}`
             }
-          }
+          },
+          ...specFaqs.map((faq) => ({ "@type": "Question", "name": faq.question, "acceptedAnswer": { "@type": "Answer", "text": faq.answer } }))
         ]
       }
     ]
@@ -327,9 +335,10 @@ export default function FontDetails() {
           <div className="grid lg:grid-cols-3 gap-8 mt-6">
             <div className="lg:col-span-2 min-w-0">
               <h1 className="text-2xl md:text-3xl font-bold mb-2" data-testid="text-font-name">
-                تحميل خط {font.nameArabic} مجاناً
+                تحميل خط {font.nameArabic}
+                {fontTitleName(font) !== font.nameArabic && <> <span dir="ltr">{font.name}</span></>} مجاناً
               </h1>
-              <p className="text-muted-foreground mb-4">{font.name} - خط {font.category} عربي احترافي</p>
+              <p className="text-muted-foreground mb-4">{fontTitleName(font) !== font.nameArabic ? "" : `${font.name} - `}خط {font.category} عربي احترافي</p>
               <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
                 {categoryDesc} يتوفر خط {font.nameArabic} بصيغة {font.fileFormat} وهو مناسب لـ{useCases.join("، ")}.
               </p>
@@ -399,6 +408,15 @@ export default function FontDetails() {
                   <Heart className={`h-5 w-5 ${isFavorite ? "fill-current" : ""}`} aria-hidden="true" />
                 </Button>
               </div>
+
+              {profile && (
+                <section className="mb-8">
+                  <h2 className="text-xl font-bold mb-3">عن خط {font.nameArabic}</h2>
+                  {profile.ar.map((paragraph) => (
+                    <p key={paragraph} className="text-muted-foreground leading-loose mb-2">{paragraph}</p>
+                  ))}
+                </section>
+              )}
 
               <div className="border rounded-lg p-6 mb-8">
                 <h2 className="text-xl font-bold mb-4">معلومات خط {font.nameArabic}</h2>
@@ -485,6 +503,28 @@ export default function FontDetails() {
                 </div>
               </div>
 
+              {specRows.length > 0 && (
+                <section className="border rounded-lg p-6 mb-8">
+                  <h2 className="text-xl font-bold mb-4">مواصفات خط {font.nameArabic}</h2>
+                  <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                    {specRows.map(([label, value]) => (
+                      <div key={label} className="flex flex-wrap gap-2">
+                        <dt className="text-muted-foreground">{label}:</dt>
+                        <dd className="font-medium">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-6 space-y-4">
+                    {specFaqs.map((faq) => (
+                      <div key={faq.question}>
+                        <h3 className="font-semibold">{faq.question}</h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               <div className="border rounded-lg p-6 mb-8">
                 <h2 className="text-xl font-bold mb-4">استخدامات خط {font.nameArabic}</h2>
                 <div className="flex flex-wrap gap-2">
@@ -570,6 +610,11 @@ export default function FontDetails() {
                     <Layers className="w-5 h-5 text-muted-foreground" />
                     <h2 className="text-xl font-bold">أوزان الخط ({familyVariants.length + 1} أوزان)</h2>
                   </div>
+                  <p className="mb-4 text-sm">
+                    <Link href={familyPath("ar", familySlug(familyName(font.name)))} className="text-primary underline underline-offset-4">
+                      كل أوزان هذا الخط في صفحة واحدة
+                    </Link>
+                  </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="border rounded-lg p-4 bg-muted/30">
                       <div className="flex items-start justify-between gap-2 mb-2">

@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { specsFaqs, specsRows } from "@/lib/fontSpecs";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Heart } from "lucide-react";
@@ -13,7 +14,9 @@ import { generateFontFamily, loadFont } from "@/lib/fontLoader";
 import { getFontPreviewSlug, getCanonicalFontSlug } from "@/lib/slugify";
 import { detectFontFamily, groupFontsByFamily } from "@/lib/fontFamily";
 import { LocalizedFontRow } from "@/components/LocalizedFontRow";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { IntlFooter, IntlHeader } from "@/components/IntlShell";
+import { blogPostPath, blogSeo, originalBlogSlug } from "@/lib/blogSlugs";
+import { getFontProfile, profileDescription } from "@/lib/fontProfiles";
 import {
   fontCharacterMap,
   getLocalizedFontWeightLabel,
@@ -42,7 +45,7 @@ const categoryArticleKeywords: Record<string, string[]> = {
 
 function LocalizedHeader({
   locale,
-  path,
+  languages,
   searchQuery,
   onSearchChange,
   previewText,
@@ -52,7 +55,7 @@ function LocalizedHeader({
   onSearchSubmit,
 }: {
   locale: "en" | "fr";
-  path: string;
+  languages: { ar: string; en: string; fr: string };
   searchQuery: string;
   onSearchChange: (value: string) => void;
   previewText: string;
@@ -61,40 +64,18 @@ function LocalizedHeader({
   onPreviewSizeChange: (value: number) => void;
   onSearchSubmit: () => void;
 }) {
-  const arabicPath = path;
-  const categories = locale === "fr" ? frenchCategories : englishCategories;
-  const designCategory = categories.find((item) => item.arabicCategory === "تصميم");
   const homeCopy = locale === "fr" ? frenchHome : englishHome;
+  const [showPreviewTools, setShowPreviewTools] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-      <div className="container mx-auto px-3 py-3 md:px-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link href={`/${locale}`} className="flex shrink-0 items-center hover:opacity-80" aria-label={`xfontat ${locale} home`}>
-            <img src="/logo.png" alt="xfontat" className="h-8 w-auto md:h-10" />
-          </Link>
-          <nav className="hidden flex-wrap items-center gap-3 text-sm lg:flex" aria-label={homeCopy.mainNavigation}>
-            <Link href={`/${locale}`}>{homeCopy.home}</Link>
-            {categories.slice(0, 5).map((category) => (
-              <Link key={category.slug} href={`/${locale}/fonts/${category.slug}`}>{category.name}</Link>
-            ))}
-            <Link href={`/${locale}/fonts/${designCategory?.slug || "tasmeem"}`}>{homeCopy.designFonts}</Link>
-            <Link href={`/${locale}/blog`}>{homeCopy.blog}</Link>
-          </nav>
-          <div className="flex items-center gap-2 text-sm">
-            <Link href={routeLanguagePath(path, "en")} hrefLang="en" className="rounded-md border px-2 py-2">EN</Link>
-            <Link href={routeLanguagePath(path, "fr")} hrefLang="fr" className="rounded-md border px-2 py-2">FR</Link>
-            <Link href={arabicPath} hrefLang="ar" className="rounded-md border px-2 py-2">العربية</Link>
-            <ThemeToggle label={locale === "fr" ? "Changer le thème" : "Toggle theme"} />
-          </div>
-        </div>
+    <IntlHeader locale={locale} languages={languages}>
         <form
-          className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(180px,1fr)_minmax(180px,1fr)_240px_auto]"
+          className="mt-3 grid grid-cols-[1fr_auto] gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(180px,1fr)_minmax(180px,1fr)_240px_auto]"
           onSubmit={(event) => {
             event.preventDefault();
             onSearchSubmit();
           }}
         >
-          <label className="grid gap-1 text-xs font-medium">
+          <label className="order-1 grid gap-1 text-xs font-medium sm:order-none">
             {homeCopy.searchLabel}
             <input
               type="search"
@@ -104,7 +85,16 @@ function LocalizedHeader({
               className="h-10 rounded-md border bg-background px-3 text-base font-normal"
             />
           </label>
-          <label className="grid gap-1 text-xs font-medium">
+          {/* Preview controls fold away on phones so content starts near the top. */}
+          <button
+            type="button"
+            onClick={() => setShowPreviewTools((value) => !value)}
+            aria-expanded={showPreviewTools}
+            className="order-3 col-span-2 text-start text-xs text-muted-foreground underline underline-offset-4 sm:hidden"
+          >
+            {locale === "fr" ? "Options de prévisualisation" : "Preview options"}
+          </button>
+          <label className={`order-4 col-span-2 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:col-span-1 sm:grid`}>
             {homeCopy.previewLabel}
             <input
               value={previewText}
@@ -114,7 +104,7 @@ function LocalizedHeader({
               className="h-10 rounded-md border bg-background px-3 text-base font-normal"
             />
           </label>
-          <label className="grid gap-1 text-xs font-medium">
+          <label className={`order-5 col-span-2 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:col-span-1 sm:grid`}>
             <span className="flex items-center justify-between gap-3">
               <span>{homeCopy.previewSizeLabel}</span>
               <span className="text-xs text-muted-foreground">{previewSize}px</span>
@@ -130,27 +120,11 @@ function LocalizedHeader({
               className="h-10 w-full accent-primary"
             />
           </label>
-          <button type="submit" className="h-10 self-end rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">
+          <button type="submit" className="order-2 h-10 self-end rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground sm:order-none">
             {locale === "fr" ? "Rechercher" : "Search"}
           </button>
         </form>
-      </div>
-    </header>
-  );
-}
-
-function LocalizedFooter({ locale }: { locale: "en" | "fr" }) {
-  const label = locale === "fr";
-  return (
-    <footer className="mt-12 border-t">
-      <div className="container mx-auto flex flex-wrap gap-x-5 gap-y-3 px-4 py-6 text-sm text-muted-foreground">
-        <Link href={`/${locale}/about`}>{label ? "À propos" : "About"}</Link>
-        <Link href={`/${locale}/contact`}>{label ? "Contact" : "Contact"}</Link>
-        <Link href={`/${locale}/privacy`}>{label ? "Confidentialité" : "Privacy"}</Link>
-        <Link href={`/${locale}/terms`}>{label ? "Conditions" : "Terms"}</Link>
-        <span>© {new Date().getFullYear()} xfontat</span>
-      </div>
-    </footer>
+    </IntlHeader>
   );
 }
 
@@ -215,7 +189,8 @@ export default function LocalizedContentPage() {
   const rawPath = pathname.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
   const fontSlug = rawPath.match(/^\/font\/([^/]+)$/)?.[1];
   const collectionSlug = rawPath.match(/^\/collection\/([^/]+)$/)?.[1];
-  const blogSlug = rawPath.match(/^\/blog\/([^/]+)$/)?.[1];
+  const requestedBlogSlug = rawPath.match(/^\/blog\/([^/]+)$/)?.[1];
+  const blogSlug = requestedBlogSlug ? originalBlogSlug(locale, requestedBlogSlug) : undefined;
   const isBlogIndex = rawPath === "/blog";
   const blogPost = blogSlug ? blogPosts.find((post) => post.slug === blogSlug) : undefined;
   const summaryBlogPost = blogSlug ? localizedBlogPosts[locale][blogSlug] : undefined;
@@ -278,11 +253,14 @@ export default function LocalizedContentPage() {
   }, [font]);
 
   const canonicalPath = routeLanguagePath(rawPath, locale);
-  const arabicPath = rawPath;
+  const arabicPath = blogSlug ? `/blog/${blogSlug}` : rawPath;
   const currentLabel = locale === "fr";
   const homeCopy = currentLabel ? frenchHome : englishHome;
   const fontLabels = localizedFontDetailCopy[locale];
   const localizedFont = font ? getLocalizedFontPageContent(font, locale) : undefined;
+  const fontSpecRows = font ? specsRows(locale, font) : [];
+  const fontFaqs = localizedFont && font ? [...specsFaqs(locale, font), ...localizedFont.faqs] : [];
+  const fontProfile = font && !font.duplicateOf ? getFontProfile(font.slug) : undefined;
   const fontFamily = font ? detectFontFamily(font.name) : "";
   const familyVariants = font
     ? sameCategoryFonts.filter((item) => item.id !== font.id && detectFontFamily(item.name) === fontFamily)
@@ -332,9 +310,14 @@ export default function LocalizedContentPage() {
           },
         ]
     : [];
+  const languagePaths = {
+    ar: arabicPath,
+    en: blogSlug ? blogPostPath("en", blogSlug) : routeLanguagePath(rawPath, "en"),
+    fr: blogSlug ? blogPostPath("fr", blogSlug) : routeLanguagePath(rawPath, "fr"),
+  };
   const alternates = [
-    { lang: "en", href: `https://xfontat.com${routeLanguagePath(rawPath, "en")}` },
-    { lang: "fr", href: `https://xfontat.com${routeLanguagePath(rawPath, "fr")}` },
+    { lang: "en", href: `https://xfontat.com${languagePaths.en}` },
+    { lang: "fr", href: `https://xfontat.com${languagePaths.fr}` },
     { lang: "ar", href: `https://xfontat.com${arabicPath}` },
   ];
 
@@ -342,7 +325,7 @@ export default function LocalizedContentPage() {
   let description = staticPage?.description || "";
   if (font && localizedFont) {
     title = localizedFont.title;
-    description = localizedFont.description;
+    description = (locale === "en" && fontProfile && profileDescription(font!.slug, "en")) || localizedFont.description;
   } else if (translatedCollection) {
     title = `${translatedCollection.title} | xfontat`;
     description = translatedCollection.description;
@@ -357,8 +340,9 @@ export default function LocalizedContentPage() {
       ? "Guides pratiques pour choisir et utiliser des polices arabes dans vos projets."
       : "Practical guides to choosing and using Arabic fonts in your projects.";
   } else if (blogPost && localizedBlogPost) {
-    title = `${localizedBlogPost.title} | xfontat`;
-    description = localizedBlogPost.excerpt;
+    const seo = blogSeo(locale, blogPost.slug, localizedBlogPost.title, localizedBlogPost.excerpt);
+    title = `${seo.title} | xfontat`;
+    description = seo.description;
   }
 
   const schema = font && localizedFont
@@ -424,7 +408,7 @@ export default function LocalizedContentPage() {
           }] : []),
           {
             "@type": "FAQPage",
-            mainEntity: localizedFont.faqs.map((faq) => ({
+            mainEntity: fontFaqs.map((faq) => ({
               "@type": "Question",
               name: faq.question,
               acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -438,7 +422,7 @@ export default function LocalizedContentPage() {
               "@type": "ListItem",
               position: index + 1,
               name: item.title,
-              url: `https://xfontat.com/${locale}/blog/${item.slug}`,
+              url: `https://xfontat.com${blogPostPath(locale, item.slug)}`,
             })),
           }] : []),
         ],
@@ -509,7 +493,7 @@ export default function LocalizedContentPage() {
       />
       <LocalizedHeader
         locale={locale}
-        path={rawPath}
+        languages={languagePaths}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         previewText={previewText}
@@ -558,6 +542,9 @@ export default function LocalizedContentPage() {
 
               <section className="mt-6 rounded-lg border bg-muted/20 p-5" aria-labelledby="font-about-heading">
                 <h2 id="font-about-heading" className="text-xl font-semibold">{fontLabels.aboutHeading}</h2>
+                {locale === "en" && fontProfile?.en.map((paragraph) => (
+                  <p key={paragraph} className="mt-3 max-w-3xl leading-7">{paragraph}</p>
+                ))}
                 <p className="mt-3 max-w-3xl leading-7">{localizedFont?.summary}</p>
                 <p className="mt-3 max-w-3xl leading-7">{localizedFont?.categoryDescription}</p>
                 <p className="mt-3 text-sm text-muted-foreground">
@@ -645,6 +632,20 @@ export default function LocalizedContentPage() {
                 {fontLabels.download}
               </a>
 
+              {fontSpecRows.length ? (
+                <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-specs-heading">
+                  <h2 id="font-specs-heading" className="text-xl font-semibold">{locale === "fr" ? "Caractéristiques de la police" : "Font specifications"}</h2>
+                  <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                    {fontSpecRows.map(([label, value]) => (
+                      <div key={label} className="flex flex-wrap gap-2">
+                        <dt className="text-muted-foreground">{label}:</dt>
+                        <dd className="font-medium">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
+
               {localizedFont?.useCases.length ? (
                 <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-uses-heading">
                   <h2 id="font-uses-heading" className="text-xl font-semibold">{fontLabels.usesHeading}</h2>
@@ -707,11 +708,11 @@ export default function LocalizedContentPage() {
                 </figure>
               </section>
 
-              {localizedFont?.faqs.length ? (
+              {fontFaqs.length ? (
                 <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-faq-heading">
                   <h2 id="font-faq-heading" className="text-xl font-semibold">{fontLabels.categoryFaqHeading}</h2>
                   <div className="mt-4 space-y-5">
-                    {localizedFont.faqs.map((faq) => (
+                    {fontFaqs.map((faq) => (
                       <div key={faq.question}>
                         <h3 className="font-medium">{faq.question}</h3>
                         <p className="mt-1 leading-7 text-muted-foreground">{faq.answer}</p>
@@ -768,7 +769,7 @@ export default function LocalizedContentPage() {
                     {relatedArticles.map((article) => (
                       <article key={article.slug} className="rounded-md border p-4">
                         <h3 className="font-medium">
-                          <Link className="hover:underline" href={`/${locale}/blog/${article.slug}`}>{article.title}</Link>
+                          <Link className="hover:underline" href={blogPostPath(locale, article.slug)}>{article.title}</Link>
                         </h3>
                         <p className="mt-2 text-sm leading-6 text-muted-foreground">{article.excerpt}</p>
                       </article>
@@ -923,7 +924,7 @@ export default function LocalizedContentPage() {
                 return (
                   <article key={post.slug} className="rounded-lg border p-5">
                     <h2 className="text-xl font-semibold">
-                      <Link className="hover:underline" href={`/${locale}/blog/${post.slug}`}>{translation.title}</Link>
+                      <Link className="hover:underline" href={blogPostPath(locale, post.slug)}>{translation.title}</Link>
                     </h2>
                     <p className="mt-2 leading-7 text-muted-foreground">{translation.excerpt}</p>
                     <p className="mt-3 text-xs text-muted-foreground">
@@ -1007,7 +1008,24 @@ export default function LocalizedContentPage() {
           <section><h1 className="text-3xl font-bold">{currentLabel ? "Page introuvable" : "Page not found"}</h1><Link className="mt-4 inline-block underline" href={`/${locale}`}>{currentLabel ? "Retour à l’accueil" : "Return home"}</Link></section>
         ) : null}
       </main>
-      <LocalizedFooter locale={locale} />
+      <IntlFooter locale={locale} />
+      {fontSlug && font && (
+        // Keeps the download reachable on phones, where the sidebar button sits far down the page.
+        <>
+          <div className="h-20 md:hidden" aria-hidden="true" />
+          <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 backdrop-blur md:hidden" data-testid="bar-localized-download">
+            <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold">{font.name}</p>
+                <p className="text-xs text-muted-foreground">{font.fileFormat}</p>
+              </div>
+              <a className="inline-flex h-11 shrink-0 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground" href={font.fileUrl} download={font.fileName}>
+                {localizedFontDetailCopy[locale].download}
+              </a>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

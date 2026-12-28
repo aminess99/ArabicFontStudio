@@ -5,7 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { initGA } from "./lib/analytics";
+import { initClarity, initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 // Each page is its own chunk so visitors only download the page they open.
 const Home = lazy(() => import("@/pages/Home"));
@@ -25,6 +25,16 @@ const EnglishDirectory = lazy(() => import("@/pages/EnglishDirectory"));
 const LocalizedContentPage = lazy(() => import("@/pages/LocalizedContentPage"));
 const Zakhrafa = lazy(() => import("@/pages/Zakhrafa"));
 const ArabicTextToImage = lazy(() => import("@/pages/ArabicTextToImage"));
+const GreetingCards = lazy(() => import("@/pages/GreetingCards"));
+const ArabicKeyboard = lazy(() => import("@/pages/ArabicKeyboard"));
+const TattooFonts = lazy(() => import("@/pages/TattooFonts"));
+const NamesPage = lazy(() => import("@/pages/InArabicPages").then((m) => ({ default: m.NamesPage })));
+const PhrasesPage = lazy(() => import("@/pages/InArabicPages").then((m) => ({ default: m.PhrasesPage })));
+const FontFamilyPage = lazy(() => import("@/pages/FontFamilyPage"));
+const FontAlternativePage = lazy(() => import("@/pages/FontAlternativePage"));
+const CaptionsPage = lazy(() => import("@/pages/CaptionsPage"));
+const ArNamesPage = lazy(() => import("@/pages/ArabicNamePages").then((m) => ({ default: m.ArNamesPage })));
+const ArPhrasesPage = lazy(() => import("@/pages/ArabicNamePages").then((m) => ({ default: m.ArPhrasesPage })));
 const PurpleLogoPreview = lazy(() =>
   import("@/pages/AIStudioPreview").then((m) => ({ default: m.PurpleLogoPreview })),
 );
@@ -58,6 +68,50 @@ function Router() {
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-screen bg-background" aria-label="Loading page" />}>
       <Switch>
+        <Route path="/keyboard" component={ArabicKeyboard} />
+        <Route path="/en/arabic-keyboard" component={ArabicKeyboard} />
+        <Route path="/fr/clavier-arabe" component={ArabicKeyboard} />
+        <Route path="/tahweel-khat-ruqaa" component={ArabicTextToImage} />
+        <Route path="/en/ruqaa-font-generator" component={ArabicTextToImage} />
+        <Route path="/fr/generateur-ecriture-ruqaa" component={ArabicTextToImage} />
+        <Route path="/en/arabic-font-generator" component={ArabicTextToImage} />
+        <Route path="/fr/generateur-police-arabe" component={ArabicTextToImage} />
+        <Route path="/en/arabic-fancy-text" component={Zakhrafa} />
+        <Route path="/fr/texte-arabe-stylise" component={Zakhrafa} />
+        <Route path="/en/greeting-cards" component={GreetingCards} />
+        <Route path="/en/greeting-cards/:slug" component={GreetingCards} />
+        <Route path="/fr/cartes-de-voeux" component={GreetingCards} />
+        <Route path="/fr/cartes-de-voeux/:slug" component={GreetingCards} />
+        <Route path="/en/arabic-tattoo-fonts" component={TattooFonts} />
+        <Route path="/fr/police-arabe-tatouage" component={TattooFonts} />
+        <Route path="/family/:slug" component={FontFamilyPage} />
+        <Route path="/en/family/:slug" component={FontFamilyPage} />
+        <Route path="/fr/family/:slug" component={FontFamilyPage} />
+        <Route path="/alternative/:slug" component={FontAlternativePage} />
+        <Route path="/en/alternative/:slug" component={FontAlternativePage} />
+        <Route path="/fr/alternative/:slug" component={FontAlternativePage} />
+        <Route path="/alternatives" component={FontAlternativePage} />
+        <Route path="/captions" component={CaptionsPage} />
+        <Route path="/captions/:slug" component={CaptionsPage} />
+        <Route path="/en/captions" component={CaptionsPage} />
+        <Route path="/en/captions/:slug" component={CaptionsPage} />
+        <Route path="/fr/captions" component={CaptionsPage} />
+        <Route path="/fr/captions/:slug" component={CaptionsPage} />
+        <Route path="/en/alternatives" component={FontAlternativePage} />
+        <Route path="/fr/alternatives" component={FontAlternativePage} />
+        <Route path="/asmaa" component={ArNamesPage} />
+        <Route path="/asmaa/:slug" component={ArNamesPage} />
+        <Route path="/ibarat" component={ArPhrasesPage} />
+        <Route path="/ibarat/:slug" component={ArPhrasesPage} />
+        <Route path="/khotot-tattoo" component={TattooFonts} />
+        <Route path="/en/names-in-arabic" component={NamesPage} />
+        <Route path="/en/names-in-arabic/:slug" component={NamesPage} />
+        <Route path="/fr/prenoms-en-arabe" component={NamesPage} />
+        <Route path="/fr/prenoms-en-arabe/:slug" component={NamesPage} />
+        <Route path="/en/arabic-phrases" component={PhrasesPage} />
+        <Route path="/en/arabic-phrases/:slug" component={PhrasesPage} />
+        <Route path="/fr/expressions-arabes" component={PhrasesPage} />
+        <Route path="/fr/expressions-arabes/:slug" component={PhrasesPage} />
         <Route path="/en" component={EnglishDirectory} />
         <Route path="/en/fonts/:category" component={EnglishDirectory} />
         <Route path="/fr" component={EnglishDirectory} />
@@ -84,6 +138,8 @@ function Router() {
         <Route path="/zakhrafa" component={Zakhrafa} />
         <Route path="/arabic-text-to-image" component={ArabicTextToImage} />
         <Route path="/favorites" component={Favorites} />
+        <Route path="/tahnia" component={GreetingCards} />
+        <Route path="/tahnia/:slug" component={GreetingCards} />
         <Route path="/design-fonts" component={DesignFonts} />
         <Route path="/font/:slug" component={FontDetails} />
         <Route path="/fonts/:category" component={CategoryFonts} />
@@ -106,6 +162,7 @@ export default function App() {
     if (import.meta.env.VITE_GA_MEASUREMENT_ID) {
       initGA();
     }
+    initClarity();
   }, []);
 
   return (

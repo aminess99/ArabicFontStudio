@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Apply the saved theme before the first paint so the server-rendered
+         page does not flash white before the app loads. -->
+    <script>try{document.documentElement.classList.add(localStorage.getItem("theme")||"dark")}catch(e){document.documentElement.classList.add("dark")}</script>
     <meta name="google-site-verification" content="DDMPlvnijVkSqGV5M8mQUzBUBKB4sbdDYh9V3Ygi_Po" />
     
     <!-- Favicon -->
@@ -26,7 +29,7 @@
     <meta property="og:url" content="https://xfontat.com/" />
     <meta property="og:title" content="تحميل خطوط عربية مجانية | مكتبة xfontat" />
     <meta property="og:description" content="تصفّح مكتبة xfontat للخطوط العربية المجانية: خطوط احترافية للتحميل بصيغ TTF وOTF، مع معاينة تفاعلية ومعلومات الترخيص والمصدر." />
-    <meta property="og:image" content="https://xfontat.com/logo.png" />
+    <meta property="og:image" content="https://xfontat.com/og-image.png" />
     <meta property="og:locale" content="ar_AR" />
     
     <!-- Twitter -->
@@ -34,7 +37,7 @@
     <meta name="twitter:url" content="https://xfontat.com/" />
     <meta name="twitter:title" content="تحميل خطوط عربية مجانية | مكتبة xfontat" />
     <meta name="twitter:description" content="تصفّح مكتبة xfontat للخطوط العربية المجانية: خطوط احترافية للتحميل بصيغ TTF وOTF، مع معاينة تفاعلية ومعلومات الترخيص والمصدر." />
-    <meta name="twitter:image" content="https://xfontat.com/logo.png" />
+    <meta name="twitter:image" content="https://xfontat.com/og-image.png" />
     
     <!-- Structured Data -->
     <script type="application/ld+json">

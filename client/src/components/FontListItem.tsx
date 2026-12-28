@@ -44,6 +44,8 @@ export function FontListItem({
           <h3 className="min-w-0 truncate text-sm font-semibold md:text-base">
             <Link href={fontPath} className="hover:text-primary transition-colors">{nameArabic}</Link>
           </h3>
+          {/* Several fonts can share an Arabic name, such as "ثلث". */}
+          {nameArabic !== name && <span dir="ltr" className="min-w-0 truncate text-xs text-muted-foreground">{name}</span>}
           <Badge variant="outline" className="shrink-0 text-xs font-normal text-muted-foreground">{category}</Badge>
           {variantCount > 1 && (
             <Badge variant="secondary" className="shrink-0 gap-1 text-xs">

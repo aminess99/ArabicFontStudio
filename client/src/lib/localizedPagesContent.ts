@@ -48,6 +48,46 @@ export const localizedCollections: Record<SiteLocale, Record<string, LocalizedCo
       description: "Browse downloadable Arabic font files. Download availability does not determine usage rights; review each file’s license.",
       useCases: ["Personal projects", "Print", "Web and apps"],
     },
+    "khotot-atfal": {
+      title: "Arabic fonts for kids",
+      description: "Playful, rounded Arabic fonts that children read easily, for kids' books, worksheets, stories, birthday cards and children's channels.",
+      useCases: ["Kids' books", "Worksheets", "Birthday cards"],
+    },
+    "khotot-inshot": {
+      title: "Arabic fonts for InShot",
+      description: "Arabic fonts that work in InShot video captions. Download a font file, add it in InShot's text tool, then type your Arabic text.",
+      useCases: ["Video captions", "Reels and Shorts", "Stories"],
+    },
+    "khotot-android": {
+      title: "Arabic fonts for Android",
+      description: "Arabic fonts for Android phones in TTF: Droid fonts and open-licence fonts such as Noto Sans Arabic, Cairo and Tajawal, with notes on using them in apps.",
+      useCases: ["Mobile apps", "Video titles", "Social graphics"],
+    },
+    "khotot-iphone": {
+      title: "Arabic fonts for iPhone",
+      description: "Free Arabic fonts close to the iPhone look: open-licence alternatives to SF Arabic, with notes on what iOS lets you change.",
+      useCases: ["iPhone-style designs", "App interfaces", "Video titles"],
+    },
+    "khotot-droid": {
+      title: "Droid Arabic fonts",
+      description: "Download the Droid Arabic fonts that shipped with Android: Droid Arabic Kufi, Droid Naskh and Droid Sans Arabic, in TTF with a live preview.",
+      useCases: ["Android-style designs", "Clear Arabic text", "Simple headings"],
+    },
+    "khotot-arqam": {
+      title: "Arabic fonts with Arabic numerals",
+      description: "Arabic fonts that support both Eastern Arabic numerals (١٢٣) and Western numerals (123) in TTF, for prices, dates, certificates and designs.",
+      useCases: ["Prices and invoices", "Dates and calendars", "Certificates"],
+    },
+    "khotot-dima": {
+      title: "Dima Arabic fonts",
+      description: "Download the Dima Arabic font collection: over 30 fonts in Naskh, Thuluth, Nastaliq and display styles, with a live preview before download.",
+      useCases: ["Headings", "Designs", "Invitations"],
+    },
+    "khotot-capcut": {
+      title: "Arabic fonts for CapCut",
+      description: "Arabic fonts for CapCut titles and captions. Download a font file, import it in CapCut's text settings, then type your Arabic text.",
+      useCases: ["Video titles", "Captions", "TikTok edits"],
+    },
   },
   fr: {
     "khotot-lil-shiaarat": {
@@ -89,6 +129,46 @@ export const localizedCollections: Record<SiteLocale, Record<string, LocalizedCo
       title: "Fichiers de polices arabes à télécharger",
       description: "Parcourez des fichiers de polices arabes téléchargeables. La disponibilité au téléchargement ne définit pas les droits d’usage : vérifiez chaque licence.",
       useCases: ["Projets personnels", "Impression", "Web et applications"],
+    },
+    "khotot-atfal": {
+      title: "Polices arabes pour enfants",
+      description: "Des polices arabes ludiques et arrondies, faciles à lire pour les enfants : livres jeunesse, fiches d'exercices, contes et cartes d'anniversaire.",
+      useCases: ["Livres jeunesse", "Fiches d'exercices", "Cartes d'anniversaire"],
+    },
+    "khotot-inshot": {
+      title: "Polices arabes pour InShot",
+      description: "Des polices arabes pour les textes de vos vidéos InShot. Téléchargez un fichier, ajoutez-le dans l'outil texte d'InShot, puis écrivez en arabe.",
+      useCases: ["Sous-titres vidéo", "Reels et Shorts", "Stories"],
+    },
+    "khotot-android": {
+      title: "Polices arabes pour Android",
+      description: "Des polices arabes pour téléphones Android en TTF : polices Droid et polices libres comme Noto Sans Arabic, Cairo et Tajawal, avec des conseils d'utilisation dans les apps.",
+      useCases: ["Applications mobiles", "Titres vidéo", "Visuels réseaux sociaux"],
+    },
+    "khotot-iphone": {
+      title: "Polices arabes pour iPhone",
+      description: "Des polices arabes gratuites proches de l'aspect de l'iPhone : alternatives libres à SF Arabic, avec ce qu'iOS permet ou non de changer.",
+      useCases: ["Designs façon iPhone", "Interfaces d'applications", "Titres vidéo"],
+    },
+    "khotot-droid": {
+      title: "Polices arabes Droid",
+      description: "Téléchargez les polices arabes Droid livrées avec Android : Droid Arabic Kufi, Droid Naskh et Droid Sans Arabic, en TTF avec aperçu en direct.",
+      useCases: ["Designs façon Android", "Texte arabe lisible", "Titres simples"],
+    },
+    "khotot-arqam": {
+      title: "Polices arabes avec chiffres arabes",
+      description: "Des polices arabes qui gèrent à la fois les chiffres arabes orientaux (١٢٣) et occidentaux (123), en TTF, pour prix, dates, certificats et créations.",
+      useCases: ["Prix et factures", "Dates et calendriers", "Certificats"],
+    },
+    "khotot-dima": {
+      title: "Polices arabes Dima",
+      description: "Téléchargez la collection de polices arabes Dima : plus de 30 polices en naskh, thuluth, nastaliq et styles d'affichage, avec aperçu en direct.",
+      useCases: ["Titres", "Créations", "Invitations"],
+    },
+    "khotot-capcut": {
+      title: "Polices arabes pour CapCut",
+      description: "Des polices arabes pour les titres et sous-titres CapCut. Téléchargez un fichier, importez-le dans les réglages de texte, puis écrivez en arabe.",
+      useCases: ["Titres vidéo", "Sous-titres", "Montages TikTok"],
     },
   },
 };

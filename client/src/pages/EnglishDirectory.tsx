@@ -3,7 +3,8 @@ import { Link, useRoute } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { SEOHead } from "@/components/SEOHead";
 import { LocalizedFontRow } from "@/components/LocalizedFontRow";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { IntlFooter, IntlHeader } from "@/components/IntlShell";
+import { ToolTiles } from "@/components/ToolTiles";
 import { getCanonicalFontSlug } from "@/lib/slugify";
 import { localizedCollections } from "@/lib/localizedPagesContent";
 import { groupFontsByFamily } from "@/lib/fontFamily";
@@ -18,13 +19,17 @@ import type { Font } from "@shared/schema";
 
 const PAGE_SIZE = 15;
 
+const SHORT_CATEGORY_NAMES: Record<"en" | "fr", Record<string, string>> = {
+  en: { tasmeem: "Display", graffiti: "Freehand", photoshop: "Photoshop" },
+  fr: { tasmeem: "Décoratives", graffiti: "Libres", photoshop: "Photoshop" },
+};
+
 export default function EnglishDirectory() {
   const pathname = typeof window === "undefined" ? "/en" : window.location.pathname;
   const locale = pathname === "/fr" || pathname.startsWith("/fr/") ? "fr" : "en";
   const isFrench = locale === "fr";
   const homeCopy = isFrench ? frenchHome : englishHome;
   const categories = isFrench ? frenchCategories : englishCategories;
-  const designCategory = categories.find((item) => item.arabicCategory === "تصميم");
   const [, englishCategoryParams] = useRoute("/en/fonts/:category");
   const [, frenchCategoryParams] = useRoute("/fr/fonts/:category");
   const categorySlug = englishCategoryParams?.category || frenchCategoryParams?.category;
@@ -36,6 +41,7 @@ export default function EnglishDirectory() {
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [previewSize, setPreviewSize] = useState(48);
   const [favorites, setFavorites] = useFavorites();
+  const [showPreviewTools, setShowPreviewTools] = useState(false);
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -70,7 +76,7 @@ export default function EnglishDirectory() {
   const description = category?.description ?? homeCopy.description;
   const path = category ? `/${locale}/fonts/${category.slug}` : `/${locale}`;
   const arabicPath = category ? `/fonts/${category.slug}` : "/";
-  const heading = category?.name ?? homeCopy.heading;
+  const heading = category ? category.heading ?? category.name : homeCopy.heading;
   const intro = category?.intro ?? homeCopy.intro;
   const faqs = category?.faqs ?? homeCopy.faqs;
   const homeCollectionEntries = Object.entries(localizedCollections[locale]);
@@ -170,31 +176,17 @@ export default function EnglishDirectory() {
         alternates={alternates}
       />
 
-      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-        <div className="container mx-auto px-3 py-3 md:px-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link href={`/${locale}`} className="flex shrink-0 items-center hover:opacity-80" aria-label={`xfontat ${locale} home`}>
-              <img src="/logo.png" alt="xfontat" className="h-8 w-auto md:h-10" />
-            </Link>
-            <nav className="hidden items-center gap-3 text-sm lg:flex" aria-label={homeCopy.mainNavigation}>
-              <Link href={`/${locale}`} className="hover:underline">{homeCopy.home}</Link>
-              {categories.slice(0, 5).map((item) => (
-                <Link key={item.slug} href={`/${locale}/fonts/${item.slug}`} className="hover:underline">
-                  {item.name}
-                </Link>
-              ))}
-              <Link href={`/${locale}/fonts/${designCategory?.slug || "tasmeem"}`} className="hover:underline">{homeCopy.designFonts}</Link>
-              <Link href={`/${locale}/blog`} className="hover:underline">{homeCopy.blog}</Link>
-            </nav>
-            <div className="flex items-center gap-2 text-sm">
-              <Link href={category ? `/en/fonts/${category.slug}` : "/en"} hrefLang="en" className="rounded-md border px-2 py-2 hover:bg-muted">EN</Link>
-              <Link href={category ? `/fr/fonts/${category.slug}` : "/fr"} hrefLang="fr" className="rounded-md border px-2 py-2 hover:bg-muted">FR</Link>
-              <Link href={arabicPath} hrefLang="ar" className="rounded-md border px-2 py-2 hover:bg-muted">{homeCopy.language}</Link>
-              <ThemeToggle label={isFrench ? "Changer le thème" : "Toggle theme"} />
-            </div>
-          </div>
+      <IntlHeader
+        locale={locale}
+        languages={{
+          ar: arabicPath,
+          en: category ? `/en/fonts/${category.slug}` : "/en",
+          fr: category ? `/fr/fonts/${category.slug}` : "/fr",
+        }}
+      >
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(180px,1fr)_minmax(180px,1fr)_240px]">
-            <label className="grid gap-1 text-xs font-medium">
+            {/* Preview controls fold away on phones so the font list starts near the top. */}
+            <label className="order-1 grid gap-1 text-xs font-medium sm:order-none">
               {homeCopy.searchLabel}
               <input
                 type="search"
@@ -205,7 +197,15 @@ export default function EnglishDirectory() {
                 data-testid="english-font-search"
               />
             </label>
-            <label className="grid gap-1 text-xs font-medium">
+            <button
+              type="button"
+              onClick={() => setShowPreviewTools((value) => !value)}
+              aria-expanded={showPreviewTools}
+              className="order-2 text-start text-xs text-muted-foreground underline underline-offset-4 sm:hidden"
+            >
+              {isFrench ? "Options de prévisualisation" : "Preview options"}
+            </button>
+            <label className={`order-3 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:grid`}>
               {homeCopy.previewLabel}
               <input
                 type="text"
@@ -217,7 +217,7 @@ export default function EnglishDirectory() {
                 data-testid="english-font-preview"
               />
             </label>
-            <label className="grid gap-1 text-xs font-medium">
+            <label className={`order-4 ${showPreviewTools ? "grid" : "hidden"} gap-1 text-xs font-medium sm:order-none sm:grid`}>
               <span className="flex items-center justify-between gap-3">
                 <span>{homeCopy.previewSizeLabel}</span>
                 <span className="text-xs text-muted-foreground">{previewSize}px</span>
@@ -235,27 +235,33 @@ export default function EnglishDirectory() {
               />
             </label>
           </div>
-        </div>
-      </header>
+      </IntlHeader>
 
       <main className="container mx-auto px-4 py-6 md:py-10">
-        <nav className="mb-5 flex flex-wrap gap-2" aria-label={homeCopy.allCategories}>
+        {/* One scrollable row on phones, as on the Arabic home, so fonts start near the top. */}
+        <nav className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" aria-label={homeCopy.allCategories}>
+          <Link
+            href={`/${locale}`}
+            className={`shrink-0 rounded-full border px-3 py-1.5 text-sm hover:bg-muted ${!category ? "border-primary bg-primary text-primary-foreground" : ""}`}
+          >
+            {isFrench ? "Toutes" : "All"}
+          </Link>
           {categories.map((item) => (
             <Link
               key={item.slug}
               href={`/${locale}/fonts/${item.slug}`}
-              className={`rounded-full border px-3 py-1.5 text-sm hover:bg-muted ${
-                item.slug === category?.slug ? "border-primary bg-muted" : ""
+              className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm hover:bg-muted ${
+                item.slug === category?.slug ? "border-primary bg-primary text-primary-foreground" : ""
               }`}
             >
-              {item.name}
+              {SHORT_CATEGORY_NAMES[locale][item.slug] ?? item.name}
             </Link>
           ))}
         </nav>
 
-        <section className="border-b pb-6">
-          <h1 className="text-3xl font-bold md:text-4xl">{heading}</h1>
-          <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">{intro}</p>
+        <section className="pb-4">
+          <h1 className="text-2xl font-bold md:text-4xl">{heading}</h1>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground md:mt-3 md:text-base md:leading-7">{intro}</p>
           {category && (
             <ul className="mt-4 flex flex-wrap gap-2" aria-label="Common uses">
               {category.uses.map((use) => (
@@ -266,21 +272,23 @@ export default function EnglishDirectory() {
         </section>
 
         {!category && (
-          <section className="grid gap-6 border-b py-7 md:grid-cols-2">
-            <div>
-              <h2 className="text-xl font-semibold">{homeCopy.aboutHeading}</h2>
-              <p className="mt-2 leading-7 text-muted-foreground">{homeCopy.about}</p>
-            </div>
-            <div>
-              <h2 className="text-xl font-semibold">{homeCopy.licenseHeading}</h2>
-              <p className="mt-2 leading-7 text-muted-foreground">{homeCopy.license}</p>
-            </div>
-          </section>
+          <div className="border-b pb-4">
+            <ToolTiles heading={homeCopy.toolsHeading} tools={homeCopy.tools.map((tool) => ({ href: tool.href, icon: tool.icon, title: tool.title, text: tool.description }))} />
+          </div>
         )}
 
         <section aria-live="polite">
           {isLoading ? (
-            <p className="py-10 text-center text-muted-foreground">{homeCopy.loading}</p>
+            // Holds roughly the height of the list so the sections below do not jump.
+            <div className="min-h-[2400px]" aria-busy="true">
+              <p className="py-10 text-center text-muted-foreground">{homeCopy.loading}</p>
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div key={index} className="animate-pulse border-b py-6">
+                  <div className="mb-3 h-4 w-32 rounded bg-muted" />
+                  <div className="h-12 w-3/4 rounded bg-muted" />
+                </div>
+              ))}
+            </div>
           ) : isError ? (
             <div className="py-10 text-center">
               <p className="text-muted-foreground">{homeCopy.error}</p>
@@ -332,6 +340,28 @@ export default function EnglishDirectory() {
             </>
           )}
         </section>
+
+        {category?.guide && (
+          <section className="mt-10 border-t pt-8">
+            <h2 className="text-2xl font-bold">{isFrench ? `À propos du style ${category.name}` : `About ${category.name} fonts`}</h2>
+            {category.guide.map((paragraph) => (
+              <p key={paragraph} className="mt-3 max-w-3xl leading-7 text-muted-foreground">{paragraph}</p>
+            ))}
+          </section>
+        )}
+
+        {!category && (
+          <section className="mt-10 grid gap-6 border-t pt-8 md:grid-cols-2">
+            <div>
+              <h2 className="text-xl font-semibold">{homeCopy.aboutHeading}</h2>
+              <p className="mt-2 leading-7 text-muted-foreground">{homeCopy.about}</p>
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold">{homeCopy.licenseHeading}</h2>
+              <p className="mt-2 leading-7 text-muted-foreground">{homeCopy.license}</p>
+            </div>
+          </section>
+        )}
 
         {!category && (
           <>
@@ -418,15 +448,7 @@ export default function EnglishDirectory() {
         </section>
       </main>
 
-      <footer className="mt-auto border-t">
-        <div className="container mx-auto flex flex-wrap gap-x-5 gap-y-3 px-4 py-6 text-sm text-muted-foreground">
-          <Link href={`/${locale}/about`}>{homeCopy.footerAbout}</Link>
-          <Link href={`/${locale}/contact`}>{homeCopy.footerContact}</Link>
-          <Link href={`/${locale}/privacy`}>{homeCopy.footerPrivacy}</Link>
-          <Link href={`/${locale}/terms`}>{homeCopy.footerTerms}</Link>
-          <span>© {new Date().getFullYear()} xfontat</span>
-        </div>
-      </footer>
+      <IntlFooter locale={locale} />
     </div>
   );
 }

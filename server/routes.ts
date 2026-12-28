@@ -1,10 +1,11 @@
 import type { Express } from "express";
+import { blogPostPath } from "../client/src/lib/blogSlugs";
+import { fontTitleName } from "../client/src/lib/fontArabicNames";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertFontSchema } from "@shared/schema";
 import { getGeneratedPosts } from "./blogGenerator";
 import { blogPosts as staticBlogPosts } from "../client/src/lib/blogData";
-import { collections } from "../client/src/lib/collectionsData";
+import { collections, collectionFonts } from "../client/src/lib/collectionsData";
 import { getBlogInternalLinks } from "../client/src/lib/blogInternalLinks";
 import { registerSeoHtmlRoute } from "./seoHtml";
 import { categoryContent } from "../client/src/lib/arabicCategoryContent";
@@ -244,6 +245,23 @@ const KNOWN_ROUTE_PATTERNS = [
   /^\/zakhrafa$/,
   /^\/favorites$/,
   /^\/arabic-text-to-image$/,
+  /^\/tahnia(?:\/[^/]+)?$/,
+  /^\/keyboard$/,
+  /^\/khotot-tattoo$/,
+  /^\/(?:en\/|fr\/)?family\/[^/]+$/,
+  /^\/(?:en\/|fr\/)?alternative\/[^/]+$/,
+  /^\/(?:en\/|fr\/)?alternatives$/,
+  /^\/(?:en\/|fr\/)?captions(?:\/[^/]+)?$/,
+  /^\/tahweel-khat-ruqaa$/,
+  /^\/en\/ruqaa-font-generator$/,
+  /^\/fr\/generateur-ecriture-ruqaa$/,
+  /^\/(?:asmaa|ibarat)(?:\/[^/]+)?$/,
+  /^\/en\/(?:arabic-keyboard|arabic-font-generator|arabic-fancy-text|arabic-tattoo-fonts)$/,
+  /^\/fr\/(?:clavier-arabe|generateur-police-arabe|texte-arabe-stylise|police-arabe-tatouage)$/,
+  /^\/en\/greeting-cards(?:\/[^/]+)?$/,
+  /^\/fr\/cartes-de-voeux(?:\/[^/]+)?$/,
+  /^\/en\/(?:names-in-arabic|arabic-phrases)(?:\/[^/]+)?$/,
+  /^\/fr\/(?:prenoms-en-arabe|expressions-arabes)(?:\/[^/]+)?$/,
   /^\/about$/,
   /^\/contact$/,
   /^\/privacy$/,
@@ -288,7 +306,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
     if (!isBot(req.headers['user-agent'] || '')) return next();
     const canonical = `https://xfontat.com/font/${req.params.slug}`;
-    const title = `تحميل خط ${font.nameArabic} مجاناً | xfontat`;
+    const title = `تحميل خط ${fontTitleName(font)} مجاناً | xfontat`;
     const formatInfo = font.fileFormat ? ` الصيغة المعروضة: ${font.fileFormat}.` : " راجع تفاصيل الصفحة لمعرفة الصيغة المتاحة.";
     const desc = `تصفّح خط ${font.nameArabic} (${font.name}) ضمن تصنيف ${font.category}.${formatInfo} راجع الترخيص قبل الاستخدام.`;
     const body = `
@@ -589,7 +607,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       `<h3>${f.question}</h3><p>${f.answer}</p>`
     ).join('\n');
     const useCaseList = collection.useCases.map(u => `<li>${u}</li>`).join('\n');
-    const fonts = await storage.getFontsByCategories(collection.categories);
+    const fonts = collectionFonts(collection, await storage.getFontsByCategories(collection.categories));
     const fontLinks = fonts.map(font =>
       `<li><a href="/font/${font.slug}">${font.nameArabic}</a></li>`
     ).join('\n');
@@ -1178,7 +1196,7 @@ ${faqHtml}
           const translation = fullBlogTranslations[post.slug]?.[locale] || localizedBlogPosts[locale][post.slug];
           if (!translation) return "";
           const excerpt = translation.excerpt;
-          return `<li><a href="/${locale}/blog/${post.slug}">${escapeHtml(translation.title)}</a><p>${escapeHtml(excerpt)}</p></li>`;
+          return `<li><a href="${blogPostPath(locale, post.slug)}">${escapeHtml(translation.title)}</a><p>${escapeHtml(excerpt)}</p></li>`;
         })
         .filter(Boolean)
         .join("");
@@ -1307,7 +1325,7 @@ ${articlesSection}
         ));
       }
       const categoryNames = (isFrench ? frenchCategories : englishCategories);
-      const fonts = await storage.getFontsByCategories(collection.categories);
+      const fonts = collectionFonts(collection, await storage.getFontsByCategories(collection.categories));
       const fontGroups = groupFontsByFamily(fonts);
       const links = fontGroups.slice(0, 80).map((group) =>
         `<li><a href="/${locale}/font/${group.primary.slug}">${escapeHtml(group.family)} — <span lang="ar" dir="rtl">${escapeHtml(group.primary.nameArabic)}</span></a> <span>${group.variants.length} ${isFrench ? frenchHome.variantCountLabel(group.variants.length) : englishHome.variantCountLabel(group.variants.length)}</span></li>`
@@ -1422,7 +1440,7 @@ ${articlesSection}
         : "Practical guides to choosing and using Arabic fonts.";
       const posts = staticBlogPosts.map((post) => {
         const translation = fullBlogTranslations[post.slug]?.[locale] || localizedBlogPosts[locale][post.slug];
-        return translation ? `<li><a href="/${locale}/blog/${post.slug}">${translation.title}</a> — ${translation.excerpt}</li>` : "";
+        return translation ? `<li><a href="${blogPostPath(locale, post.slug)}">${translation.title}</a> — ${translation.excerpt}</li>` : "";
       }).join("");
       return res.send(botHTML(title, description, canonical, title, `<ul>${posts}</ul>`, { "@type": "Blog", "name": title, "inLanguage": locale }, undefined, {
         lang: locale,
@@ -1609,6 +1627,22 @@ ${articlesSection}
     }
   });
 
+  // Counts and newest fonts for the home page; duplicate copies are left out.
+  app.get("/api/home-summary", async (_req, res) => {
+    try {
+      const fonts = (await storage.getAllFonts()).filter((font) => !font.duplicateOf);
+      const counts = new Map<string, number>();
+      for (const font of fonts) counts.set(font.category, (counts.get(font.category) || 0) + 1);
+      res.json({
+        total: fonts.length,
+        categories: Array.from(counts, ([category, count]) => ({ category, count })).sort((a, b) => b.count - a.count),
+        latest: fonts.slice(0, 8),
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to load summary" });
+    }
+  });
+
   app.get("/api/fonts/by-slug/:slug", async (req, res) => {
     try {
       const font = await storage.getFontBySlug(req.params.slug);
@@ -1643,27 +1677,8 @@ ${articlesSection}
     }
   });
 
-  app.post("/api/fonts", async (req, res) => {
-    try {
-      const validatedData = insertFontSchema.parse(req.body);
-      const font = await storage.createFont(validatedData);
-      res.status(201).json(font);
-    } catch (error) {
-      res.status(400).json({ error: "Invalid font data" });
-    }
-  });
-
-  app.delete("/api/fonts/:id", async (req, res) => {
-    try {
-      const success = await storage.deleteFont(req.params.id);
-      if (!success) {
-        return res.status(404).json({ error: "Font not found" });
-      }
-      res.status(204).send();
-    } catch (error) {
-      res.status(500).json({ error: "Failed to delete font" });
-    }
-  });
+  // Fonts are managed in the database directly; there are no public routes
+  // that create or delete them.
 
   app.get("/robots.txt", (req, res) => {
     const robotsTxt = `User-agent: *
