@@ -167,6 +167,11 @@
     /* Some font names are one long token; let them wrap instead of widening the page on phones. */
     overflow-wrap: anywhere;
   }
+
+  /* Wide ad frames in a right-to-left page would otherwise let it scroll sideways. */
+  #root {
+    overflow-x: clip;
+  }
 }
 
 /* The server-rendered version of each page, shown until the app takes over
