@@ -16,6 +16,8 @@ import { getCategorySlug } from "@/lib/categorySlug";
 import { detectFontFamily, getWeightLabel } from "@/lib/fontFamily";
 import { createBreadcrumbSchema, SITE_ORIGIN } from "@/lib/schemas";
 import { blogPosts } from "@/lib/blogData";
+import { RelatedFontCard } from "@/components/RelatedFontCard";
+import { useFavorites } from "@/hooks/use-favorites";
 import { useToast } from "@/hooks/use-toast";
 import type { Font } from "@shared/schema";
 
@@ -106,7 +108,7 @@ export default function FontDetails() {
   
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [fontLoaded, setFontLoaded] = useState(false);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [favorites, setFavorites] = useFavorites();
   const { toast } = useToast();
   // The mobile download bar appears once the main download button scrolls away.
   const downloadButtonRef = useRef<HTMLButtonElement>(null);
@@ -121,6 +123,16 @@ export default function FontDetails() {
     queryKey: [`/api/fonts?category=${encodeURIComponent(font?.category ?? '')}`],
     enabled: !!font?.category,
   });
+
+  const isFavorite = !!font && favorites.has(font.id);
+  const toggleFavorite = () => {
+    if (!font) return;
+    setFavorites((previous) => {
+      const next = new Set(previous);
+      if (!next.delete(font.id)) next.add(font.id);
+      return next;
+    });
+  };
 
   const fontFamily = font ? generateFontFamily(font.name) : '';
   const characterMapPreview = font
@@ -379,7 +391,7 @@ export default function FontDetails() {
                   variant="outline"
                   size="icon"
                   className={isFavorite ? "text-red-500 border-red-500" : ""}
-                  onClick={() => setIsFavorite(!isFavorite)}
+                  onClick={toggleFavorite}
                   aria-label={isFavorite ? `إزالة خط ${font.nameArabic} من المفضلة` : `إضافة خط ${font.nameArabic} إلى المفضلة`}
                   aria-pressed={isFavorite}
                   data-testid="button-favorite"
@@ -589,16 +601,7 @@ export default function FontDetails() {
                   <h2 className="text-xl font-bold mb-4">خطوط مشابهة من فئة {font.category}</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {relatedFonts.map((relFont) => (
-                      <Link
-                        key={relFont.id}
-                        href={`/font/${getCanonicalFontSlug(relFont)}`}
-                        className="border rounded-lg p-4 hover-elevate transition-all block"
-                        data-testid={`link-related-font-${relFont.id}`}
-                      >
-                        <h3 className="text-sm font-medium mb-1 truncate">{relFont.nameArabic}</h3>
-                        <p className="text-xs text-muted-foreground truncate">{relFont.name}</p>
-                        <span className="text-xs text-muted-foreground mt-2 inline-block">{relFont.fileFormat}</span>
-                      </Link>
+                      <RelatedFontCard key={relFont.id} font={relFont} previewText="بسم الله الرحمن الرحيم" />
                     ))}
                   </div>
                   <div className="mt-4 text-center">

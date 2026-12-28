@@ -1,13 +1,11 @@
-import { useEffect, useState, useRef } from "react";
-import { Download, Heart, Layers } from "lucide-react";
+import { ArrowLeft, ChevronLeft, Heart, Layers } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { loadFont, generateFontFamily } from "@/lib/fontLoader";
+import { useLazyFont } from "@/hooks/use-lazy-font";
 import { getCanonicalFontSlug } from "@/lib/slugify";
 
 interface FontListItemProps {
-  id: string;
   name: string;
   nameArabic: string;
   designer?: string | null;
@@ -17,14 +15,12 @@ interface FontListItemProps {
   slug?: string | null;
   previewText: string;
   fontSize: number;
-  onDownload: () => void;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
   variantCount?: number;
 }
 
 export function FontListItem({
-  id,
   name,
   nameArabic,
   designer,
@@ -34,107 +30,65 @@ export function FontListItem({
   slug,
   previewText,
   fontSize,
-  onDownload,
   isFavorite = false,
   onToggleFavorite,
   variantCount = 1,
 }: FontListItemProps) {
-  const [fontLoaded, setFontLoaded] = useState(false);
-  const fontFamily = generateFontFamily(name);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const element = containerRef.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "150px" }
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!isVisible) return;
-    setFontLoaded(false);
-    loadFont(fontFamily, fileUrl)
-      .then(() => {
-        setTimeout(() => {
-          setFontLoaded(true);
-        }, 300);
-      })
-      .catch(() => {
-        setTimeout(() => {
-          setFontLoaded(true);
-        }, 500);
-      });
-  }, [isVisible, fontFamily, fileUrl]);
-
+  const { ref, fontFamily } = useLazyFont<HTMLDivElement>(name, fileUrl);
   const fontPath = `/font/${getCanonicalFontSlug({ slug, name, fileName, category })}`;
 
   return (
-    <div ref={containerRef} className="border-b py-4 md:py-6" data-testid={`font-item-${name}`}>
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-4">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-2 md:mb-3 flex-wrap">
-            <h3 className="text-sm md:text-base font-semibold truncate">
-              <Link href={fontPath} className="hover:text-primary transition-colors">{nameArabic}</Link>
-            </h3>
-            <Badge variant="outline" className="text-xs shrink-0 font-normal text-muted-foreground">{category}</Badge>
-            {variantCount > 1 && (
-              <Badge variant="secondary" className="text-xs gap-1 shrink-0">
-                <Layers className="w-3 h-3" />
-                {variantCount} أوزان
-              </Badge>
-            )}
-          </div>
-          
-          <Link
-            href={fontPath}
-            aria-label={`معاينة خط ${nameArabic}`}
-            className="block leading-relaxed break-words hover:opacity-80 transition-opacity"
-            style={{ 
-              fontFamily: fontLoaded ? fontFamily : 'inherit',
-              fontSize: window.innerWidth < 768 ? `${Math.min(fontSize, 36)}px` : `${fontSize}px`,
-              lineHeight: 1.5
-            }}
-            data-testid={`text-preview-${name}`}
-          >
-            {previewText}
-          </Link>
-          {designer && <p className="text-xs text-muted-foreground mt-2">تصميم: {designer}</p>}
+    <div ref={ref} className="flex min-w-0 flex-col rounded-lg border bg-card px-4 py-2 transition-colors hover:border-primary/60 md:p-5" data-testid={`font-item-${name}`}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex min-h-11 min-w-0 flex-wrap items-center gap-2">
+          <h3 className="min-w-0 truncate text-sm font-semibold md:text-base">
+            <Link href={fontPath} className="hover:text-primary transition-colors">{nameArabic}</Link>
+          </h3>
+          <Badge variant="outline" className="shrink-0 text-xs font-normal text-muted-foreground">{category}</Badge>
+          {variantCount > 1 && (
+            <Badge variant="secondary" className="shrink-0 gap-1 text-xs">
+              <Layers className="h-3 w-3" aria-hidden="true" />
+              {variantCount} أوزان
+            </Badge>
+          )}
         </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          className={`h-11 w-11 shrink-0 ${isFavorite ? "text-red-500" : ""}`}
+          onClick={onToggleFavorite}
+          aria-label={isFavorite ? `إزالة خط ${nameArabic} من المفضلة` : `إضافة خط ${nameArabic} إلى المفضلة`}
+          aria-pressed={isFavorite}
+          data-testid={`button-favorite-${name}`}
+        >
+          <Heart className={`h-5 w-5 ${isFavorite ? "fill-current" : ""}`} aria-hidden="true" />
+        </Button>
+      </div>
 
-        <div className="flex items-center gap-2 md:gap-3 shrink-0 w-full md:w-auto">
-          <Button
-            variant="ghost"
-            size="icon"
-            className={`h-11 w-11 ${isFavorite ? "text-red-500" : ""}`}
-            onClick={onToggleFavorite}
-            aria-label={isFavorite ? `إزالة خط ${nameArabic} من المفضلة` : `إضافة خط ${nameArabic} إلى المفضلة`}
-            aria-pressed={isFavorite}
-            data-testid={`button-favorite-${name}`}
-          >
-            <Heart className={`h-5 w-5 ${isFavorite ? "fill-current" : ""}`} aria-hidden="true" />
-          </Button>
-          
-          {/* Outline so a page of rows is not a wall of orange buttons. */}
-          <Button asChild variant="outline" className="h-11 flex-1 md:flex-none hover:bg-primary hover:text-primary-foreground hover:border-primary">
-            <Link
-              href={fontPath}
-              data-testid={`button-download-${name}`}
-            >
-              <Download className="ml-2 h-4 w-4" />
-              تحميل الخط
-            </Link>
-          </Button>
-        </div>
+      <Link
+        href={fontPath}
+        aria-label={`معاينة خط ${nameArabic}`}
+        className="flex min-h-16 flex-1 items-center justify-between gap-2 break-words pb-2 md:min-h-24 md:py-2 transition-opacity hover:opacity-80"
+        style={{
+          fontFamily,
+          fontSize: window.innerWidth < 768 ? `${Math.min(fontSize, 36)}px` : `${fontSize}px`,
+          lineHeight: 1.6,
+        }}
+        data-testid={`text-preview-${name}`}
+      >
+        <span className="min-w-0">{previewText}</span>
+        <ChevronLeft className="h-5 w-5 shrink-0 text-muted-foreground md:hidden" aria-hidden="true" />
+      </Link>
+
+      {/* On phones the whole preview is the link, which keeps the list short. */}
+      <div className="mt-2 hidden items-center justify-between gap-3 md:flex">
+        <p className="min-w-0 truncate text-xs text-muted-foreground">{designer ? `تصميم: ${designer}` : ""}</p>
+        <Button asChild variant="outline" className="h-11 shrink-0 hover:bg-primary hover:text-primary-foreground hover:border-primary">
+          <Link href={fontPath} data-testid={`button-view-${name}`}>
+            عرض الخط
+            <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Button>
       </div>
     </div>
   );

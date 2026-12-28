@@ -1,13 +1,14 @@
 import { useState, useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/Header";
+import { FontGrid, FontGridSkeleton } from "@/components/FontGrid";
 import { FontListItem } from "@/components/FontListItem";
 import { Pagination } from "@/components/Pagination";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
-import { useToast } from "@/hooks/use-toast";
 import { groupFontsByFamily } from "@/lib/fontFamily";
 import { createCollectionPageSchema, createItemListSchema, SITE_ORIGIN } from "@/lib/schemas";
+import { useFavorites } from "@/hooks/use-favorites";
 import type { Font } from "@shared/schema";
 
 const FONTS_PER_PAGE = 15;
@@ -16,9 +17,8 @@ export default function DesignFonts() {
   const [searchQuery, setSearchQuery] = useState("");
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [fontSize, setFontSize] = useState(48);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [favorites, setFavorites] = useFavorites();
   const [currentPage, setCurrentPage] = useState(1);
-  const { toast } = useToast();
 
   const { data: fonts = [], isLoading } = useQuery<Font[]>({
     queryKey: ["/api/fonts?category=%D8%AA%D8%B5%D9%85%D9%8A%D9%85"],
@@ -63,20 +63,6 @@ export default function DesignFonts() {
     });
   };
 
-  const handleDownload = (font: Font) => {
-    const link = document.createElement('a');
-    link.href = font.fileUrl;
-    link.download = font.fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    toast({
-      title: "جاري التحميل",
-      description: `يتم الآن تحميل خط ${font.nameArabic}`,
-    });
-  };
-
   const schema = fonts.length > 0 ? {
     "@context": "https://schema.org",
     "@graph": [
@@ -118,23 +104,7 @@ export default function DesignFonts() {
 
       <main className="flex-1 container mx-auto px-4 py-6">
         {isLoading ? (
-          <div className="space-y-0">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="border-b py-4 md:py-6 animate-pulse">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-4">
-                  <div className="flex-1 min-w-0">
-                    <div className="h-3 bg-muted rounded w-24 mb-3"></div>
-                    <div className="h-10 bg-muted rounded w-3/4 mb-2"></div>
-                    <div className="h-3 bg-muted rounded w-40"></div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <div className="h-9 w-9 bg-muted rounded"></div>
-                    <div className="h-9 w-32 bg-muted rounded"></div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <FontGridSkeleton />
         ) : filteredFonts.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-muted-foreground">لا توجد خطوط مطابقة للبحث</p>
@@ -150,20 +120,19 @@ export default function DesignFonts() {
               </p>
             </div>
 
-            <div className="space-y-0">
+            <FontGrid>
               {currentGroups.map((group) => (
                 <FontListItem
                   key={group.primary.id}
                   {...group.primary}
                   previewText={previewText}
                   fontSize={fontSize}
-                  onDownload={() => handleDownload(group.primary)}
                   isFavorite={favorites.has(group.primary.id)}
                   onToggleFavorite={() => handleToggleFavorite(group.primary.id)}
                   variantCount={group.variants.length}
                 />
               ))}
-            </div>
+            </FontGrid>
 
             {totalPages > 1 && (
               <div className="mt-8">

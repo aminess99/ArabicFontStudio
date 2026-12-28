@@ -4,6 +4,7 @@ import { useRoute } from "wouter";
 import { getCategoryFromSlug, getCategorySlug } from "@/lib/categorySlug";
 import { Header } from "@/components/Header";
 import { CategoryFilter } from "@/components/CategoryFilter";
+import { FontGrid, FontGridSkeleton } from "@/components/FontGrid";
 import { FontListItem } from "@/components/FontListItem";
 import { Pagination } from "@/components/Pagination";
 import { Footer } from "@/components/Footer";
@@ -11,10 +12,10 @@ import { FAQ } from "@/components/FAQ";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { SEOHead } from "@/components/SEOHead";
 import { CategoryContent } from "@/components/CategoryContent";
-import { useToast } from "@/hooks/use-toast";
 import { groupFontsByFamily } from "@/lib/fontFamily";
 
 import { createCollectionPageSchema, createItemListSchema, createFAQSchema, createBreadcrumbSchema, SITE_ORIGIN } from "@/lib/schemas";
+import { useFavorites } from "@/hooks/use-favorites";
 import type { Font } from "@shared/schema";
 
 const FONTS_PER_PAGE = 15;
@@ -75,9 +76,8 @@ export default function CategoryFonts() {
   const [searchQuery, setSearchQuery] = useState("");
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [fontSize, setFontSize] = useState(48);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [favorites, setFavorites] = useFavorites();
   const [currentPage, setCurrentPage] = useState(1);
-  const { toast } = useToast();
 
   const { data: fonts = [], isLoading } = useQuery<Font[]>({
     queryKey: [`/api/fonts?category=${encodeURIComponent(arabicCategory || '')}`],
@@ -126,20 +126,6 @@ export default function CategoryFonts() {
         newFavorites.add(fontId);
       }
       return newFavorites;
-    });
-  };
-
-  const handleDownload = (font: Font) => {
-    const link = document.createElement('a');
-    link.href = font.fileUrl;
-    link.download = font.fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    toast({
-      title: "جاري التحميل",
-      description: `يتم الآن تحميل خط ${font.nameArabic}`,
     });
   };
 
@@ -204,23 +190,7 @@ export default function CategoryFonts() {
         </div>
 
         {isLoading ? (
-          <div className="space-y-0">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="border-b py-4 md:py-6 animate-pulse">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-4">
-                  <div className="flex-1 min-w-0">
-                    <div className="h-3 bg-muted rounded w-24 mb-3"></div>
-                    <div className="h-10 bg-muted rounded w-3/4 mb-2"></div>
-                    <div className="h-3 bg-muted rounded w-40"></div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <div className="h-9 w-9 bg-muted rounded"></div>
-                    <div className="h-9 w-32 bg-muted rounded"></div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <FontGridSkeleton />
         ) : filteredFonts.length === 0 ? (
           <div className="text-center py-12 md:py-16">
             <p className="text-base md:text-lg text-muted-foreground">
@@ -238,20 +208,19 @@ export default function CategoryFonts() {
               </p>
             </div>
 
-            <div className="space-y-0">
+            <FontGrid>
               {currentGroups.map((group) => (
                 <FontListItem
                   key={group.primary.id}
                   {...group.primary}
                   previewText={previewText}
                   fontSize={fontSize}
-                  onDownload={() => handleDownload(group.primary)}
                   isFavorite={favorites.has(group.primary.id)}
                   onToggleFavorite={() => handleToggleFavorite(group.primary.id)}
                   variantCount={group.variants.length}
                 />
               ))}
-            </div>
+            </FontGrid>
 
             {totalPages > 1 && (
               <Pagination

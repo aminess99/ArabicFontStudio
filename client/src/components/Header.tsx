@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, Search, Type } from "lucide-react";
+import { Heart, Menu, Search, Type } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useFavorites } from "@/hooks/use-favorites";
 import { ThemeToggle } from "./ThemeToggle";
 
 // Every prop is optional: pages that list fonts pass the search and preview
@@ -26,7 +27,7 @@ const NAV_LINKS = [
   { href: "/blog", label: "المدونة", testId: "blog" },
 ];
 
-const ARABIC_ONLY_PATHS = new Set(["/zakhrafa", "/arabic-text-to-image"]);
+const ARABIC_ONLY_PATHS = new Set(["/favorites", "/zakhrafa", "/arabic-text-to-image"]);
 
 function isActive(location: string, href: string) {
   return href === "/" ? location === "/" : location === href || location.startsWith(`${href}/`);
@@ -34,6 +35,7 @@ function isActive(location: string, href: string) {
 
 export function Header({ searchQuery, onSearchChange, previewText, onPreviewTextChange, fontSize = 48, onFontSizeChange }: HeaderProps) {
   const [location, navigate] = useLocation();
+  const [favorites] = useFavorites();
   const [localQuery, setLocalQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [previewCollapsed, setPreviewCollapsed] = useState(false);
@@ -78,7 +80,7 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
               <SheetTrigger asChild>
                 <button
                   type="button"
-                  className="md:hidden grid h-10 w-10 shrink-0 place-items-center rounded-md hover:bg-muted"
+                  className="lg:hidden grid h-10 w-10 shrink-0 place-items-center rounded-md hover:bg-muted"
                   aria-label="فتح القائمة"
                   data-testid="button-mobile-menu"
                 >
@@ -99,6 +101,14 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
                       {link.label}
                     </Link>
                   ))}
+                  <Link
+                    href="/favorites"
+                    onClick={() => setMenuOpen(false)}
+                    className={`rounded-md px-3 py-3 text-base hover:bg-muted ${isActive(location, "/favorites") ? "bg-muted font-semibold" : ""}`}
+                    data-testid="link-mobile-nav-favorites"
+                  >
+                    المفضلة{favorites.size > 0 && ` (${favorites.size})`}
+                  </Link>
                   <div className="mt-4 flex gap-2 border-t pt-4">
                     <a href={englishPath} hrefLang="en" className="rounded-md border px-4 py-2 text-sm hover:bg-muted">English</a>
                     <a href={frenchPath} hrefLang="fr" className="rounded-md border px-4 py-2 text-sm hover:bg-muted">Français</a>
@@ -111,7 +121,7 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
               <img src="/logo.png" alt="xfontat - إكس فونتات" className="h-8 md:h-10 w-auto" />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-4 text-sm">
+            <nav className="hidden lg:flex items-center gap-4 text-sm">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -138,6 +148,20 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
                 data-testid="input-search"
               />
             </form>
+
+            <Link
+              href="/favorites"
+              className="relative hidden h-10 w-10 shrink-0 place-items-center rounded-md hover:bg-muted sm:grid"
+              aria-label={`المفضلة: ${favorites.size}`}
+              data-testid="link-favorites"
+            >
+              <Heart className="h-5 w-5" aria-hidden="true" />
+              {favorites.size > 0 && (
+                <span className="absolute -top-0.5 -left-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground" aria-hidden="true">
+                  {favorites.size}
+                </span>
+              )}
+            </Link>
 
             <div className="hidden sm:flex shrink-0 gap-1">
               <a href={englishPath} hrefLang="en" className="grid h-10 min-w-10 place-items-center rounded-md border px-2 text-xs md:text-sm hover:bg-muted" data-testid="link-language-english">

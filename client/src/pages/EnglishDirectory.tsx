@@ -13,6 +13,7 @@ import {
   frenchCategories,
   frenchHome,
 } from "@/lib/internationalContent";
+import { useFavorites } from "@/hooks/use-favorites";
 import type { Font } from "@shared/schema";
 
 const PAGE_SIZE = 15;
@@ -34,7 +35,7 @@ export default function EnglishDirectory() {
   ));
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [previewSize, setPreviewSize] = useState(48);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [favorites, setFavorites] = useFavorites();
   const [page, setPage] = useState(1);
 
   useEffect(() => {

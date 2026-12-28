@@ -901,6 +901,18 @@ function resolveUtilityPage(locale: Locale, pagePath: string, fonts: Font[]): Se
   const tool = [zakhrafaPage, textToImagePage].find((item) => item.path === pagePath);
   // The tool pages exist only in Arabic.
   if (tool) return locale === "ar" ? resolveToolPage(tool) : null;
+  // The list lives in the visitor's browser, so there is nothing to index.
+  if (pagePath === "/favorites" && locale === "ar") {
+    return {
+      locale,
+      path: "/favorites",
+      title: "خطوطي المفضلة | xfontat",
+      description: "الخطوط التي حفظتها على هذا الجهاز.",
+      heading: "خطوطي المفضلة",
+      noindex: true,
+      bodyHtml: `<p><a href="/">تصفّح الخطوط</a></p>`,
+    };
+  }
   return null;
 }
 

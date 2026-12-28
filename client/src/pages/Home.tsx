@@ -4,15 +4,17 @@ import { Link } from "wouter";
 import { ImageDown, Sparkles } from "lucide-react";
 import { Header } from "@/components/Header";
 import { CategoryFilter } from "@/components/CategoryFilter";
+import { FontGrid, FontGridSkeleton } from "@/components/FontGrid";
 import { FontListItem } from "@/components/FontListItem";
 import { Pagination } from "@/components/Pagination";
 import { Footer } from "@/components/Footer";
+import { HomeHero } from "@/components/HomeHero";
 import { FAQ } from "@/components/FAQ";
 import { SEOHead } from "@/components/SEOHead";
-import { useToast } from "@/hooks/use-toast";
 import { groupFontsByFamily } from "@/lib/fontFamily";
 import { getCategorySlug } from "@/lib/categorySlug";
 import { createCollectionPageSchema, createItemListSchema, createFAQSchema, createBreadcrumbSchema, SITE_ORIGIN } from "@/lib/schemas";
+import { useFavorites } from "@/hooks/use-favorites";
 import type { Font } from "@shared/schema";
 
 const FONTS_PER_PAGE = 15;
@@ -42,9 +44,8 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get("q") ?? "");
   const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [fontSize, setFontSize] = useState(48);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [favorites, setFavorites] = useFavorites();
   const [currentPage, setCurrentPage] = useState(readPageFromUrl);
-  const { toast } = useToast();
 
   const queryParams = new URLSearchParams({ page: String(currentPage), limit: String(FONTS_PER_PAGE) });
   if (searchQuery) queryParams.set("q", searchQuery);
@@ -110,20 +111,6 @@ export default function Home() {
     });
   };
 
-  const handleDownload = (font: Font) => {
-    const link = document.createElement('a');
-    link.href = font.fileUrl;
-    link.download = font.fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    toast({
-      title: "جاري التحميل",
-      description: `يتم الآن تحميل خط ${font.nameArabic}`,
-    });
-  };
-
   const schema = fonts.length > 0 ? {
     "@context": "https://schema.org",
     "@graph": [
@@ -166,13 +153,16 @@ export default function Home() {
         getCategoryHref={(cat) => (cat === "الكل" ? "/" : `/fonts/${getCategorySlug(cat)}`)}
       />
 
-      <section className="container mx-auto px-3 md:px-4 pt-6 pb-2">
-        <h1 className="text-2xl md:text-3xl font-bold mb-2">مكتبة خطوط عربية مجانية للتحميل الفوري</h1>
-        <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-          مرحباً بك في xfontat. تصفّح خطوطاً عربية من تصنيفات متعددة، واطّلع على الصيغ والترخيص في صفحة كل خط قبل تنزيله أو استخدامه في مشروعك.
-        </p>
-        {!searchQuery && (
-          <ul className="mt-5 grid grid-cols-2 gap-2 sm:gap-3">
+      <section className="container mx-auto px-3 md:px-4 pt-4 md:pt-8 pb-2">
+        <div className={searchQuery ? "" : "grid gap-4 md:grid-cols-2 md:gap-6"}>
+          {!searchQuery && <div className="md:order-2"><HomeHero /></div>}
+          <div className="flex flex-col justify-center">
+            <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-3 leading-snug md:leading-snug text-balance">مكتبة خطوط عربية مجانية للتحميل الفوري</h1>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+              مرحباً بك في xfontat. تصفّح خطوطاً عربية من تصنيفات متعددة، واطّلع على الصيغ والترخيص في صفحة كل خط قبل تنزيله أو استخدامه في مشروعك.
+            </p>
+            {!searchQuery && (
+              <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
             {TOOL_CARDS.map((tool) => (
               <li key={tool.href}>
                 {/* Compact tiles on phones so the font list stays near the top. */}
@@ -190,28 +180,14 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        )}
+            )}
+          </div>
+        </div>
       </section>
 
       <main className="flex-1 container mx-auto px-3 md:px-4 py-4 md:py-6">
         {isLoading ? (
-          <div className="space-y-0">
-            {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="border-b py-4 md:py-6 animate-pulse">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-4">
-                  <div className="flex-1 min-w-0">
-                    <div className="h-3 bg-muted rounded w-24 mb-3"></div>
-                    <div className="h-10 bg-muted rounded w-3/4 mb-2"></div>
-                    <div className="h-3 bg-muted rounded w-40"></div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <div className="h-9 w-9 bg-muted rounded"></div>
-                    <div className="h-9 w-32 bg-muted rounded"></div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <FontGridSkeleton />
         ) : groupedFonts.length === 0 ? (
           <div className="text-center py-12 md:py-16">
             <p className="text-base md:text-lg text-muted-foreground">
@@ -226,20 +202,19 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="space-y-0">
+            <FontGrid>
               {groupedFonts.map((group) => (
                 <FontListItem
                   key={group.primary.id}
                   {...group.primary}
                   previewText={previewText}
                   fontSize={fontSize}
-                  onDownload={() => handleDownload(group.primary)}
                   isFavorite={favorites.has(group.primary.id)}
                   onToggleFavorite={() => handleToggleFavorite(group.primary.id)}
                   variantCount={group.variants.length}
                 />
               ))}
-            </div>
+            </FontGrid>
 
             {totalPages > 1 && (
               <Pagination
@@ -252,8 +227,34 @@ export default function Home() {
         )}
       </main>
 
+      <section className="container mx-auto px-3 md:px-4 py-8">
+        <h2 className="text-xl font-bold mb-4">تصفح الخطوط حسب الاستخدام</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {[
+            { name: "خطوط للشعارات", slug: "khotot-lil-shiaarat", desc: "كوفي وتصميم" },
+            { name: "خطوط للتيك توك", slug: "khotot-lil-tiktok", desc: "رقعة وتصميم" },
+            { name: "خطوط مزخرفة", slug: "khotot-muzakhrafa", desc: "ثلث وديواني" },
+            { name: "خطوط للكتب", slug: "khotot-lil-kotob", desc: "نسخ كلاسيكية" },
+            { name: "خطوط للفوتوشوب", slug: "khotot-lil-photoshop", desc: "فوتوشوب وإلستريتور" },
+            { name: "خطوط لليوتيوبرز", slug: "khotot-lil-youtubiyeen", desc: "كوفي ورقعة" },
+            { name: "خطوط للدعوات", slug: "khotot-lil-dawaat", desc: "ثلث وديواني" },
+            { name: "خطوط مجانية", slug: "khotot-bidoon-hoqooq", desc: "جميع الفئات" },
+          ].map(col => (
+            <Link
+              key={col.slug}
+              href={`/collection/${col.slug}`}
+              className="border rounded-lg p-4 hover-elevate text-center block"
+              data-testid={`link-home-collection-${col.slug}`}
+            >
+              <p className="font-semibold text-sm">{col.name}</p>
+              <p className="text-xs text-muted-foreground mt-1">{col.desc}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Educational content about Arabic typography */}
-      <section className="container mx-auto px-3 md:px-4 py-10 border-t">
+      <section className="container mx-auto px-3 md:px-4 py-8 border-t">
         <h2 className="text-2xl font-bold mb-6">ما هو الخط العربي وما أهميته للمصمم؟</h2>
         <div className="grid md:grid-cols-2 gap-8">
           <div>
@@ -284,9 +285,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container mx-auto px-3 md:px-4 py-10 border-t">
+      <section className="container mx-auto px-3 md:px-4 py-8 border-t">
         <h2 className="text-2xl font-bold mb-6">كيف تختار الخط العربي المناسب لمشروعك؟</h2>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-3 gap-2 md:gap-4">
           {[
             {
               title: "للشعارات والهوية البصرية",
@@ -313,7 +314,7 @@ export default function Home() {
               content: "تحقق من أن إصدار البرنامج يدعم العربية واتجاه الكتابة، ثم جرّب الخط داخل الملف النهائي قبل تسليم التصميم."
             }
           ].map((item, i) => (
-            <div key={i} className="border rounded-lg p-5">
+            <div key={i} className="border rounded-lg p-3 md:p-5">
               <h3 className="font-semibold mb-2">{item.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{item.content}</p>
             </div>
@@ -321,10 +322,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container mx-auto px-3 md:px-4 py-10 border-t">
+      <section className="container mx-auto px-3 md:px-4 py-8 border-t">
         <h2 className="text-2xl font-bold mb-2">أصناف الخطوط العربية: دليل سريع</h2>
         <p className="text-muted-foreground mb-6">الخط العربي يضم مدارس متعددة تختلف في تاريخها وأسلوبها واستخداماتها. إليك نظرة سريعة على الأصناف الرئيسية:</p>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
           {[
             { name: "خط الثلث", desc: "أسلوب زخرفي يمكن تجربته في العناوين واللوحات" },
             { name: "خط الديواني", desc: "أسلوب انسيابي قد يناسب الدعوات والعناوين الزخرفية" },
@@ -336,36 +337,10 @@ export default function Home() {
             { name: "خطوط الفوتوشوب", desc: "خطوط يمكن تجربتها في برامج التصميم التي تدعم صيغها" },
             { name: "خط النستعليق", desc: "أسلوب يرتبط بالخط الفارسي ويمكن تجربته في العناوين والزخرفة" },
           ].map((item, i) => (
-            <div key={i} className="border rounded-lg p-4">
+            <div key={i} className="border rounded-lg p-3 md:p-4">
               <p className="font-semibold text-sm mb-1">{item.name}</p>
               <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="container mx-auto px-3 md:px-4 py-8">
-        <h2 className="text-xl font-bold mb-4">تصفح الخطوط حسب الاستخدام</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {[
-            { name: "خطوط للشعارات", slug: "khotot-lil-shiaarat", desc: "كوفي وتصميم" },
-            { name: "خطوط للتيك توك", slug: "khotot-lil-tiktok", desc: "رقعة وتصميم" },
-            { name: "خطوط مزخرفة", slug: "khotot-muzakhrafa", desc: "ثلث وديواني" },
-            { name: "خطوط للكتب", slug: "khotot-lil-kotob", desc: "نسخ كلاسيكية" },
-            { name: "خطوط للفوتوشوب", slug: "khotot-lil-photoshop", desc: "فوتوشوب وإلستريتور" },
-            { name: "خطوط لليوتيوبرز", slug: "khotot-lil-youtubiyeen", desc: "كوفي ورقعة" },
-            { name: "خطوط للدعوات", slug: "khotot-lil-dawaat", desc: "ثلث وديواني" },
-            { name: "خطوط مجانية", slug: "khotot-bidoon-hoqooq", desc: "جميع الفئات" },
-          ].map(col => (
-            <Link
-              key={col.slug}
-              href={`/collection/${col.slug}`}
-              className="border rounded-lg p-4 hover-elevate text-center block"
-              data-testid={`link-home-collection-${col.slug}`}
-            >
-              <p className="font-semibold text-sm">{col.name}</p>
-              <p className="text-xs text-muted-foreground mt-1">{col.desc}</p>
-            </Link>
           ))}
         </div>
       </section>

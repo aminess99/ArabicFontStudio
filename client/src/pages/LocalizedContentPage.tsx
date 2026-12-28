@@ -21,6 +21,7 @@ import {
   localizedFontDetailCopy,
   type LocalizedFontDetailCopy,
 } from "@/lib/localizedFontDetails";
+import { useFavorites } from "@/hooks/use-favorites";
 import type { Font } from "@shared/schema";
 
 function routeLanguagePath(path: string, locale: "en" | "fr") {
@@ -235,7 +236,7 @@ export default function LocalizedContentPage() {
   const [previewSize, setPreviewSize] = useState(48);
   const [searchQuery, setSearchQuery] = useState("");
   const [collectionPage, setCollectionPage] = useState(1);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [favorites, setFavorites] = useFavorites();
 
   const { data: font, isLoading: fontLoading } = useQuery<Font>({
     queryKey: [`/api/fonts/by-slug/${fontSlug}`],

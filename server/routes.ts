@@ -242,6 +242,7 @@ const KNOWN_ROUTE_PATTERNS = [
   /^\/design-fonts$/,
   /^\/blog$/,
   /^\/zakhrafa$/,
+  /^\/favorites$/,
   /^\/arabic-text-to-image$/,
   /^\/about$/,
   /^\/contact$/,
