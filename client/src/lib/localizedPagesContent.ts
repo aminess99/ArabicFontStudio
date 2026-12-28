@@ -142,7 +142,7 @@ export const localizedCollections: Record<SiteLocale, Record<string, LocalizedCo
     },
     "khotot-android": {
       title: "Polices arabes pour Android",
-      description: "Des polices arabes pour téléphones Android en TTF : polices Droid et polices libres comme Noto Sans Arabic, Cairo et Tajawal, avec des conseils d'utilisation dans les apps.",
+      description: "Des polices arabes pour téléphones Android en TTF : Droid, Noto Sans Arabic, Cairo et Tajawal, avec des conseils d'utilisation dans les apps.",
       useCases: ["Applications mobiles", "Titres vidéo", "Visuels réseaux sociaux"],
     },
     "khotot-iphone": {
@@ -227,7 +227,7 @@ export const localizedStaticPages: Record<SiteLocale, {
     },
     privacy: {
       title: "Privacy policy",
-      description: "Read how xfontat handles information when you use the website.",
+      description: "How xfontat handles your information: what is collected, cookies, Google ads and how to turn off personalized ads.",
       sections: [
         { heading: "Introduction", body: ["Last updated: December 2026.", "We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and protect information when you use our website."] },
         { heading: "Information we collect", body: ["We may collect the following types of information:"], items: ["Browsing information, including IP address, browser type, and pages you visit.", "Usage information, such as the fonts you browse and download.", "Cookies used to improve the user experience."] },
@@ -291,7 +291,7 @@ export const localizedStaticPages: Record<SiteLocale, {
     },
     privacy: {
       title: "Politique de confidentialité",
-      description: "Découvrez comment xfontat traite les informations lors de l’utilisation du site.",
+      description: "Comment xfontat traite vos informations : données collectées, cookies, annonces Google et désactivation des annonces personnalisées.",
       sections: [
         { heading: "Introduction", body: ["Dernière mise à jour : décembre 2026.", "Nous respectons votre vie privée et nous engageons à protéger vos données personnelles. Cette politique explique comment nous recueillons, utilisons et protégeons les informations lorsque vous utilisez notre site."] },
         { heading: "Informations recueillies", body: ["Nous pouvons recueillir les types d’informations suivants :"], items: ["Informations de navigation, notamment l’adresse IP, le type de navigateur et les pages consultées.", "Informations d’utilisation, telles que les polices consultées et téléchargées.", "Cookies utilisés pour améliorer l’expérience utilisateur."] },
@@ -410,3 +410,17 @@ export const localizedCollectionGuides: Record<SiteLocale, Record<string, { head
     },
   },
 };
+
+export function localizedCollectionFaqs(title: string, locale: SiteLocale): Array<{ question: string; answer: string }> {
+  return locale === "fr"
+    ? [
+        { question: `Comment choisir une police dans « ${title} » ?`, answer: "Prévisualisez le texte exact à sa taille prévue et vérifiez sa lisibilité. Consultez la fiche du fichier avant de le choisir." },
+        { question: "Puis-je utiliser ces polices à des fins commerciales ?", answer: "Les droits d’utilisation varient selon chaque fichier. Consultez sa licence et sa source avant tout usage commercial ou redistribution." },
+        { question: "Quels formats de fichiers sont disponibles ?", answer: "Les fichiers sont au format TTF ou OTF, acceptés par Windows, macOS et la plupart des logiciels de design. Le format exact figure sur la page de chaque police." },
+      ]
+    : [
+        { question: `How should I choose a font from “${title}”?`, answer: "Preview the exact text at its intended size and check readability. Review the individual file page before choosing a font." },
+        { question: "Can I use these fonts commercially?", answer: "Usage rights vary by file. Check its license and source before commercial use or redistribution." },
+        { question: "Which file formats are available?", answer: "The files are TTF or OTF, which Windows, macOS and most design apps accept. Each font’s page shows its exact format." },
+      ];
+}

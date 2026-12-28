@@ -9,7 +9,7 @@ import {
   frenchHome,
 } from "../client/src/lib/internationalContent";
 import {
-  localizedCollections, localizedCollectionGuides,
+  localizedCollections, localizedCollectionFaqs, localizedCollectionGuides,
   localizedStaticPages,
 } from "../client/src/lib/localizedPagesContent";
 import { collections, collectionFonts } from "../client/src/lib/collectionsData";
@@ -18,7 +18,7 @@ import { fullBlogTranslations, localizedBlogPosts } from "../client/src/lib/blog
 import { getBlogInternalLinks } from "../client/src/lib/blogInternalLinks";
 import { getFontPreviewSlug } from "../client/src/lib/slugify";
 import { arabicCategoryMeta, categoryComparison, categoryContent, categoryDeepDive, categoryDescriptions, categoryUseCases } from "../client/src/lib/arabicCategoryContent";
-import { getLocalizedFontPageContent } from "../client/src/lib/localizedFontDetails";
+import { getLocalizedFontPageContent, withArabicFont } from "../client/src/lib/localizedFontDetails";
 import { textToImagePage, toolFaqSchema, zakhrafaPage, type ToolPageCopy } from "../client/src/lib/toolPages";
 import {
   findIntlTool,
@@ -458,6 +458,7 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
     if (!category) return "";
     return `<li><a href="${escapeHtml(getCategoryPath(locale, category.slug))}">${escapeHtml(categoryLabel(locale, category.slug))}</a></li>`;
   }).join("");
+  const faqs = locale === "ar" ? collection.faqs : localized ? localizedCollectionFaqs(localized.title, locale) : [];
   const guide = locale === "ar" ? collection.guide : localizedCollectionGuides[locale][slug];
   const localeHome = locale === "fr" ? "Accueil" : locale === "en" ? "Home" : "الرئيسية";
   const collectionPath = pathForLocale(locale, `/collection/${slug}`);
@@ -483,7 +484,7 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
           locale,
           collectionFontList.length,
         ),
-        ...(locale === "ar" && collection.faqs.length ? [faqNode(collection.faqs)] : []),
+        ...(faqs.length ? [faqNode(faqs)] : []),
       ]
     : undefined;
   return {
@@ -498,7 +499,7 @@ function resolveCollection(locale: Locale, slug: string, fonts: Font[]): SeoPage
       guide ? `<section><h2>${escapeHtml(guide.heading)}</h2><ol>${guide.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>${guide.note ? `<p>${escapeHtml(guide.note)}</p>` : ""}</section>` : "",
       `<section><h2>${escapeHtml(locale === "fr" ? "Styles associés" : locale === "en" ? "Related styles" : "التصنيفات المرتبطة")}</h2><ul>${categoryLinks}</ul></section>`,
       `<section><h2>${escapeHtml(locale === "fr" ? "Fichiers de police de la collection" : locale === "en" ? "Font files in this collection" : "ملفات الخطوط في المجموعة")}</h2>${fontLinkList(collectionFontList, locale)}</section>`,
-      locale === "ar" ? faqHtml("أسئلة شائعة", collection.faqs) : "",
+      faqHtml(locale === "fr" ? "Questions fréquentes" : locale === "en" ? "Common questions" : "أسئلة شائعة", faqs),
     ].join(""),
     noindex: !availableTranslation,
     // Collections without English and French versions only list Arabic.
@@ -538,7 +539,7 @@ function resolveFont(locale: Locale, font: Font, fonts: Font[]): SeoPage {
     ? `تحميل خط ${fontTitleName(font)}`
     : locale === "fr"
       ? `Télécharger la police arabe ${font.name}`
-      : `Download ${font.name} Arabic Font`;
+      : `Download ${withArabicFont(font.name)}`;
   const t = (ar: string, en: string, fr: string) => (locale === "ar" ? ar : locale === "fr" ? fr : en);
   const localized = locale === "ar" ? null : getLocalizedFontPageContent(font, locale);
   const useCases = locale === "ar" ? categoryUseCases[font.category] || [] : localized!.useCases;

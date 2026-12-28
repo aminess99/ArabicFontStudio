@@ -61,6 +61,18 @@ const SEO: Record<string, Partial<Record<"en" | "fr", { title?: string; descript
   },
   "khotot-arabiya-lil-alamat-al-tijariya": { fr: { title: "Police arabe pour l'image de marque et l'identité visuelle", description: "Comment choisir une police arabe pour votre marque et construire une identité visuelle forte et cohérente." } },
   "khotot-arabiya-lil-mawaqi-wal-tatbeeqat": { fr: { title: "Choisir une police arabe pour sites et applications", description: "Tester une police arabe sur un site ou une application : sens d'écriture, intégration, performance et support des caractères." } },
+  "anwa-alkhotot-alarabiya": {
+    en: { description: "The main Arabic calligraphy styles: Naskh, Thuluth, Ruqaa, Diwani, Kufi, Nastaliq and Maghribi. How to tell them apart and when to use each." },
+    fr: { description: "Les principaux styles de calligraphie arabe : naskh, thuluth, ruqaa, diwani, coufique, nastaliq et maghribi. Les reconnaître et bien les utiliser." },
+  },
+  "khotot-alarqam-alarabiya": {
+    en: { description: "Eastern (١٢٣) and Western (123) Arabic numerals: how they differ, fonts with good digits, and how to switch between them in Word and Photoshop." },
+    fr: { description: "Chiffres arabes orientaux (١٢٣) et occidentaux (123) : différences, polices aux beaux chiffres et passage de l'un à l'autre dans Word et Photoshop." },
+  },
+  "taghyeer-khat-alhatif-android-iphone": {
+    en: { title: "Change Your Phone Font to Arabic: iPhone & Android", description: "Can you set an Arabic font on iPhone or Android? What each system really allows, and the practical way to use a font in your apps." },
+    fr: { title: "Police arabe sur téléphone : iPhone et Android", description: "Peut-on mettre une police arabe sur iPhone ou Android ? Ce que chaque système permet vraiment, et comment utiliser une police dans vos apps." },
+  },
 };
 
 export function blogSeo(locale: "en" | "fr", slug: string, title: string, description: string) {

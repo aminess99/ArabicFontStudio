@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Download, Heart } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
 import { collectionFonts as collectionMembers, getCollectionBySlug } from "@/lib/collectionsData";
-import { localizedCollectionGuides, localizedCollections, localizedStaticPages } from "@/lib/localizedPagesContent";
+import { localizedCollectionFaqs, localizedCollectionGuides, localizedCollections, localizedStaticPages } from "@/lib/localizedPagesContent";
 import { categoryLabelFor, englishCategories, englishHome, frenchCategories, frenchHome } from "@/lib/internationalContent";
 import { blogPosts } from "@/lib/blogData";
 import { fullBlogTranslations, localizedBlogPosts } from "@/lib/blogTranslations";
@@ -207,37 +207,7 @@ export default function LocalizedContentPage() {
       })
     : [];
   const pageCategories = locale === "fr" ? frenchCategories : englishCategories;
-  const collectionFaqs = translatedCollection && collectionData
-    ? currentLabel
-      ? [
-          {
-            question: `Comment choisir une police dans « ${translatedCollection.title} » ?`,
-            answer: "Prévisualisez le texte exact à sa taille prévue et vérifiez sa lisibilité. Consultez la fiche du fichier avant de le choisir.",
-          },
-          {
-            question: "Puis-je utiliser ces polices à des fins commerciales ?",
-            answer: "Les droits d’utilisation varient selon chaque fichier. Consultez sa licence et sa source avant tout usage commercial ou redistribution.",
-          },
-          {
-            question: "Quels formats de fichiers sont disponibles ?",
-            answer: "Les formats varient d’un fichier à l’autre. Consultez la fiche de chaque police pour vérifier son format et sa compatibilité.",
-          },
-        ]
-      : [
-          {
-            question: `How should I choose a font from “${translatedCollection.title}”?`,
-            answer: "Preview the exact text at its intended size and check readability. Review the individual file page before choosing a font.",
-          },
-          {
-            question: "Can I use these fonts commercially?",
-            answer: "Usage rights vary by file. Check its license and source before commercial use or redistribution.",
-          },
-          {
-            question: "Which file formats are available?",
-            answer: "Formats vary by file. Open each font’s detail page to check its format and compatibility.",
-          },
-        ]
-    : [];
+  const collectionFaqs = translatedCollection ? localizedCollectionFaqs(translatedCollection.title, locale) : [];
   const languagePaths = {
     ar: arabicPath,
     en: blogSlug ? blogPostPath("en", blogSlug) : routeLanguagePath(rawPath, "en"),

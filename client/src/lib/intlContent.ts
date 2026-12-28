@@ -9,8 +9,9 @@ type Locale = "en" | "fr";
 const MAX_DESCRIPTION = 160;
 
 // Uses the long description when it fits in search results, else the short one.
-function fit(long: string, short: string): string {
-  return long.length <= MAX_DESCRIPTION ? long : short;
+// The first candidate short enough for a search result.
+function fit(...candidates: string[]): string {
+  return candidates.find((text) => text.length <= MAX_DESCRIPTION) ?? candidates[candidates.length - 1];
 }
 
 // The first candidate that fits in search results, ignoring the " | xfontat"
@@ -107,10 +108,12 @@ export function phraseContent(phrase: ArabicPhrase, locale: Locale): DetailConte
   const label = phraseLabel(phrase, locale);
   const copy = phrase[locale];
   const religious = phrase.kind === "religious";
+  // "Love in Arabic … Love." says nothing new.
+  const meaning = firstSentence(copy.meaning).replace(/\.$/, "") === label ? "" : `${firstSentence(copy.meaning)} `;
   if (locale === "fr") {
     return {
       title: pickTitle([`${label} en arabe (${phrase.arabic}) — sens et calligraphie | xfontat`, `${label} en arabe (${phrase.arabic}) — sens`, `${label} en arabe (${phrase.arabic})`]),
-      description: fit(`${label} en arabe : ${phrase.arabic}. ${firstSentence(copy.meaning)} Prononciation et calligraphie à télécharger.`, `${label} en arabe : ${phrase.arabic}. ${firstSentence(copy.meaning)}`),
+      description: fit(`Comment écrire ${label} en arabe : ${phrase.arabic}, prononcé ${phrase.say}. ${meaning}Calligraphie à télécharger en PNG.`, `${label} en arabe : ${phrase.arabic}. ${firstSentence(copy.meaning)} Prononciation et calligraphie à télécharger.`, `${label} en arabe : ${phrase.arabic}. ${firstSentence(copy.meaning)}`),
       heading: `${label} en arabe`,
       intro: `« ${label} » s'écrit ${phrase.arabic} en arabe et se prononce ${phrase.say}. ${copy.meaning}`,
       facts: [["En arabe", phrase.arabic], ["Prononciation", phrase.say], ["Sens", copy.meaning]],
@@ -126,7 +129,7 @@ export function phraseContent(phrase: ArabicPhrase, locale: Locale): DetailConte
   }
   return {
     title: pickTitle([`${label} in Arabic (${phrase.arabic}) — Meaning & Calligraphy | xfontat`, `${label} in Arabic (${phrase.arabic}) — Meaning`, `${label} in Arabic (${phrase.arabic})`]),
-    description: fit(`${label} in Arabic: ${phrase.arabic}. ${firstSentence(copy.meaning)} Pronunciation and calligraphy to download.`, `${label} in Arabic: ${phrase.arabic}. ${firstSentence(copy.meaning)}`),
+    description: fit(`How to write ${label} in Arabic: ${phrase.arabic}, pronounced ${phrase.say}. ${meaning}Download it in calligraphy as a PNG.`, `${label} in Arabic: ${phrase.arabic}. ${firstSentence(copy.meaning)} Pronunciation and calligraphy to download.`, `${label} in Arabic: ${phrase.arabic}. ${firstSentence(copy.meaning)}`),
     heading: `${label} in Arabic`,
     intro: `"${label}" is written ${phrase.arabic} in Arabic and pronounced ${phrase.say}. ${copy.meaning}`,
     facts: [["In Arabic", phrase.arabic], ["Pronunciation", phrase.say], ["Meaning", copy.meaning]],

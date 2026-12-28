@@ -3,12 +3,16 @@ import {
   frenchCategories,
 } from "./internationalContent";
 import { detectFontFamily } from "./fontFamily";
+import type { FontSpecs } from "./fontSpecs";
 
 export type FontDetailLocale = "en" | "fr";
 
+// "Rubik Arabic Font", but "Aisha Arabic Font" rather than "Aisha Arabic Arabic Font".
+export const withArabicFont = (name: string) => (/arabic/i.test(name) ? `${name} Font` : `${name} Arabic Font`);
+
 export const localizedFontDetailCopy = {
   en: {
-    heading: (fontName: string) => `Download ${fontName} Arabic Font`,
+    heading: (fontName: string) => `Download ${withArabicFont(fontName)}`,
     detailsHeading: "Font file details",
     nameLabel: "Font name",
     arabicNameLabel: "Arabic name",
@@ -128,8 +132,90 @@ export const localizedFontDetailCopy = {
 export type LocalizedFontDetailCopy =
   (typeof localizedFontDetailCopy)[FontDetailLocale];
 
+type DescribedFont = { name: string; category: string; designer?: string | null; license?: string | null; specs?: FontSpecs };
+
+// "Arabic Kufi font": how each category reads inside a sentence.
+const KIND: Record<string, { en: string; fr: string }> = {
+  "ثلث": { en: "Arabic Thuluth font", fr: "police arabe thuluth" },
+  "ديواني": { en: "Arabic Diwani font", fr: "police arabe diwani" },
+  "رقعة": { en: "Arabic Ruqaa font", fr: "police arabe ruqaa" },
+  "كوفي": { en: "Arabic Kufi font", fr: "police arabe coufique" },
+  "نسخ": { en: "Arabic Naskh font", fr: "police arabe naskh" },
+  "تصميم": { en: "Arabic display font", fr: "police arabe décorative" },
+  "خطوط الحرة": { en: "freehand Arabic font", fr: "police arabe de style libre" },
+  "فوتوشوب": { en: "Arabic font for Photoshop and design apps", fr: "police arabe pour Photoshop et le design" },
+  "نستعليق": { en: "Nastaliq font", fr: "police nastaliq" },
+};
+
+const fontKind = (category: string, locale: FontDetailLocale) => KIND[category]?.[locale] ?? (locale === "fr" ? "police arabe" : "Arabic font");
+
+// What the file contains and lacks, from scripts/font-specs.py: "diacritics
+// and Persian and Latin letters".
+function fontFeatures(specs: FontSpecs | undefined, locale: FontDetailLocale): { has: string; lacks: string } {
+  if (!specs) return { has: "", lacks: "" };
+  const isFrench = locale === "fr";
+  const scripts: Array<[boolean, string]> = [
+    [specs.persian, isFrench ? "persanes" : "Persian"],
+    [specs.urdu, isFrench ? "ourdoues" : "Urdu"],
+    [specs.latin, isFrench ? "latines" : "Latin"],
+  ];
+  const letters = (words: string[], last: string) => {
+    const list = words.length > 1 ? `${words.slice(0, -1).join(", ")} ${last} ${words[words.length - 1]}` : words[0];
+    return isFrench ? `lettres ${list}` : `${list} letters`;
+  };
+  const describe = (wanted: boolean) => {
+    const last = wanted ? (isFrench ? "et" : "and") : isFrench ? "ou" : "or";
+    const words = scripts.filter(([has]) => has === wanted).map(([, word]) => word);
+    return [
+      specs.harakat === wanted ? (isFrench ? "voyelles" : "diacritics") : "",
+      words.length ? letters(words, last) : "",
+    ].filter(Boolean);
+  };
+  const has = describe(true);
+  const lacks = describe(false);
+  return isFrench
+    ? { has: has.map((item) => `les ${item}`).join(" et "), lacks: lacks.map((item) => `de ${item}`).join(" ni ") }
+    : { has: has.join(" and "), lacks: lacks.join(" and no ") };
+}
+
+function localizedFontSummary(font: DescribedFont, locale: FontDetailLocale, format: string, style: string): string {
+  const { has, lacks } = fontFeatures(font.specs, locale);
+  const kind = fontKind(font.category, locale);
+  if (locale === "fr") {
+    return [
+      `${font.name} est une ${kind} au format ${format}${font.designer ? `, créée par ${font.designer}` : ""}${style && style !== "Régulier" ? `, style ${style}` : ""}.`,
+      has ? `Le fichier contient ${has}${font.specs ? `, soit ${font.specs.glyphs} glyphes au total` : ""}.` : "",
+      lacks ? `Il ne contient pas ${lacks}.` : "",
+      "Saisissez votre texte pour voir le rendu avant de télécharger.",
+    ].filter(Boolean).join(" ");
+  }
+  return [
+    `${font.name} is ${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind} in ${format} format${font.designer ? ` by ${font.designer}` : ""}${style && style !== "Regular" ? `, in the ${style} style` : ""}.`,
+    has ? `The file includes ${has}${font.specs ? `, with ${font.specs.glyphs} glyphs in total` : ""}.` : "",
+    lacks ? `It has no ${lacks}.` : "",
+    "Type your own text to see how it looks before you download.",
+  ].filter(Boolean).join(" ");
+}
+
+function localizedFontMeta(font: DescribedFont, locale: FontDetailLocale, format: string): string {
+  const { has } = fontFeatures(font.specs, locale);
+  const kind = fontKind(font.category, locale);
+  const candidates = locale === "fr"
+    ? [
+        `Téléchargez ${font.name}, ${kind} (${format})${has ? ` avec ${has}` : ""}. Testez votre propre texte avant de télécharger.`,
+        `Téléchargez ${font.name}, ${kind} (${format}). Testez votre propre texte avant de télécharger.`,
+        `${font.name}, ${kind} (${format}) : aperçu et téléchargement.`,
+      ]
+    : [
+        `Download ${font.name}, ${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind} (${format})${has ? ` with ${has}` : ""}. Preview your own text before you download.`,
+        `Download ${font.name}, ${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind} (${format}). Preview your own text before you download.`,
+        `${font.name}, ${kind} (${format}): preview and download.`,
+      ];
+  return candidates.find((text) => text.length <= MAX_DESCRIPTION) ?? candidates[candidates.length - 1];
+}
+
 export function getLocalizedFontPageContent(
-  font: { name: string; fileFormat: string; category: string; style?: string | null; duplicateOf?: string | null },
+  font: { name: string; fileFormat: string; category: string; style?: string | null; duplicateOf?: string | null; designer?: string | null; license?: string | null; specs?: FontSpecs },
   locale: FontDetailLocale,
 ) {
   const categories = locale === "fr" ? frenchCategories : englishCategories;
@@ -143,21 +229,12 @@ export function getLocalizedFontPageContent(
     category,
     categoryName,
     categoryDescription: category?.intro || copy.categoryDescriptionFallback,
-    summary: locale === "fr"
-      ? `${font.name} est un fichier de police arabe de catégorie ${categoryName}. Le style indiqué est ${style} et le format du fichier est ${format}. Prévisualisez les caractères et consultez la licence et la source avant utilisation.`
-      : `${font.name} is an Arabic font file in the ${categoryName} category. The listed style is ${style}, and the file format is ${format}. Preview the characters and review the license and source before use.`,
+    summary: localizedFontSummary(font, locale, format, style === copy.notListed ? "" : style),
     style,
     useCases: category?.uses || [],
     faqs: category?.faqs || [],
     title: localizedFontTitle(locale, font.name, font.duplicateOf ? ` (${categoryName})` : ""),
-    description: fitDescription(
-      locale === "fr"
-        ? `Prévisualisez ${font.name}, une police arabe de la catégorie ${categoryName}. Vérifiez le format ${format}, la licence et la source avant de télécharger le fichier.`
-        : `Preview ${font.name}, an Arabic font in the ${categoryName} category. Check the ${format} format, license and source before downloading the file.`,
-      locale === "fr"
-        ? `Police arabe ${font.name} (${categoryName}, ${format}) : aperçu, licence et téléchargement gratuit.`
-        : `${font.name} Arabic font (${categoryName}, ${format}): preview, licence and free download.`,
-    ),
+    description: localizedFontMeta(font, locale, format),
   };
 }
 
@@ -241,11 +318,8 @@ const MAX_DESCRIPTION = 160;
 
 // Shortens long font names' titles so they fit in search results.
 export function localizedFontTitle(locale: "en" | "fr", name: string, qualifier = ""): string {
-  const full = locale === "fr" ? `Télécharger la police arabe ${name}${qualifier}` : `Download ${name} Arabic Font${qualifier}`;
+  const full = locale === "fr" ? `Télécharger la police arabe ${name}${qualifier}` : `Download ${withArabicFont(name)}${qualifier}`;
   if (full.length <= MAX_TITLE) return `${full} | xfontat`;
-  return locale === "fr" ? `Police arabe ${name}${qualifier}` : `${name} Arabic Font${qualifier}`;
+  return locale === "fr" ? `Police arabe ${name}${qualifier}` : `${withArabicFont(name)}${qualifier}`;
 }
 
-function fitDescription(long: string, short: string): string {
-  return long.length <= MAX_DESCRIPTION ? long : short;
-}

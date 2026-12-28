@@ -4,7 +4,7 @@ const MAX_TITLE_LENGTH = 65;
 const OPTIONAL_ENDINGS = [
   /\s*\|\s*xfontat$/,
   /\s+مجاناً$/,
-  /\s+—\s+(?:\d|All \d|تحميل جميع).*$/,
+  /\s+—\s+(?:\d|تحميل جميع).*$/,
   /(?:\s+en arabe)?\s*:\s+\d+ (?:polices similaires|Similar Fonts)$/,
 ];
 
