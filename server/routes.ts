@@ -1631,12 +1631,17 @@ ${articlesSection}
   // Counts and newest fonts for the home page; duplicate copies are left out.
   app.get("/api/home-summary", async (_req, res) => {
     try {
-      const fonts = (await storage.getAllFonts()).filter((font) => !font.duplicateOf);
+      const allFonts = await storage.getAllFonts();
+      const fonts = allFonts.filter((font) => !font.duplicateOf);
       const counts = new Map<string, number>();
+      // A category page also lists the copies filed under it.
+      const listed: Record<string, number> = {};
+      for (const font of allFonts) listed[font.category] = (listed[font.category] || 0) + 1;
       for (const font of fonts) counts.set(font.category, (counts.get(font.category) || 0) + 1);
       res.json({
         total: fonts.length,
         categories: Array.from(counts, ([category, count]) => ({ category, count })).sort((a, b) => b.count - a.count),
+        listed,
         latest: fonts.slice(0, 8),
       });
     } catch (error) {

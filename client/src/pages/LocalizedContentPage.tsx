@@ -1,5 +1,5 @@
 import { missesAllah, missesAllahNote } from "@/lib/fontNotes";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { specsFaqs, specsRows } from "@/lib/fontSpecs";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -138,12 +138,23 @@ export default function LocalizedContentPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [collectionPage, setCollectionPage] = useState(1);
   const [favorites, setFavorites] = useFavorites();
+  // The mobile download bar appears once the main download button scrolls away.
+  const downloadButtonRef = useRef<HTMLAnchorElement>(null);
+  const [downloadButtonVisible, setDownloadButtonVisible] = useState(true);
 
   const { data: font, isLoading: fontLoading } = useQuery<Font>({
     queryKey: [`/api/fonts/by-slug/${fontSlug}`],
     enabled: Boolean(fontSlug),
     retry: false,
   });
+
+  useEffect(() => {
+    const button = downloadButtonRef.current;
+    if (!button) return;
+    const observer = new IntersectionObserver(([entry]) => setDownloadButtonVisible(entry.isIntersecting));
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, [font?.id]);
   const { data: collectionFonts = [], isLoading: collectionLoading } = useQuery<Font[]>({
     queryKey: [`/api/fonts?categories=${categoriesParam}`],
     enabled: Boolean(categoriesParam),
@@ -437,6 +448,30 @@ export default function LocalizedContentPage() {
                     >
                       {previewText}
                     </p>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <Button asChild size="lg" className="h-auto min-h-11 max-w-full basis-full whitespace-normal py-2 text-base sm:basis-auto">
+                        <a ref={downloadButtonRef} href={font.fileUrl} download={font.fileName} data-testid="button-download-font">
+                          <Download className="me-2 h-5 w-5 shrink-0" aria-hidden="true" />
+                          {currentLabel ? `Télécharger ${font.name}` : `Download ${font.name}`}
+                        </a>
+                      </Button>
+                      <Button asChild size="lg" variant="outline" className="flex-1 text-base sm:flex-none">
+                        <Link href={`${toolPaths.generator[locale]}?font=${encodeURIComponent(font.duplicateOf || font.slug)}`} data-testid="link-write-with-font">
+                          {currentLabel ? "Écrire avec cette police" : "Write with this font"}
+                        </Link>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className={favorites.has(font.id) ? "border-red-500 text-red-500" : ""}
+                        onClick={() => toggleFavorite(font.id)}
+                        aria-label={favorites.has(font.id) ? fontLabels.removeFavorite : fontLabels.addFavorite}
+                        aria-pressed={favorites.has(font.id)}
+                        data-testid="button-favorite"
+                      >
+                        <Heart className={`h-5 w-5 ${favorites.has(font.id) ? "fill-current" : ""}`} aria-hidden="true" />
+                      </Button>
+                    </div>
                     <label className="mt-4 block text-sm text-muted-foreground" htmlFor="localized-font-preview">{fontLabels.previewLabel}</label>
                     <Input
                       id="localized-font-preview"
@@ -465,31 +500,6 @@ export default function LocalizedContentPage() {
                       </div>
                     </div>
                   </section>
-
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    <Button asChild size="lg" className="h-auto min-h-11 max-w-full basis-full whitespace-normal py-2 text-base sm:basis-auto">
-                      <a href={font.fileUrl} download={font.fileName} data-testid="button-download-font">
-                        <Download className="me-2 h-5 w-5 shrink-0" aria-hidden="true" />
-                        {currentLabel ? `Télécharger ${font.name}` : `Download ${font.name}`}
-                      </a>
-                    </Button>
-                    <Button asChild size="lg" variant="outline" className="flex-1 text-base sm:flex-none">
-                      <Link href={`${toolPaths.generator[locale]}?font=${encodeURIComponent(font.duplicateOf || font.slug)}`} data-testid="link-write-with-font">
-                        {currentLabel ? "Écrire avec cette police" : "Write with this font"}
-                      </Link>
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className={favorites.has(font.id) ? "border-red-500 text-red-500" : ""}
-                      onClick={() => toggleFavorite(font.id)}
-                      aria-label={favorites.has(font.id) ? fontLabels.removeFavorite : fontLabels.addFavorite}
-                      aria-pressed={favorites.has(font.id)}
-                      data-testid="button-favorite"
-                    >
-                      <Heart className={`h-5 w-5 ${favorites.has(font.id) ? "fill-current" : ""}`} aria-hidden="true" />
-                    </Button>
-                  </div>
 
               <section className="mt-8 rounded-lg border p-5 sm:p-6" aria-labelledby="font-details-heading">
                 <h2 id="font-details-heading" className="text-xl font-semibold">{fontLabels.detailsHeading}</h2>
@@ -863,7 +873,7 @@ export default function LocalizedContentPage() {
         // Keeps the download reachable on phones, where the sidebar button sits far down the page.
         <>
           <div className="h-20 md:hidden" aria-hidden="true" />
-          <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 backdrop-blur md:hidden" data-testid="bar-localized-download">
+          <div className={`fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 backdrop-blur md:hidden${downloadButtonVisible ? " hidden" : ""}`} data-testid="bar-localized-download">
             <div className="flex items-center gap-3">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{font.name}</p>

@@ -16,10 +16,9 @@ const ICONS: Record<ToolIcon, LucideIcon> = {
 export type ToolTile = { href: string; icon: ToolIcon; title: string; text: string };
 
 // Free tools on the home pages, the same in every language: a scrollable row
-// of small icon tiles on phones, so the font list stays near the top, and
-// cards with a description from md up.
+// of small icon tiles, one row high, so the font list stays near the top.
 export function ToolTiles({ tools, heading }: { tools: ToolTile[]; heading?: string }) {
-  // Seven tiles in a row leave no room for the icon beside the text.
+  // Seven tiles in a row leave no room for the icon beside the title.
   const stacked = tools.length > 6;
   return (
     <section className="mt-4" aria-label={heading}>
@@ -31,19 +30,17 @@ export function ToolTiles({ tools, heading }: { tools: ToolTile[]; heading?: str
         {tools.map((tool) => {
           const Icon = ICONS[tool.icon];
           return (
-            <li key={tool.href} className="w-[104px] shrink-0 md:w-[180px] lg:w-auto">
+            <li key={tool.href} className="w-[104px] shrink-0 md:w-[150px] lg:w-auto">
               <Link
                 href={tool.href}
-                className={`group flex h-full flex-col items-center gap-2 rounded-lg border bg-card p-3 text-center transition-colors hover:border-primary md:items-start md:gap-3 md:p-4 md:text-start ${stacked ? "" : "md:flex-row"}`}
+                title={tool.text}
+                className={`group flex h-full flex-col items-center gap-2 rounded-lg border bg-card p-3 text-center transition-colors hover:border-primary ${stacked ? "" : "lg:flex-row lg:gap-3 lg:text-start"}`}
                 data-testid={`card-tool-${tool.icon}`}
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold leading-snug transition-colors group-hover:text-primary md:text-base">{tool.title}</span>
-                  <span className="mt-1 hidden text-sm leading-relaxed text-muted-foreground md:block">{tool.text}</span>
-                </span>
+                <span className="min-w-0 text-xs font-semibold leading-snug transition-colors group-hover:text-primary md:text-sm">{tool.title}</span>
               </Link>
             </li>
           );

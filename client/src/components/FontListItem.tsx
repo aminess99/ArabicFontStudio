@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Heart, Layers } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Heart, Layers } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +13,8 @@ const CARD_TEXT: Record<CardLocale, {
   remove: (name: string) => string;
   preview: (name: string) => string;
   designer: (name: string) => string;
-  view: string;
+  download: string;
+  downloadLabel: (name: string) => string;
 }> = {
   ar: {
     weights: (count) => `${count} أوزان`,
@@ -21,7 +22,8 @@ const CARD_TEXT: Record<CardLocale, {
     remove: (name) => `إزالة خط ${name} من المفضلة`,
     preview: (name) => `معاينة خط ${name}`,
     designer: (name) => `تصميم: ${name}`,
-    view: "عرض الخط",
+    download: "تحميل الخط",
+    downloadLabel: (name) => `تحميل خط ${name}`,
   },
   en: {
     weights: (count) => `${count} styles`,
@@ -29,7 +31,8 @@ const CARD_TEXT: Record<CardLocale, {
     remove: (name) => `Remove ${name} from favorites`,
     preview: (name) => `Preview ${name}`,
     designer: (name) => `By ${name}`,
-    view: "View font",
+    download: "Download",
+    downloadLabel: (name) => `Download ${name}`,
   },
   fr: {
     weights: (count) => `${count} styles`,
@@ -37,7 +40,8 @@ const CARD_TEXT: Record<CardLocale, {
     remove: (name) => `Retirer ${name} des favoris`,
     preview: (name) => `Aperçu de ${name}`,
     designer: (name) => `Par ${name}`,
-    view: "Voir la police",
+    download: "Télécharger",
+    downloadLabel: (name) => `Télécharger ${name}`,
   },
 };
 
@@ -82,7 +86,6 @@ export function FontListItem({
   const title = isArabic ? nameArabic : name;
   const otherName = isArabic ? name : nameArabic;
   const Chevron = isArabic ? ChevronLeft : ChevronRight;
-  const Arrow = isArabic ? ArrowLeft : ArrowRight;
   const fontPath = `${isArabic ? "" : `/${locale}`}/font/${getCanonicalFontSlug({ slug, name, fileName, category })}`;
 
   return (
@@ -130,13 +133,13 @@ export function FontListItem({
         <Chevron className="h-5 w-5 shrink-0 text-muted-foreground md:hidden" aria-hidden="true" />
       </Link>
 
-      {/* On phones the whole preview is the link, which keeps the list short. */}
-      <div className="mt-2 hidden items-center justify-between gap-3 md:flex">
+      {/* Leads to the font page, where the file, its details and its license are. */}
+      <div className="mb-2 flex items-center justify-between gap-3 md:mb-0 md:mt-2">
         <p className="min-w-0 truncate text-xs text-muted-foreground">{designer ? text.designer(designer) : ""}</p>
-        <Button asChild variant="outline" className="h-11 shrink-0 hover:bg-primary hover:text-primary-foreground hover:border-primary">
-          <Link href={fontPath} data-testid={`button-view-${name}`}>
-            {text.view}
-            <Arrow className="ms-2 h-4 w-4" aria-hidden="true" />
+        <Button asChild className="h-11 shrink-0">
+          <Link href={fontPath} aria-label={text.downloadLabel(title)} data-testid={`button-view-${name}`}>
+            <Download className="me-2 h-4 w-4" aria-hidden="true" />
+            {text.download}
           </Link>
         </Button>
       </div>

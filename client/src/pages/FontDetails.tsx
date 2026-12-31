@@ -354,6 +354,33 @@ export default function FontDetails() {
                 {previewText}
               </div>
 
+              <div className="flex flex-wrap gap-3 mb-6">
+                <Button
+                  ref={downloadButtonRef}
+                  size="lg"
+                  className="basis-full sm:basis-auto max-w-full h-auto min-h-11 py-2 whitespace-normal text-base"
+                  onClick={handleDownload}
+                  data-testid="button-download-font"
+                >
+                  <Download className="ml-2 h-5 w-5" />
+                  تحميل خط {font.nameArabic}
+                </Button>
+                <Button size="lg" variant="outline" className="flex-1 text-base sm:flex-none" asChild data-testid="link-write-with-font">
+                  <Link href={`/arabic-text-to-image?font=${encodeURIComponent(fontSlug)}`}>اكتب اسمك بهذا الخط</Link>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className={isFavorite ? "text-red-500 border-red-500" : ""}
+                  onClick={toggleFavorite}
+                  aria-label={isFavorite ? `إزالة خط ${font.nameArabic} من المفضلة` : `إضافة خط ${font.nameArabic} إلى المفضلة`}
+                  aria-pressed={isFavorite}
+                  data-testid="button-favorite"
+                >
+                  <Heart className={`h-5 w-5 ${isFavorite ? "fill-current" : ""}`} aria-hidden="true" />
+                </Button>
+              </div>
+
               <div className="mb-6">
                 <label htmlFor="font-details-preview-text" className="text-sm text-muted-foreground mb-2 block">أدخل نص للمعاينة</label>
                 <Input
@@ -383,33 +410,6 @@ export default function FontDetails() {
                     </div>
                   ))}
                 </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3 mb-8">
-                <Button
-                  ref={downloadButtonRef}
-                  size="lg"
-                  className="basis-full sm:basis-auto max-w-full h-auto min-h-11 py-2 whitespace-normal text-base"
-                  onClick={handleDownload}
-                  data-testid="button-download-font"
-                >
-                  <Download className="ml-2 h-5 w-5" />
-                  تحميل خط {font.nameArabic}
-                </Button>
-                <Button size="lg" variant="outline" className="flex-1 text-base sm:flex-none" asChild data-testid="link-write-with-font">
-                  <Link href={`/arabic-text-to-image?font=${encodeURIComponent(fontSlug)}`}>اكتب اسمك بهذا الخط</Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className={isFavorite ? "text-red-500 border-red-500" : ""}
-                  onClick={toggleFavorite}
-                  aria-label={isFavorite ? `إزالة خط ${font.nameArabic} من المفضلة` : `إضافة خط ${font.nameArabic} إلى المفضلة`}
-                  aria-pressed={isFavorite}
-                  data-testid="button-favorite"
-                >
-                  <Heart className={`h-5 w-5 ${isFavorite ? "fill-current" : ""}`} aria-hidden="true" />
-                </Button>
               </div>
 
               {profile && (

@@ -291,12 +291,15 @@ function resolveArabicHome(fonts: Font[]): SeoPage {
   const counts = new Map<string, number>();
   for (const font of unique) counts.set(font.category, (counts.get(font.category) || 0) + 1);
   const stats = { total: unique.length, categories: Array.from(counts, ([category, count]) => ({ category, count })).sort((a, b) => b.count - a.count) };
+  // The same numbers as the category buttons: a category page also lists copies.
+  const listed = new Map<string, number>();
+  for (const font of fonts) listed.set(font.category, (listed.get(font.category) || 0) + 1);
   const latest = unique.slice(0, 8);
   const list = (items: string[]) => `<ul>${items.join("")}</ul>`;
   const link = (href: string, label: string, extra = "") => `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a>${extra ? ` — ${escapeHtml(extra)}` : ""}</li>`;
   const categoryLinks = englishCategories
-    .filter((category) => counts.get(category.arabicCategory))
-    .map((category) => link(getCategoryPath("ar", category.slug), `خطوط ${category.arabicCategory}`, `${counts.get(category.arabicCategory)} خطاً`));
+    .filter((category) => listed.get(category.arabicCategory))
+    .map((category) => link(getCategoryPath("ar", category.slug), `خطوط ${category.arabicCategory}`, `${listed.get(category.arabicCategory)} خطاً`));
   const bodyHtml = [
     `<p>${escapeHtml(home.homeIntro(stats))}</p>`,
     `<section><h2>تصنيفات الخطوط العربية</h2>${list(categoryLinks)}</section>`,

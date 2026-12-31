@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
@@ -19,6 +20,12 @@ export function CategoryFilter({
   labels,
   navLabel = "تصنيفات الخطوط",
 }: CategoryFilterProps) {
+  const { data: summary } = useQuery<{ total: number; listed: Record<string, number> }>({ queryKey: ["/api/home-summary"] });
+  const count = (category: string) => (category === "الكل" ? summary?.total : summary?.listed?.[category]);
+  // The width is reserved, so the row does not move when the numbers arrive.
+  const renderCount = (category: string) => (
+    <span className="ms-2 inline-block min-w-[3ch] text-center text-xs tabular-nums opacity-70">{count(category)}</span>
+  );
   const renderItem = (category: string, label: string, testId: string) => {
     const variant = selectedCategory === category ? "default" : "outline";
     const className = "h-10 md:h-9 px-4 text-sm whitespace-nowrap shrink-0";
@@ -38,6 +45,7 @@ export function CategoryFilter({
             data-testid={testId}
           >
             {label}
+            {renderCount(category)}
           </Link>
         </Button>
       );
@@ -53,6 +61,7 @@ export function CategoryFilter({
         data-testid={testId}
       >
         {label}
+        {renderCount(category)}
       </Button>
     );
   };

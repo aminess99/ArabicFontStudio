@@ -15,7 +15,7 @@ export function homeIntro(stats?: HomeStats): string {
   }
   const breakdown = stats.categories
     .filter((item) => item.count > 0)
-    .map((item) => `${item.category} (${item.count})`)
+    .map((item) => item.category)
     .join("، ");
   return `xfontat مكتبة خطوط عربية مجانية للتحميل والمعاينة تضم ${stats.total} خطاً في ${stats.categories.length} تصنيفات: ${breakdown}. اكتب نصك لمعاينته بكل خط، واطّلع على الصيغة والترخيص في صفحة كل خط قبل تنزيله.`;
 }
