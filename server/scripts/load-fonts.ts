@@ -93,6 +93,7 @@ const featuredFonts = new Set([
 ]);
 
 // Files whose name says nothing about the font: the name stored inside the file.
+// The page address stays as it was.
 const displayNames: Record<string, string> = {
   "ثلث/alfont_com_AlFont_com_4_1A.ttf": "A Suls",
   "تصميم/4.ttf": "Arslan Wessam B",
@@ -103,6 +104,7 @@ const displayNames: Record<string, string> = {
   "تصميم/QWxuYXNlZWItUmVndWxhci5vdGYxNjU2NDg4NDM5ODI3.otf": "Alnaseeb",
   "خطوط الحرة/A-Arslan-Wessam-B-A-Arslan-Wessam-B.ttf": "A Arslan Wessam B",
   "نسخ/A Sardar Hoor otf.otf": "A Sardar Hoor",
+  "رقعة/ArefRuqaa-Bold-1.ttf": "Aref Ruqaa Bold",
 };
 
 function cleanFontName(fileName: string): string {

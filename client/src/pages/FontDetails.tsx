@@ -481,7 +481,7 @@ export default function FontDetails() {
                             target="_blank"
                             rel="noopener noreferrer"
                           >
-                            arbfonts.com
+                            {new URL(font.sourceUrl).hostname.replace(/^www\./, "")}
                           </a>
                         </p>
                       )}

@@ -68,6 +68,7 @@ const PREVIEW_ORIGINAL_NAMES: Record<string, string> = {
   "QWxuYXNlZWItUmVndWxhci5vdGYxNjU2NDg4NDM5ODI3.otf": "QWxuYXNlZWItUmVndWxhci5vdGYxNjU2NDg4NDM5ODI3",
   "A-Arslan-Wessam-B-A-Arslan-Wessam-B.ttf": "A Arslan Wessam B A Arslan Wessam B",
   "A Sardar Hoor otf.otf": "A Sardar Hoor otf",
+  "ArefRuqaa-Bold-1.ttf": "ArefRuqaa Bold 1",
   "pHalls-Khodkar-phalls.com.ttf": "pHalls Khodkar phalls.com",
   "Sp_Morvarid-Normal_p30download.com.ttf": "Sp Morvarid Normal p30download.com",
 };

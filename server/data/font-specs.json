@@ -595,6 +595,24 @@
   "westernDigits": true,
   "variable": false
  },
+ "تصميم/AlanSans-Variable.ttf": {
+  "glyphs": 798,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": true,
+  "weightRange": [
+   300,
+   900
+  ],
+  "designer": "Raphaël Ronot, Samar Zureik",
+  "vendor": "Alan"
+ },
  "تصميم/Alexandria-Regular.ttf": {
   "glyphs": 1864,
   "arabic": true,
@@ -1140,6 +1158,42 @@
   "variable": false,
   "designer": "Mohamed Gaber, the designers of Titillium",
   "vendor": "Kief Type Foundry"
+ },
+ "تصميم/CascadiaCode-Variable.ttf": {
+  "glyphs": 4319,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": true,
+  "weightRange": [
+   200,
+   700
+  ],
+  "designer": "Aaron Bell",
+  "vendor": "Saja Typeworks"
+ },
+ "تصميم/CascadiaMono-Variable.ttf": {
+  "glyphs": 4319,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": true,
+  "weightRange": [
+   200,
+   700
+  ],
+  "designer": "Aaron Bell",
+  "vendor": "Saja Typeworks"
  },
  "تصميم/Cocon® Next Arabic-Light.otf": {
   "glyphs": 441,
@@ -2455,6 +2509,24 @@
   "variable": false,
   "designer": "Boutros International"
  },
+ "تصميم/GoogleSans-Variable.ttf": {
+  "glyphs": 8311,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": true,
+  "weightRange": [
+   400,
+   700
+  ],
+  "designer": "Google Sans Authors",
+  "vendor": "Google LLC"
+ },
  "تصميم/HACEN_TYPOGRAPHER_BOOK.TTF": {
   "glyphs": 361,
   "arabic": true,
@@ -3327,6 +3399,20 @@
   "variable": false,
   "designer": "ONE ADVERTISING"
  },
+ "تصميم/Oi-Regular.ttf": {
+  "glyphs": 1901,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Kostas Bartsokas, Mohamad Dakak",
+  "vendor": "Foundry5"
+ },
  "تصميم/OoredooArabic-Heavy.ttf": {
   "glyphs": 321,
   "arabic": true,
@@ -3994,6 +4080,123 @@
    100,
    900
   ],
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-Black.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-Bold.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-ExtraBold.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-ExtraLight.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-Light.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-Medium.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-Regular.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-SemiBold.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Saber Rastikerdar"
+ },
+ "تصميم/VazirmatnSoft-Thin.ttf": {
+  "glyphs": 1472,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
   "designer": "Saber Rastikerdar"
  },
  "تصميم/Vibes.ttf": {
@@ -7160,6 +7363,45 @@
   "variable": false,
   "designer": "Abdullah Aref"
  },
+ "رقعة/ArefRuqaa-Regular.ttf": {
+  "glyphs": 739,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Abdullah Aref"
+ },
+ "رقعة/ArefRuqaaInk-Bold.ttf": {
+  "glyphs": 1189,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Abdullah Aref"
+ },
+ "رقعة/ArefRuqaaInk-Regular.ttf": {
+  "glyphs": 1192,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Abdullah Aref"
+ },
  "رقعة/FreePalestine-Regular.ttf": {
   "glyphs": 226,
   "arabic": true,
@@ -10031,8 +10273,50 @@
   "designer": "MAHBARA TYPE FOUNDRY \"AHMED BEN YAHIA ED-DASSOUQI\"",
   "vendor": "MTTYPEFOUNDRY™"
  },
+ "كوفي/Almarai-Bold.ttf": {
+  "glyphs": 579,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Boutros International 2019",
+  "vendor": "Created by Boutros International 2019"
+ },
+ "كوفي/Almarai-ExtraBold.ttf": {
+  "glyphs": 579,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Boutros International 2019",
+  "vendor": "Created by Boutros International 2019"
+ },
+ "كوفي/Almarai-Light.ttf": {
+  "glyphs": 579,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Boutros International 2019",
+  "vendor": "Created by Boutros International 2019"
+ },
  "كوفي/Almarai.ttf": {
-  "glyphs": 531,
+  "glyphs": 579,
   "arabic": true,
   "harakat": true,
   "persian": true,
@@ -10084,6 +10368,24 @@
   "westernDigits": true,
   "variable": false,
   "designer": "Amin Abedi"
+ },
+ "كوفي/Firjar-Variable.ttf": {
+  "glyphs": 651,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": true,
+  "weightRange": [
+   100,
+   800
+  ],
+  "designer": "Yazeed Omar",
+  "vendor": "Mestara Type Foundry"
  },
  "كوفي/Fixed kofi Bold.otf": {
   "glyphs": 382,
@@ -10150,6 +10452,71 @@
  },
  "كوفي/IBM-Plex-Sans-Arabic.ttf": {
   "glyphs": 1688,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "vendor": "Bold Monday"
+ },
+ "كوفي/IBMPlexSansArabic-Bold.ttf": {
+  "glyphs": 1706,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "vendor": "Bold Monday"
+ },
+ "كوفي/IBMPlexSansArabic-Light.ttf": {
+  "glyphs": 1706,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "vendor": "Bold Monday"
+ },
+ "كوفي/IBMPlexSansArabic-Medium.ttf": {
+  "glyphs": 1706,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "vendor": "Bold Monday"
+ },
+ "كوفي/IBMPlexSansArabic-SemiBold.ttf": {
+  "glyphs": 1706,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "vendor": "Bold Monday"
+ },
+ "كوفي/IBMPlexSansArabic-Thin.ttf": {
+  "glyphs": 1706,
   "arabic": true,
   "harakat": true,
   "persian": true,
@@ -10558,6 +10925,19 @@
   "variable": false,
   "designer": "Khaled Hosny"
  },
+ "كوفي/ReemKufiInk-Regular.ttf": {
+  "glyphs": 1004,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Khaled Hosny"
+ },
  "كوفي/Rubik-Medium.ttf": {
   "glyphs": 1154,
   "arabic": true,
@@ -10635,6 +11015,66 @@
  },
  "كوفي/Sahel.ttf": {
   "glyphs": 552,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
+ "كوفي/Shabnam-Bold.ttf": {
+  "glyphs": 551,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
+ "كوفي/Shabnam-Light.ttf": {
+  "glyphs": 551,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
+ "كوفي/Shabnam-Medium.ttf": {
+  "glyphs": 554,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
+ "كوفي/Shabnam-Regular.ttf": {
+  "glyphs": 551,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
+ "كوفي/Shabnam-Thin.ttf": {
+  "glyphs": 554,
   "arabic": true,
   "harakat": true,
   "persian": true,
@@ -11368,6 +11808,18 @@
   "westernDigits": true,
   "variable": false
  },
+ "نسخ/Gandom-Regular.ttf": {
+  "glyphs": 675,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
  "نسخ/HACEN_BEIRUT_HEADING.TTF": {
   "glyphs": 362,
   "arabic": true,
@@ -11746,6 +12198,34 @@
   "variable": false,
   "designer": "Muhammad Hacen"
  },
+ "نسخ/Harmattan-Bold.ttf": {
+  "glyphs": 1789,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "George W. Nuss III and SIL Global",
+  "vendor": "SIL Global"
+ },
+ "نسخ/Harmattan-Medium.ttf": {
+  "glyphs": 1789,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "George W. Nuss III and SIL Global",
+  "vendor": "SIL Global"
+ },
  "نسخ/Harmattan-Regular-3.ttf": {
   "glyphs": 1564,
   "arabic": true,
@@ -11759,6 +12239,20 @@
   "variable": false,
   "designer": "George W. Nuss III and SIL International",
   "vendor": "SIL International"
+ },
+ "نسخ/Harmattan-SemiBold.ttf": {
+  "glyphs": 1789,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "George W. Nuss III and SIL Global",
+  "vendor": "SIL Global"
  },
  "نسخ/JannaLT-Bold.ttf": {
   "glyphs": 558,
@@ -12202,6 +12696,84 @@
   "variable": false,
   "designer": "Baianat"
  },
+ "نسخ/Lateef-Bold.ttf": {
+  "glyphs": 1830,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/Lateef-ExtraBold.ttf": {
+  "glyphs": 1830,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/Lateef-ExtraLight.ttf": {
+  "glyphs": 1828,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/Lateef-Light.ttf": {
+  "glyphs": 1830,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/Lateef-Medium.ttf": {
+  "glyphs": 1830,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/Lateef-SemiBold.ttf": {
+  "glyphs": 1830,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
  "نسخ/Lateef.ttf": {
   "glyphs": 1072,
   "arabic": true,
@@ -12333,6 +12905,42 @@
   "westernDigits": true,
   "variable": false,
   "vendor": "Borna Izadpanah and Florian Runge"
+ },
+ "نسخ/Mirza-Bold.ttf": {
+  "glyphs": 1432,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
+ "نسخ/Mirza-Medium.ttf": {
+  "glyphs": 1432,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
+ },
+ "نسخ/Mirza-SemiBold.ttf": {
+  "glyphs": 1432,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false
  },
  "نسخ/Mirza.ttf": {
   "glyphs": 1432,
@@ -12592,8 +13200,8 @@
   "variable": false,
   "designer": "Pascal Zoghbi & Martin Majoor"
  },
- "نسخ/Scheherazade-New.ttf": {
-  "glyphs": 1761,
+ "نسخ/SafhaNaskh-Bold.ttf": {
+  "glyphs": 2656,
   "arabic": true,
   "harakat": true,
   "persian": true,
@@ -12603,7 +13211,88 @@
   "persianDigits": true,
   "westernDigits": true,
   "variable": false,
-  "designer": "SIL International"
+  "designer": "Safha Naskh Project. Original Amiri design by Khaled Hosny.",
+  "vendor": "Safha Naskh Project"
+ },
+ "نسخ/SafhaNaskh-Regular.ttf": {
+  "glyphs": 2809,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Safha Naskh Project. Original Amiri design by Khaled Hosny.",
+  "vendor": "Safha Naskh Project"
+ },
+ "نسخ/SafhaNaskh-Thin.ttf": {
+  "glyphs": 2809,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Safha Naskh Project. Original Amiri design by Khaled Hosny.",
+  "vendor": "Safha Naskh Project"
+ },
+ "نسخ/Scheherazade-New.ttf": {
+  "glyphs": 1822,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/ScheherazadeNew-Bold.ttf": {
+  "glyphs": 1805,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/ScheherazadeNew-Medium.ttf": {
+  "glyphs": 1805,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
+ },
+ "نسخ/ScheherazadeNew-SemiBold.ttf": {
+  "glyphs": 1805,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": true,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "SIL Global"
  },
  "نسخ/Sukar-Black-1.ttf": {
   "glyphs": 256,
@@ -12643,6 +13332,48 @@
   "westernDigits": true,
   "variable": false,
   "designer": "Dario Muhafara - Ghiath Alsory"
+ },
+ "نسخ/Thabit-Bold.ttf": {
+  "glyphs": 789,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Regenerated by Nadim Shaikli",
+  "vendor": "MAK Alagha"
+ },
+ "نسخ/Thabit-BoldOblique.ttf": {
+  "glyphs": 789,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Regenerated by Nadim Shaikli",
+  "vendor": "MAK Alagha"
+ },
+ "نسخ/Thabit-Oblique.ttf": {
+  "glyphs": 788,
+  "arabic": true,
+  "harakat": true,
+  "persian": true,
+  "urdu": false,
+  "latin": true,
+  "easternDigits": true,
+  "persianDigits": true,
+  "westernDigits": true,
+  "variable": false,
+  "designer": "Regenerated by Nadim Shaikli",
+  "vendor": "MAK Alagha"
  },
  "نسخ/Trox-R.ttf": {
   "glyphs": 793,

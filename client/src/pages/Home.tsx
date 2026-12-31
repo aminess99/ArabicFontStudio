@@ -67,7 +67,7 @@ export default function Home() {
   const [favorites, setFavorites] = useFavorites();
   const [currentPage, setCurrentPage] = useState(readPageFromUrl);
 
-  const queryParams = new URLSearchParams({ page: String(currentPage), limit: String(FONTS_PER_PAGE) });
+  const queryParams = new URLSearchParams({ page: String(currentPage), limit: String(FONTS_PER_PAGE), by: "family" });
   if (searchQuery) queryParams.set("q", searchQuery);
 
   const { data: pagedData, isLoading } = useQuery<PagedFontResponse>({

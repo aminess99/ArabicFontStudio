@@ -85,6 +85,7 @@ export function groupFontsByFamily(fonts: Font[]): FontGroup[] {
   Array.from(familyMap.entries()).forEach(([family, variants]) => {
     const primary: Font =
       variants.find((v: Font) => /regular/i.test(v.name)) ||
+      variants.find((v: Font) => v.name === family) ||
       variants.find((v: Font) => /medium/i.test(v.name)) ||
       variants.find((v: Font) => /roman/i.test(v.name)) ||
       variants[0];

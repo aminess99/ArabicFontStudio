@@ -1606,7 +1606,12 @@ ${articlesSection}
 
       const q = req.query.q as string | undefined;
 
-      if (page > 0 && limit > 0) {
+      if (page > 0 && limit > 0 && req.query.by === "family") {
+        // One card per family: a page holds `limit` families with all their weights.
+        const groups = groupFontsByFamily((await storage.getFontsPaginated(1, 100000, category, q)).filter((font) => category || !font.duplicateOf));
+        const start = (page - 1) * limit;
+        res.json({ data: groups.slice(start, start + limit).flatMap((group) => group.variants), total: groups.length, page, limit });
+      } else if (page > 0 && limit > 0) {
         const [fonts, total] = await Promise.all([
           storage.getFontsPaginated(page, limit, category, q),
           storage.getFontsCount(category, q),
