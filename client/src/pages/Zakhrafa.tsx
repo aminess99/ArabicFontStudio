@@ -7,8 +7,8 @@ import { FaqList, IntlShell, SectionList } from "@/components/IntlShell";
 import { SEOHead } from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { decorate } from "@/lib/zakhrafa";
-import { textToImagePage, toolFaqSchema, zakhrafaPage } from "@/lib/toolPages";
+import { SYMBOLS, decorate, whatsappStyles } from "@/lib/zakhrafa";
+import { copyFontsPage, textToImagePage, toolFaqSchema, zakhrafaPage } from "@/lib/toolPages";
 import { findIntlTool, toolAlternates, toolPaths, zakhrafaCopy, type IntlLocale } from "@/lib/intlTools";
 import { SITE_ORIGIN, createBreadcrumbSchema } from "@/lib/schemas";
 
@@ -34,11 +34,16 @@ export default function Zakhrafa() {
   const [location] = useLocation();
   const locale = findIntlTool(location)?.locale ?? "ar";
   const ui = UI[locale];
-  const [text, setText] = useState(ui.examples[0]);
+  const forCopying = location === copyFontsPage.path;
+  const examples = forCopying ? ["صباح الخير", "أحبك", "الحمد لله", "محمد"] : ui.examples;
+  const [text, setText] = useState(examples[0]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { toast } = useToast();
-  const results = useMemo(() => decorate(text), [text]);
-  const page = locale === "ar" ? zakhrafaPage : zakhrafaCopy[locale];
+  const results = useMemo<Array<{ id: string; value: string; label?: string }>>(
+    () => [...(forCopying ? whatsappStyles(text) : []), ...decorate(text)],
+    [text, forCopying],
+  );
+  const page = forCopying ? copyFontsPage : locale === "ar" ? zakhrafaPage : zakhrafaCopy[locale];
   const homePath = locale === "ar" ? "/" : `/${locale}`;
 
   const schema = useMemo(() => ({
@@ -102,7 +107,7 @@ export default function Zakhrafa() {
       />
       <div className="flex flex-wrap gap-2 mt-3 text-sm">
         <span className="text-muted-foreground">{ui.examplesLabel}</span>
-        {ui.examples.map((example) => (
+        {examples.map((example) => (
           <button
             key={example}
             type="button"
@@ -127,7 +132,10 @@ export default function Zakhrafa() {
                   className="w-full flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 text-start hover:border-primary transition-colors"
                   data-testid={`button-copy-${result.id}`}
                 >
-                  <span className="text-lg break-all" dir="auto">{result.value}</span>
+                  <span className="min-w-0">
+                    {result.label && <span className="mb-1 block text-xs text-muted-foreground">{result.label}</span>}
+                    <span className="block text-lg break-all" dir="auto">{result.value}</span>
+                  </span>
                   {copiedId === result.id
                     ? <Check className="h-4 w-4 shrink-0 text-primary" aria-label={ui.copied} />
                     : <Copy className="h-4 w-4 shrink-0 text-muted-foreground" aria-label={ui.copy} />}
@@ -138,6 +146,26 @@ export default function Zakhrafa() {
         )}
       </section>
 
+      {locale === "ar" && (
+        <section className="mt-8">
+          <h2 className="mb-3 text-xl font-bold">رموز للنسخ</h2>
+          <ul className="flex flex-wrap gap-2">
+            {SYMBOLS.map((symbol) => (
+              <li key={symbol}>
+                <button
+                  type="button"
+                  onClick={() => copy(`symbol-${symbol}`, symbol)}
+                  aria-label={`نسخ الرمز ${symbol}`}
+                  className={`grid h-11 min-w-11 place-items-center rounded-md border bg-card px-2 text-xl transition-colors hover:border-primary ${copiedId === `symbol-${symbol}` ? "border-primary" : ""}`}
+                >
+                  {symbol}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <div className="mt-8 rounded-lg border bg-muted/40 p-5">
         <p className="leading-loose">
           {ui.ctaBefore}{" "}
@@ -146,6 +174,14 @@ export default function Zakhrafa() {
           </Link>
           {" "}{ui.ctaOr}{" "}
           <Link href={homePath} className="text-primary underline underline-offset-4">{ui.ctaLibrary}</Link>.
+          {locale === "ar" && (
+            <>
+              {" "}{forCopying ? "تريد زخرفة اسم للألعاب؟" : "تريد نصاً للنسخ في واتساب وانستقرام؟"}{" "}
+              <Link href={forCopying ? zakhrafaPage.path : copyFontsPage.path} className="text-primary underline underline-offset-4">
+                {forCopying ? zakhrafaPage.heading : copyFontsPage.heading}
+              </Link>.
+            </>
+          )}
         </p>
       </div>
 
@@ -172,4 +208,8 @@ export default function Zakhrafa() {
       <Footer />
     </div>
   );
+}
+
+export function CopyFonts() {
+  return <Zakhrafa />;
 }

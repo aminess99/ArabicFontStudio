@@ -13,6 +13,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { createBreadcrumbSchema, SITE_ORIGIN } from "@/lib/schemas";
 import { getCollectionBySlug, collections, collectionFonts } from "@/lib/collectionsData";
 import { getCanonicalFontSlug } from "@/lib/slugify";
+import { groupFontsByFamily } from "@/lib/fontFamily";
 import { useFavorites } from "@/hooks/use-favorites";
 import type { Font } from "@shared/schema";
 
@@ -23,12 +24,13 @@ export default function FontCollection() {
   const slug = params?.slug;
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [previewText, setPreviewText] = useState("بسم الله الرحمن الرحيم");
   const [fontSize, setFontSize] = useState(48);
   const [favorites, setFavorites] = useFavorites();
   const [currentPage, setCurrentPage] = useState(1);
 
   const collection = slug ? getCollectionBySlug(slug) : undefined;
+  const defaultPreview = collection?.previewText ?? "بسم الله الرحمن الرحيم";
+  const [previewText, setPreviewText] = useState(defaultPreview);
 
   const categoriesParam = collection?.categories.map(c => encodeURIComponent(c)).join(',') ?? '';
 
@@ -44,16 +46,21 @@ export default function FontCollection() {
         font.nameArabic.includes(searchQuery) ||
         font.name.toLowerCase().includes(searchQuery.toLowerCase())
       );
-    })
-    .sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
+    });
 
-  const totalPages = Math.ceil(filteredFonts.length / FONTS_PER_PAGE);
+  // One card per family, as on the home and category pages.
+  const families = groupFontsByFamily(filteredFonts);
+  const totalPages = Math.ceil(families.length / FONTS_PER_PAGE);
   const startIndex = (currentPage - 1) * FONTS_PER_PAGE;
-  const currentFonts = filteredFonts.slice(startIndex, startIndex + FONTS_PER_PAGE);
+  const currentFamilies = families.slice(startIndex, startIndex + FONTS_PER_PAGE);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery]);
+  }, [searchQuery, slug]);
+
+  useEffect(() => {
+    setPreviewText(defaultPreview);
+  }, [defaultPreview]);
 
   const handleToggleFavorite = (fontId: string) => {
     setFavorites(prev => {
@@ -76,6 +83,10 @@ export default function FontCollection() {
     { label: "الرئيسية", href: "/" },
     { label: collection.titleArabic, href: `/collection/${slug}` }
   ];
+
+  // The eight that follow this one, so every collection is linked from others.
+  const position = collections.indexOf(collection);
+  const otherCollections = [...collections.slice(position + 1), ...collections.slice(0, position)].slice(0, 8);
 
   // Matches the server-rendered description in server/seoHtml.ts.
   const seoDescription = collection.description;
@@ -180,14 +191,15 @@ export default function FontCollection() {
           <>
             <div className="mb-3 md:mb-4 pb-3 border-b">
               <p className="text-xs md:text-sm text-muted-foreground">
-                عرض {startIndex + 1} - {Math.min(startIndex + FONTS_PER_PAGE, filteredFonts.length)} من {filteredFonts.length} خط
+                عرض {startIndex + 1} - {Math.min(startIndex + FONTS_PER_PAGE, families.length)} من {families.length} عائلة خطوط ({filteredFonts.length} ملف)
               </p>
             </div>
             <FontGrid>
-              {currentFonts.map(font => (
+              {currentFamilies.map(({ primary: font, variants }) => (
                 <FontListItem
                   key={font.id}
                   {...font}
+                  variantCount={variants.length}
                   previewText={previewText}
                   fontSize={fontSize}
                   isFavorite={favorites.has(font.id)}
@@ -216,7 +228,7 @@ export default function FontCollection() {
         <div className="mt-8">
           <h2 className="text-xl font-bold mb-4">تصفح مجموعات أخرى</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {collections.filter(c => c.slug !== slug).slice(0, 8).map(c => (
+            {otherCollections.map(c => (
               <Link
                 key={c.slug}
                 href={`/collection/${c.slug}`}

@@ -16,6 +16,11 @@ export function Footer() {
   ];
 
   const collections = [
+    { name: "خطوط رمضان", path: "/collection/khotot-ramadan" },
+    { name: "خط القرآن الكريم", path: "/collection/khotot-quran" },
+    { name: "خطوط الوورد", path: "/collection/khotot-word" },
+    { name: "خطوط كانفا", path: "/collection/khotot-canva" },
+    { name: "خطوط بيكسلاب", path: "/collection/khotot-pixellab" },
     { name: "خطوط للشعارات", path: "/collection/khotot-lil-shiaarat" },
     { name: "خطوط للتيك توك", path: "/collection/khotot-lil-tiktok" },
     { name: "خطوط مزخرفة", path: "/collection/khotot-muzakhrafa" },
@@ -87,6 +92,11 @@ export function Footer() {
               <li>
                 <Link href="/zakhrafa" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-zakhrafa">
                   زخرفة الأسماء
+                </Link>
+              </li>
+              <li>
+                <Link href="/khotot-lil-naskh" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-copy">
+                  خطوط عربية للنسخ
                 </Link>
               </li>
               <li>

@@ -67,6 +67,11 @@ export const homeCategoryGuide = {
 export const homeCollections = {
   heading: "تصفح الخطوط حسب الاستخدام",
   items: [
+    { name: "خطوط رمضان", slug: "khotot-ramadan", desc: "رمضان كريم 2027" },
+    { name: "خط القرآن الكريم", slug: "khotot-quran", desc: "الرسم العثماني" },
+    { name: "خطوط الوورد", slug: "khotot-word", desc: "للبحوث والتقارير" },
+    { name: "خطوط كانفا", slug: "khotot-canva", desc: "لبرنامج Canva" },
+    { name: "خطوط بيكسلاب", slug: "khotot-pixellab", desc: "لتطبيق PixelLab" },
     { name: "خطوط للشعارات", slug: "khotot-lil-shiaarat", desc: "كوفي وتصميم" },
     { name: "خطوط للتيك توك", slug: "khotot-lil-tiktok", desc: "رقعة وتصميم" },
     { name: "خطوط أطفال", slug: "khotot-atfal", desc: "مرحة ودائرية" },
@@ -92,6 +97,7 @@ export const homeTools = {
     { href: "/tahnia", title: "بطاقات تهنئة باسمك", text: "رمضان والعيد والزواج والمولود بخطوط عربية جميلة." },
     { href: "/arabic-text-to-image", title: "اكتب اسمك بالخط العربي", text: "اختر خطاً من المكتبة وحمّل النص صورة PNG." },
     { href: "/zakhrafa", title: "زخرفة الأسماء", text: "أشكال مزخرفة جاهزة للنسخ في الألعاب ووسائل التواصل." },
+    { href: "/khotot-lil-naskh", title: "خطوط عربية للنسخ", text: "انسخ النص والصقه في واتساب وانستقرام." },
     { href: "/keyboard", title: "كيبورد عربي اونلاين", text: "اكتب بالعربي من أي جهاز مع التشكيل، ثم انسخ النص." },
     { href: "/asmaa", title: "أسماء بالإنجليزي", text: "كتابة الأسماء بالإنجليزي مع معناها وزخرفتها." },
     { href: "/khotot-tattoo", title: "خطوط تاتو عربية", text: "عاين كتابة الوشم بخطوط الثلث والديواني والكوفي." },

@@ -154,6 +154,22 @@ export const zakhrafaStyles: ZakhrafaStyle[] = [
   { id: "moon", script: "any", apply: frame("☾ ", " ☽") },
 ];
 
+// WhatsApp reads these marks around a text as formatting.
+export function whatsappStyles(text: string): Array<{ id: string; label: string; value: string }> {
+  const input = text.trim();
+  if (!input) return [];
+  return [
+    { id: "wa-bold", label: "عريض في واتساب", value: `*${input}*` },
+    { id: "wa-italic", label: "مائل في واتساب", value: `_${input}_` },
+    { id: "wa-bold-italic", label: "عريض ومائل في واتساب", value: `*_${input}_*` },
+    { id: "wa-strike", label: "خط في الوسط في واتساب", value: `~${input}~` },
+    { id: "wa-mono", label: "متساوي العرض في واتساب", value: `\`\`\`${input}\`\`\`` },
+    { id: "wa-quote", label: "اقتباس في واتساب", value: `> ${input}` },
+  ];
+}
+
+export const SYMBOLS = Array.from("꧁꧂༺༻۝۞☾☽★☆✦✧✿❀❁♡♥❥♛♕♔⚜⚡☬⚔☠∞♫♪☁☀❄✈➳➤『』【】«»﴾﴿•·");
+
 const HAS_ARABIC = /[؀-ۿ]/;
 const HAS_LATIN = /[A-Za-z]/;
 
