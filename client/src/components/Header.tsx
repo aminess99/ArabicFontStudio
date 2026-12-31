@@ -6,7 +6,6 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { useFavorites } from "@/hooks/use-favorites";
 import { PreviewBar } from "./PreviewBar";
 import { ThemeToggle } from "./ThemeToggle";
-import { localeSwitchPath } from "@/lib/intlTools";
 
 // Every prop is optional: pages that list fonts pass the search and preview
 // controls; other pages get the same header, with search sending the visitor
@@ -38,8 +37,6 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
   const [favorites] = useFavorites();
   const [localQuery, setLocalQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const englishPath = localeSwitchPath("en", location);
-  const frenchPath = localeSwitchPath("fr", location);
   const query = onSearchChange ? searchQuery ?? "" : localQuery;
   const showPreview = Boolean(onPreviewTextChange);
 
@@ -86,10 +83,6 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
                   >
                     المفضلة{favorites.size > 0 && ` (${favorites.size})`}
                   </Link>
-                  <div className="mt-4 flex gap-2 border-t pt-4">
-                    <a href={englishPath} hrefLang="en" className="rounded-md border px-4 py-2 text-sm hover:bg-muted">English</a>
-                    <a href={frenchPath} hrefLang="fr" className="rounded-md border px-4 py-2 text-sm hover:bg-muted">Français</a>
-                  </div>
                 </nav>
               </SheetContent>
             </Sheet>
@@ -139,15 +132,6 @@ export function Header({ searchQuery, onSearchChange, previewText, onPreviewText
                 </span>
               )}
             </Link>
-
-            <div className="hidden sm:flex shrink-0 gap-1">
-              <a href={englishPath} hrefLang="en" className="grid h-10 min-w-10 place-items-center rounded-md border px-2 text-xs md:text-sm hover:bg-muted" data-testid="link-language-english">
-                EN
-              </a>
-              <a href={frenchPath} hrefLang="fr" className="grid h-10 min-w-10 place-items-center rounded-md border px-2 text-xs md:text-sm hover:bg-muted" data-testid="link-language-french">
-                FR
-              </a>
-            </div>
 
             <ThemeToggle />
           </div>

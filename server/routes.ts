@@ -188,8 +188,7 @@ ${frenchCategories.map((category) => `<a href="/fr/fonts/${category.slug}">${cat
 <a href="/design-fonts">خطوط التصميم الحديث</a> |
 <a href="/about">من نحن</a> |
 <a href="/blog">المدونة</a> |
-<a href="/contact">اتصل بنا</a> |
-<a href="/en">English</a>
+<a href="/contact">اتصل بنا</a>
 </nav>`;
   const jsonLdScript = jsonLd
     ? `<script type="application/ld+json">${JSON.stringify(Array.isArray(jsonLd) ? { "@context": "https://schema.org", "@graph": jsonLd } : jsonLd)}</script>`

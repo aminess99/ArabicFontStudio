@@ -11,29 +11,10 @@ interface SEOHeadProps {
   alternates?: { lang: string; href: string }[];
   // Defaults to path; set when another page holds the same content.
   canonicalPath?: string;
-  // False for pages that exist only in Arabic, so no en/fr hreflang is emitted.
+  // The site is Arabic only since 31 December 2026, and hreflang links need a
+  // second language, so the translations a page names here are not published.
   localized?: boolean;
-  // The full hreflang set, for pages whose translations use different paths.
   exactAlternates?: { lang: string; href: string }[];
-}
-
-function buildAlternates(path: string, supplied: { lang: string; href: string }[]) {
-  const baseUrl = "https://xfontat.com";
-  const normalizedPath = path.replace(/\/+$/, "") || "/";
-  const pagePath = /^\/(en|fr)(?:\/|$)/.test(normalizedPath)
-    ? normalizedPath.replace(/^\/(en|fr)/, "") || "/"
-    : normalizedPath;
-  const localizedPath = (locale: "en" | "fr") => pagePath === "/" ? `/${locale}` : `/${locale}${pagePath}`;
-  const defaults = new Map([
-    ["ar", `${baseUrl}${pagePath}`],
-    ["en", `${baseUrl}${localizedPath("en")}`],
-    ["fr", `${baseUrl}${localizedPath("fr")}`],
-    ["x-default", `${baseUrl}${pagePath}`],
-  ]);
-  for (const alternate of supplied) defaults.set(alternate.lang, alternate.href);
-  // x-default follows the Arabic version, which may have a different slug.
-  defaults.set("x-default", defaults.get("ar")!);
-  return Array.from(defaults, ([lang, href]) => ({ lang, href }));
 }
 
 export function SEOHead({
@@ -43,20 +24,11 @@ export function SEOHead({
   schema,
   lang = "ar",
   direction = "rtl",
-  alternates = [],
   canonicalPath,
-  localized = true,
-  exactAlternates,
 }: SEOHeadProps) {
   const baseUrl = "https://xfontat.com";
   const fullUrl = `${baseUrl}${canonicalPath || path}`;
   title = fitTitle(title);
-  const resolvedAlternates = exactAlternates
-    ? exactAlternates
-    : localized
-    ? buildAlternates(path, alternates)
-    : [{ lang: "ar", href: fullUrl }, { lang: "x-default", href: fullUrl }];
-  const alternateLinksKey = JSON.stringify(resolvedAlternates);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -89,17 +61,6 @@ export function SEOHead({
       canonical.setAttribute("href", fullUrl);
     }
 
-    document.querySelectorAll('link[data-seo-alternate="true"]').forEach((link) => link.remove());
-    const alternateLinks = resolvedAlternates.map(({ lang: alternateLang, href }) => {
-      const link = document.createElement("link");
-      link.rel = "alternate";
-      link.hreflang = alternateLang;
-      link.href = href;
-      link.dataset.seoAlternate = "true";
-      document.head.appendChild(link);
-      return link;
-    });
-
     let script: HTMLScriptElement | undefined;
     if (schema) {
       const existingScript = document.querySelector('script[data-schema="page"]');
@@ -115,12 +76,11 @@ export function SEOHead({
     }
 
     return () => {
-      alternateLinks.forEach((link) => link.remove());
       script?.remove();
       root.lang = previousLang;
       root.dir = previousDirection;
     };
-  }, [title, description, fullUrl, schema, lang, direction, alternateLinksKey]);
+  }, [title, description, fullUrl, schema, lang, direction]);
 
   return null;
 }

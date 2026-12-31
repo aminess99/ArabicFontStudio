@@ -22,7 +22,6 @@ import { getLocalizedFontPageContent, withArabicFont } from "../client/src/lib/l
 import { textToImagePage, toolFaqSchema, zakhrafaPage, type ToolPageCopy } from "../client/src/lib/toolPages";
 import {
   findIntlTool,
-  localeSwitchPath,
   generatorCopy,
   keyboardCopy,
   zakhrafaCopy,
@@ -1613,6 +1612,28 @@ async function resolvePage(pathname: string): Promise<SeoPage | null> {
   return resolveUtilityPage(locale, pagePath, fonts);
 }
 
+// The English and French versions were removed on 31 December 2026. Their
+// addresses still resolve, so each one can lead to the same page in Arabic.
+const isTranslatedPath = (pathname: string) => /^\/(en|fr)(\/|$)/.test(pathname);
+
+async function arabicPathFor(pathname: string): Promise<string | null> {
+  let current = pathname;
+  for (let step = 0; step < 6; step += 1) {
+    let page: SeoPage | null = null;
+    try {
+      page = await resolvePage(current);
+    } catch (error) {
+      const redirect = error as { status?: number; location?: string };
+      if (redirect.status !== 301 || !redirect.location) throw error;
+      current = redirect.location;
+      continue;
+    }
+    if (!isTranslatedPath(current)) return page ? current : null;
+    current = page?.alternates?.ar?.replace(SITE_ORIGIN, "") || current.replace(/^\/(en|fr)/, "") || "/";
+  }
+  return null;
+}
+
 function replaceMeta(html: string, attribute: "name" | "property", key: string, content: string): string {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}\\s*=\\s*["']${escapedKey}["'])[^>]*>`, "i");
@@ -1689,7 +1710,8 @@ async function renderPage(req: Request, res: Response, page: SeoPage, status = 2
   html = replaceMeta(html, "name", "twitter:description", page.description);
   html = replaceMeta(html, "name", "twitter:url", canonical);
   html = replaceMeta(html, "name", "twitter:image", image);
-  html = injectAlternates(html, page.alternates);
+  // hreflang links need a second language, and the site is Arabic only.
+  html = injectAlternates(html, undefined);
   if (page.jsonLd?.length) {
     // data-schema="page" lets SEOHead replace it once React renders.
     const graph = JSON.stringify({ "@context": "https://schema.org", "@graph": page.jsonLd }).replace(/</g, "\\u003c");
@@ -1706,20 +1728,15 @@ async function renderPage(req: Request, res: Response, page: SeoPage, status = 2
 }
 
 function notFoundPage(pathname: string): SeoPage {
-  const { locale } = getLocaleAndPath(pathname);
-  const isFrench = locale === "fr";
-  const isEnglish = locale === "en";
-  const title = isFrench ? "Page introuvable | xfontat" : isEnglish ? "Page not found | xfontat" : "الصفحة غير موجودة | xfontat";
-  const description = isFrench ? "La page demandée est introuvable." : isEnglish ? "The requested page could not be found." : "تعذر العثور على الصفحة المطلوبة.";
-  const home = pathForLocale(locale, "/");
+  const description = "تعذر العثور على الصفحة المطلوبة.";
   return {
-    locale,
+    locale: "ar",
     path: normalizePath(pathname),
-    title,
+    title: "الصفحة غير موجودة | xfontat",
     description,
-    heading: title.replace(" | xfontat", ""),
+    heading: "الصفحة غير موجودة",
     noindex: true,
-    bodyHtml: `<p>${escapeHtml(description)}</p><p><a href="${escapeHtml(home)}">${escapeHtml(isFrench ? "Retour à l’accueil" : isEnglish ? "Return home" : "العودة إلى الصفحة الرئيسية")}</a></p>`,
+    bodyHtml: `<p>${description}</p><p><a href="/">العودة إلى الصفحة الرئيسية</a></p>`,
   };
 }
 
@@ -1772,7 +1789,9 @@ async function renderDynamicSitemap(res: Response): Promise<void> {
   const fonts = await storage.getAllFonts();
   const posts = getAllBlogPosts();
   const entries = new Map<string, string | undefined>();
-  const add = (urlPath: string, lastmod?: string) => entries.set(urlPath, lastmod);
+  const add = (urlPath: string, lastmod?: string) => {
+    if (!isTranslatedPath(urlPath)) entries.set(urlPath, lastmod);
+  };
   const allFontsLastmod = newestDate(fonts.map((font) => font.addedAt));
   const homeLastmod = allFontsLastmod || sourceLastmod("client/src/lib/internationalContent.ts");
 
@@ -1911,7 +1930,7 @@ async function renderLlmsTxt(res: Response): Promise<void> {
   const body = [
     "# xfontat",
     "",
-    `> xfontat (إكس فونتات) is a free library of ${fonts.length} Arabic font files for browsing, live text preview and download, organised by calligraphic style. The interface is in Arabic, with English and French versions at /en and /fr.`,
+    `> xfontat (إكس فونتات) is a free library of ${fonts.length} Arabic font files for browsing, live text preview and download, organised by calligraphic style. The interface is in Arabic.`,
     "",
     "Each font page lists the file format, category, designer and license when known. Many files have no verified license, so the site tells users to check the original source before commercial use.",
     "",
@@ -1921,25 +1940,16 @@ async function renderLlmsTxt(res: Response): Promise<void> {
     "## Free tools",
     ...tools,
     `- [${cardsHubCopy.ar.heading}](${SITE_ORIGIN}${CARD_PATHS.ar}): ${cardsHubCopy.ar.description}`,
-    `- [${cardsHubCopy.en.heading}](${SITE_ORIGIN}${CARD_PATHS.en}): ${cardsHubCopy.en.description}`,
-    `- [${zakhrafaCopy.en.heading}](${SITE_ORIGIN}${zakhrafaCopy.en.path}): ${zakhrafaCopy.en.description}`,
     `- [${keyboardCopy.ar.heading}](${SITE_ORIGIN}${keyboardCopy.ar.path}): ${keyboardCopy.ar.description}`,
-    `- [${keyboardCopy.en.heading}](${SITE_ORIGIN}${keyboardCopy.en.path}): ${keyboardCopy.en.description}`,
-    `- [${generatorCopy.en.heading}](${SITE_ORIGIN}${generatorCopy.en.path}): ${generatorCopy.en.description}`,
-    `- [${tattooCopy.en.heading}](${SITE_ORIGIN}${tattooCopy.en.path}): ${tattooCopy.en.description}`,
     `- [${tattooCopy.ar.heading}](${SITE_ORIGIN}${tattooCopy.ar.path}): ${tattooCopy.ar.description}`,
     `- [${namesHubCopy.ar.heading}](${SITE_ORIGIN}${namesHubCopy.ar.path}): ${namesHubCopy.ar.description}`,
     `- [${phrasesHubCopy.ar.heading}](${SITE_ORIGIN}${phrasesHubCopy.ar.path}): ${phrasesHubCopy.ar.description}`,
-    `- [${namesHubCopy.en.heading}](${SITE_ORIGIN}${namesHubCopy.en.path}): ${namesHubCopy.en.description}`,
-    `- [${phrasesHubCopy.en.heading}](${SITE_ORIGIN}${phrasesHubCopy.en.path}): ${phrasesHubCopy.en.description}`,
     ...OCCASIONS.map((occasion) => `  - [${occasion.heading}](${SITE_ORIGIN}${cardOccasionPath("ar", occasion.slug)})`),
     "",
     "## Guides",
     ...guides,
     "",
     "## Optional",
-    `- [English directory](${SITE_ORIGIN}/en)`,
-    `- [Version française](${SITE_ORIGIN}/fr)`,
     `- [Sitemap](${SITE_ORIGIN}/sitemap.xml)`,
     `- [About](${SITE_ORIGIN}/about)`,
     "",
@@ -1971,15 +1981,13 @@ export function registerSeoHtmlRoute(app: Express): void {
     if (isInfrastructureOrAssetPath(pathname)) return next();
 
     try {
+      if (isTranslatedPath(pathname)) {
+        const target = await arabicPathFor(pathname);
+        const query = req.originalUrl.split("?")[1];
+        if (target) return res.redirect(301, encodeURI(decodeURI(target)) + (query ? `?${query}` : ""));
+      }
       const page = await resolvePage(pathname);
       if (page) return await renderPage(req, res, page);
-      // An Arabic page path under /en or /fr (e.g. /en/keyboard) goes to that
-      // page's English or French version, or to the language home page.
-      const localized = pathname.match(/^\/(en|fr)(\/.+)$/);
-      if (localized) {
-        const target = localeSwitchPath(localized[1] as "en" | "fr", localized[2]);
-        if (target !== pathname && (await resolvePage(target))) return res.redirect(301, target);
-      }
       return await renderPage(req, res, notFoundPage(pathname), 404);
     } catch (error) {
       const redirect = error as { status?: number; location?: string };
