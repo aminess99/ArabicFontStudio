@@ -19,7 +19,7 @@ import { getBlogInternalLinks } from "../client/src/lib/blogInternalLinks";
 import { getFontPreviewSlug } from "../client/src/lib/slugify";
 import { arabicCategoryMeta, categoryComparison, categoryContent, categoryDeepDive, categoryDescriptions, categoryUseCases } from "../client/src/lib/arabicCategoryContent";
 import { getLocalizedFontPageContent, withArabicFont } from "../client/src/lib/localizedFontDetails";
-import { copyFontsPage, textToImagePage, toolFaqSchema, zakhrafaPage, type ToolPageCopy } from "../client/src/lib/toolPages";
+import { arabicToolPages, textToImagePage, toolFaqSchema, type ToolPageCopy } from "../client/src/lib/toolPages";
 import {
   findIntlTool,
   generatorCopy,
@@ -969,7 +969,7 @@ function resolveToolPage(tool: ToolPageCopy): SeoPage {
   const faqs = tool.faqs
     .map((faq) => `<h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p>`)
     .join("");
-  const related = [zakhrafaPage, copyFontsPage, textToImagePage]
+  const related = arabicToolPages
     .filter((item) => item !== tool)
     .map((item) => `<li><a href="${escapeHtml(item.path)}">${escapeHtml(item.heading)}</a></li>`)
     .join("") + `<li><a href="${toolPaths.keyboard.ar}">${escapeHtml(keyboardCopy.ar.heading)}</a></li>`;
@@ -1099,7 +1099,7 @@ function resolveUtilityPage(locale: Locale, pagePath: string, fonts: Font[]): Se
   }
   const card = locale === "ar" ? parseCardPath(pagePath) : undefined;
   if (card) return resolveCardsPage("ar", card.slug);
-  const tool = [zakhrafaPage, copyFontsPage, textToImagePage].find((item) => item.path === pagePath);
+  const tool = arabicToolPages.find((item) => item.path === pagePath);
   // English and French versions of these tools live at their own paths.
   if (tool) return locale === "ar" ? resolveToolPage(tool) : null;
   // The list lives in the visitor's browser, so there is nothing to index.
@@ -1867,7 +1867,7 @@ async function renderDynamicSitemap(res: Response): Promise<void> {
     }
   }
 
-  for (const tool of [zakhrafaPage, copyFontsPage, textToImagePage]) {
+  for (const tool of arabicToolPages) {
     add(tool.path, sourceLastmod("client/src/lib/toolPages.ts"));
   }
   const intlLastmod = sourceLastmod("client/src/lib/intlTools.ts");
@@ -1926,7 +1926,7 @@ async function renderLlmsTxt(res: Response): Promise<void> {
     .filter(({ count }) => count > 0)
     .map(({ category, count }) => `- [${category.name} (${category.arabicCategory})](${SITE_ORIGIN}/fonts/${category.slug}): ${count} fonts. ${categoryDescriptions[category.arabicCategory] || ""}`);
   const guides = staticBlogPosts.map((post) => `- [${post.title}](${SITE_ORIGIN}/blog/${post.slug}): ${post.excerpt}`);
-  const tools = [zakhrafaPage, copyFontsPage, textToImagePage].map((tool) => `- [${tool.heading}](${SITE_ORIGIN}${tool.path}): ${tool.description}`);
+  const tools = arabicToolPages.map((tool) => `- [${tool.heading}](${SITE_ORIGIN}${tool.path}): ${tool.description}`);
   const body = [
     "# xfontat",
     "",

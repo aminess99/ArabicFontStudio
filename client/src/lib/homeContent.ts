@@ -2,8 +2,8 @@
 // server/seoHtml.ts so search engines and AI crawlers read the same title,
 // headings and text that visitors see.
 
-export const homeTitle = "تحميل خطوط عربية مجاناً للتصميم والنسخ | xfontat";
-export const homeDescription = "أكثر من 850 خطاً عربياً مجانياً للتحميل: ثلث وديواني ورقعة وكوفي ونسخ، وخطوط للتصميم والفوتوشوب وإن شوت. عاين نصك بكل خط قبل التحميل.";
+export const homeTitle = "تحميل خطوط عربية مجاناً للتصميم — Arabic Fonts | xfontat";
+export const homeDescription = "أكثر من 950 خطاً عربياً (Arabic Fonts) للتحميل المجاني: ثلث وديواني ورقعة وكوفي ونسخ، وخطوط للتصميم والفوتوشوب وإن شوت. عاين نصك بكل خط قبل التحميل.";
 export const homeHeading = "مكتبة خطوط عربية مجانية للتحميل الفوري";
 
 export type HomeStats = { total: number; categories: Array<{ category: string; count: number }> };
@@ -17,7 +17,7 @@ export function homeIntro(stats?: HomeStats): string {
     .filter((item) => item.count > 0)
     .map((item) => item.category)
     .join("، ");
-  return `xfontat مكتبة خطوط عربية مجانية للتحميل والمعاينة تضم ${stats.total} خطاً في ${stats.categories.length} تصنيفات: ${breakdown}. اكتب نصك لمعاينته بكل خط، واطّلع على الصيغة والترخيص في صفحة كل خط قبل تنزيله.`;
+  return `xfontat مكتبة خطوط عربية مجانية (Arabic Fonts) للتحميل والمعاينة تضم ${stats.total} خطاً في ${stats.categories.length} تصنيفات: ${breakdown}. اكتب نصك لمعاينته بكل خط، واطّلع على الصيغة والترخيص في صفحة كل خط قبل تنزيله.`;
 }
 
 export const homeAbout = {
@@ -72,6 +72,11 @@ export const homeCollections = {
     { name: "خطوط الوورد", slug: "khotot-word", desc: "للبحوث والتقارير" },
     { name: "خطوط كانفا", slug: "khotot-canva", desc: "لبرنامج Canva" },
     { name: "خطوط بيكسلاب", slug: "khotot-pixellab", desc: "لتطبيق PixelLab" },
+    { name: "خطوط العيد", slug: "khotot-eid", desc: "عيد مبارك" },
+    { name: "خط يد عربي", slug: "khotot-yad", desc: "خطوط بطابع يدوي" },
+    { name: "خطوط عريضة", slug: "khotot-areeda", desc: "للعناوين والإعلانات" },
+    { name: "خطوط بيكس آرت", slug: "khotot-picsart", desc: "لتطبيق Picsart" },
+    { name: "خطوط بوربوينت", slug: "khotot-powerpoint", desc: "للعروض التقديمية" },
     { name: "خطوط للشعارات", slug: "khotot-lil-shiaarat", desc: "كوفي وتصميم" },
     { name: "خطوط للتيك توك", slug: "khotot-lil-tiktok", desc: "رقعة وتصميم" },
     { name: "خطوط أطفال", slug: "khotot-atfal", desc: "مرحة ودائرية" },
@@ -95,6 +100,8 @@ export const homeTools = {
   heading: "أدوات مجانية",
   items: [
     { href: "/tahnia", title: "بطاقات تهنئة باسمك", text: "رمضان والعيد والزواج والمولود بخطوط عربية جميلة." },
+    { href: "/kitaba-ala-alsowar", title: "الكتابة على الصور", text: "ارفع صورتك واكتب عليها بأي خط عربي." },
+    { href: "/makhtotat-ramadan", title: "مخطوطات رمضان PNG", text: "عبارات رمضانية شفافة جاهزة للتصميم." },
     { href: "/arabic-text-to-image", title: "اكتب اسمك بالخط العربي", text: "اختر خطاً من المكتبة وحمّل النص صورة PNG." },
     { href: "/zakhrafa", title: "زخرفة الأسماء", text: "أشكال مزخرفة جاهزة للنسخ في الألعاب ووسائل التواصل." },
     { href: "/khotot-lil-naskh", title: "خطوط عربية للنسخ", text: "انسخ النص والصقه في واتساب وانستقرام." },

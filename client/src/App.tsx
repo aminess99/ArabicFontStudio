@@ -26,6 +26,8 @@ const Zakhrafa = lazy(() => import("@/pages/Zakhrafa"));
 // Its own component, so the text box starts afresh when moving between the two.
 const CopyFonts = lazy(() => import("@/pages/Zakhrafa").then((m) => ({ default: m.CopyFonts })));
 const ArabicTextToImage = lazy(() => import("@/pages/ArabicTextToImage"));
+const PhotoText = lazy(() => import("@/pages/PhotoText"));
+const RamadanPhrases = lazy(() => import("@/pages/RamadanPhrases"));
 const GreetingCards = lazy(() => import("@/pages/GreetingCards"));
 const ArabicKeyboard = lazy(() => import("@/pages/ArabicKeyboard"));
 const TattooFonts = lazy(() => import("@/pages/TattooFonts"));
@@ -83,6 +85,8 @@ function Router() {
         <Route path="/zakhrafa" component={Zakhrafa} />
         <Route path="/khotot-lil-naskh" component={CopyFonts} />
         <Route path="/arabic-text-to-image" component={ArabicTextToImage} />
+        <Route path="/kitaba-ala-alsowar" component={PhotoText} />
+        <Route path="/makhtotat-ramadan" component={RamadanPhrases} />
         <Route path="/favorites" component={Favorites} />
         <Route path="/tahnia" component={GreetingCards} />
         <Route path="/tahnia/:slug" component={GreetingCards} />

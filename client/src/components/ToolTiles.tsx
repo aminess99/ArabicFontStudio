@@ -1,7 +1,7 @@
 import { Link } from "wouter";
-import { Gift, ImageDown, Keyboard, PenTool, Quote, Sparkles, UserRound, type LucideIcon } from "lucide-react";
+import { Gift, ImageDown, ImagePlus, Keyboard, PenTool, Quote, Sparkles, UserRound, type LucideIcon } from "lucide-react";
 
-export type ToolIcon = "keyboard" | "names" | "generator" | "tattoo" | "phrases" | "cards" | "zakhrafa";
+export type ToolIcon = "keyboard" | "names" | "generator" | "tattoo" | "phrases" | "cards" | "zakhrafa" | "photo";
 
 const ICONS: Record<ToolIcon, LucideIcon> = {
   keyboard: Keyboard,
@@ -11,6 +11,7 @@ const ICONS: Record<ToolIcon, LucideIcon> = {
   phrases: Quote,
   cards: Gift,
   zakhrafa: Sparkles,
+  photo: ImagePlus,
 };
 
 export type ToolTile = { href: string; icon: ToolIcon; title: string; text: string };

@@ -21,6 +21,11 @@ export function Footer() {
     { name: "خطوط الوورد", path: "/collection/khotot-word" },
     { name: "خطوط كانفا", path: "/collection/khotot-canva" },
     { name: "خطوط بيكسلاب", path: "/collection/khotot-pixellab" },
+    { name: "خطوط العيد", path: "/collection/khotot-eid" },
+    { name: "خط يد عربي", path: "/collection/khotot-yad" },
+    { name: "خطوط عريضة", path: "/collection/khotot-areeda" },
+    { name: "خطوط بيكس آرت", path: "/collection/khotot-picsart" },
+    { name: "خطوط بوربوينت", path: "/collection/khotot-powerpoint" },
     { name: "خطوط للشعارات", path: "/collection/khotot-lil-shiaarat" },
     { name: "خطوط للتيك توك", path: "/collection/khotot-lil-tiktok" },
     { name: "خطوط مزخرفة", path: "/collection/khotot-muzakhrafa" },
@@ -72,6 +77,16 @@ export function Footer() {
               <li>
                 <Link href="/keyboard" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-keyboard">
                   كيبورد عربي
+                </Link>
+              </li>
+              <li>
+                <Link href="/kitaba-ala-alsowar" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-photo">
+                  الكتابة على الصور
+                </Link>
+              </li>
+              <li>
+                <Link href="/makhtotat-ramadan" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-ramadan-png">
+                  مخطوطات رمضان PNG
                 </Link>
               </li>
               <li>

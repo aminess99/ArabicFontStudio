@@ -46,6 +46,7 @@ const KNOWN_CATEGORIES = ["ثلث", "ديواني", "رقعة", "كوفي", "ن�
 
 const TOOL_CARDS: ToolTile[] = [
   { href: "/arabic-text-to-image", icon: "generator", title: "اكتب اسمك بالخط العربي", text: "اختر خطاً من المكتبة وحمّل النص صورة PNG." },
+  { href: "/kitaba-ala-alsowar", icon: "photo", title: "الكتابة على الصور", text: "ارفع صورتك واكتب عليها بأي خط عربي." },
   { href: "/tahnia", icon: "cards", title: "بطاقات تهنئة باسمك", text: "رمضان والعيد والزواج والمولود بخطوط عربية جميلة." },
   { href: "/zakhrafa", icon: "zakhrafa", title: "زخرفة الأسماء", text: "أشكال مزخرفة جاهزة للنسخ في الألعاب ووسائل التواصل." },
   { href: "/keyboard", icon: "keyboard", title: "كيبورد عربي اونلاين", text: "اكتب بالعربي من أي جهاز مع التشكيل، ثم انسخ النص." },

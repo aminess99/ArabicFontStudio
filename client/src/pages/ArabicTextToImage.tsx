@@ -12,7 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { textToImagePage, toolFaqSchema, zakhrafaPage } from "@/lib/toolPages";
+import { photoTextPage, textToImagePage, toolFaqSchema, zakhrafaPage } from "@/lib/toolPages";
+import { loadFontFace, saveCanvas } from "@/lib/toolFonts";
 import { missesAllah } from "@/lib/fontNotes";
 import { findIntlTool, generatorCopy, ruqaaCopy, toolAlternates, toolPaths, type IntlLocale } from "@/lib/intlTools";
 import { findArabicName, namePath } from "@/lib/arabicNames";
@@ -49,20 +50,6 @@ const UI: Record<IntlLocale, {
   },
 };
 const PADDING = 48;
-const loadedFaces = new Map<string, Promise<string>>();
-
-// Registers the font file under a family name private to this tool.
-function loadFontFace(font: Font): Promise<string> {
-  const family = `xf-tool-${font.id}`;
-  if (!loadedFaces.has(family)) {
-    const url = font.fileUrl.split("/").map((part) => encodeURIComponent(part)).join("/");
-    loadedFaces.set(family, new FontFace(family, `url("${url}")`).load().then((face) => {
-      document.fonts.add(face);
-      return family;
-    }));
-  }
-  return loadedFaces.get(family)!;
-}
 
 function drawText(canvas: HTMLCanvasElement, text: string, family: string, size: number, color: string, background: string | null) {
   const ctx = canvas.getContext("2d")!;
@@ -170,14 +157,7 @@ export default function ArabicTextToImage() {
   const download = () => {
     const canvas = canvasRef.current;
     if (!canvas || !selectedFont) return;
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `xfontat-${getCanonicalFontSlug(selectedFont)}.png`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    }, "image/png");
+    saveCanvas(canvas, `xfontat-${getCanonicalFontSlug(selectedFont)}.png`);
   };
 
   const schema = useMemo(() => ({
@@ -355,6 +335,8 @@ export default function ArabicTextToImage() {
               <Link href={zakhrafaPage.path} className="text-primary underline underline-offset-4">جرّب أداة زخرفة الأسماء</Link>.
               {" "}أو اكتب بالعربية من أي جهاز عبر{" "}
               <Link href={toolPaths.keyboard.ar!} className="text-primary underline underline-offset-4">الكيبورد العربي</Link>.
+              {" "}تريد الكتابة فوق صورة من جهازك؟ جرّب{" "}
+              <Link href={photoTextPage.path} className="text-primary underline underline-offset-4">أداة الكتابة على الصور</Link>.
             </p>
           </div>
 
