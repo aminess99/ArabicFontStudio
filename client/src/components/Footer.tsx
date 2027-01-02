@@ -95,6 +95,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/alternative/thmanyah" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-thmanyah">
+                  خط ثمانية
+                </Link>
+              </li>
+              <li>
                 <Link href="/captions" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-footer-captions">
                   كابشن للصور
                 </Link>

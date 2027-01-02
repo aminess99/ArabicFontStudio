@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "wouter";
-import { Download } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
@@ -96,6 +96,22 @@ export default function FontAlternativePage() {
       <p className="mb-6 leading-loose text-muted-foreground">{head.intro}</p>
       {original ? (
         <>
+          {locale === "ar" && original.guide && (
+            <div className="mb-10">
+              <a href={original.guide.officialUrl} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground hover:opacity-90" data-testid="link-official-font">
+                <ExternalLink className="h-5 w-5" aria-hidden="true" />{original.guide.officialLabel}
+              </a>
+              <p className="mt-3 text-sm text-muted-foreground">{original.guide.disclaimer}</p>
+              <img src={original.guide.image.src} alt={original.guide.image.alt} width={original.guide.image.width} height={original.guide.image.height} className="mt-6 h-auto w-full rounded-lg border" />
+              {original.guide.sections.map((section) => (
+                <section key={section.heading} className="mt-8">
+                  <h2 className="mb-3 text-2xl font-semibold">{section.heading}</h2>
+                  {section.body && <p className="leading-loose text-muted-foreground">{section.body}</p>}
+                  {section.steps && <ol className="list-decimal space-y-2 ps-6 leading-loose text-muted-foreground">{section.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
+                </section>
+              ))}
+            </div>
+          )}
           <label htmlFor="alt-text" className="mb-2 block text-sm font-medium">{ui.sample}</label>
           <Input id="alt-text" value={text} onChange={(event) => setText(event.target.value)} placeholder={ui.defaultText} dir="auto" maxLength={80} className="mb-6 max-w-xl text-lg" />
           <section aria-labelledby="alt-picks">

@@ -1496,6 +1496,11 @@ function resolveAlternative(locale: Locale, slug: string, fonts: Font[]): SeoPag
     heading: copy.heading,
     bodyHtml: [
       `<p>${escapeHtml(copy.intro)}</p>`,
+      ...(locale === "ar" && original.guide ? [
+        `<p><a href="${escapeHtml(original.guide.officialUrl)}" rel="noopener">${escapeHtml(original.guide.officialLabel)}</a></p><p>${escapeHtml(original.guide.disclaimer)}</p>`,
+        `<img src="${escapeHtml(original.guide.image.src)}" alt="${escapeHtml(original.guide.image.alt)}" width="${original.guide.image.width}" height="${original.guide.image.height}">`,
+        ...original.guide.sections.map((section) => `<section><h2>${escapeHtml(section.heading)}</h2>${section.body ? `<p>${escapeHtml(section.body)}</p>` : ""}${section.steps ? `<ol>${section.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>` : ""}</section>`),
+      ] : []),
       `<section><h2>${escapeHtml(t("الخطوط البديلة", "Alternative fonts", "Polices alternatives"))}</h2><ul>${picks}</ul></section>`,
       faqHtml(t("أسئلة شائعة", "Frequently asked questions", "Questions fréquentes"), copy.faqs),
       `<section><h2>${escapeHtml(t("بدائل لخطوط أخرى", "Alternatives to other fonts", "Alternatives à d'autres polices"))}</h2><ul>${others.map((item) => `<li><a href="${escapeHtml(alternativePath(locale, item.slug))}">${escapeHtml(locale === "ar" ? item.nameAr : item.name)}</a></li>`).join("")}</ul><p><a href="${escapeHtml(alternativesHubPath(locale))}">${escapeHtml(t("كل البدائل", "All alternatives", "Toutes les alternatives"))}</a></p></section>`,

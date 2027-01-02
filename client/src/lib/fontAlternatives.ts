@@ -76,6 +76,23 @@ export type FontAlternative = {
   owner: Text;
   look: Text;
   alts: string[];
+  // Free-to-use fonts whose licence forbids hosting the files elsewhere. The
+  // page sends people to the official download and never serves the font: the
+  // specimen is a picture.
+  guide?: FontGuide;
+};
+
+export type FontGuide = {
+  title: string;
+  heading: string;
+  description: string;
+  intro: string;
+  officialUrl: string;
+  officialLabel: string;
+  disclaimer: string;
+  image: { src: string; alt: string; width: number; height: number };
+  sections: Array<{ heading: string; steps?: string[]; body?: string }>;
+  faqs: Array<{ question: string; answer: string }>;
 };
 
 const SYSTEM_SANS_ALTS = ["noto", "ibmplex", "almarai", "readex"];
@@ -83,6 +100,38 @@ const NASKH_ALTS = ["amiri", "scheherazade", "notonaskh", "markazi"];
 const GEOMETRIC_ALTS = ["tajawal", "cairo", "almarai", "mada"];
 
 export const FONT_ALTERNATIVES: FontAlternative[] = [
+  { slug: "thmanyah", name: "Thmanyah Sans", nameAr: "خط ثمانية",
+    owner: { ar: "شركة ثمانية", en: "Thmanyah", fr: "Thmanyah" },
+    look: { ar: "سانس عربي حديث بخمسة أوزان، مجاني للاستخدام ويُحمَّل من موقع ثمانية الرسمي فقط.", en: "A modern Arabic sans in five weights, free to use and downloadable only from Thmanyah's official site.", fr: "Une sans arabe moderne en cinq graisses, gratuite et téléchargeable uniquement sur le site officiel de Thmanyah." },
+    alts: ["ibmplex", "noto", "almarai", "tajawal"],
+    guide: {
+      title: "تحميل خط ثمانية من الموقع الرسمي + بدائل مجانية | xfontat",
+      heading: "خط ثمانية (Thmanyah): التحميل الرسمي والبدائل المجانية",
+      description: "حمّل خط ثمانية مجاناً من موقعه الرسمي، مع شرح التثبيت على الكمبيوتر وكانفا وشروط الترخيص، وبدائل عربية مجانية قريبة منه بصيغة TTF.",
+      intro: "خط ثمانية سانس خط عربي حديث من شركة ثمانية، بخمسة أوزان من الخفيف إلى الأسود. هو مجاني للاستخدام الشخصي والتجاري، لكن ترخيصه يمنع رفع ملفاته على مواقع أخرى. لذلك تجد هنا رابط التحميل الرسمي، وتحته خطوطاً مفتوحة الترخيص قريبة منه يمكنك تحميلها من xfontat مباشرة.",
+      officialUrl: "https://font.thmanyah.com",
+      officialLabel: "تحميل خط ثمانية من الموقع الرسمي",
+      disclaimer: "موقع xfontat غير تابع لشركة ثمانية، ولا يستضيف ملفات الخط.",
+      image: { src: "/specimens/thmanyah-sans.webp", alt: "معاينة خط ثمانية سانس بأوزانه الخمسة: خفيف وعادي ومتوسط وعريض وأسود", width: 1200, height: 675 },
+      sections: [
+        { heading: "طريقة تحميل خط ثمانية وتثبيته", steps: [
+          "افتح موقع الخط الرسمي font.thmanyah.com واضغط زر تحميل الخط.",
+          "اكتب بريدك الإلكتروني، وستصلك رسالة فيها ملفات الخط. إذا لم تجدها فابحث في البريد غير المرغوب.",
+          "فك ضغط الملف، ثم افتح كل وزن واضغط «تثبيت».",
+          "أغلق برنامج التصميم أو الوورد وافتحه من جديد، ثم ابحث عن الخط باسم thmanyah.",
+        ] },
+        { heading: "ماذا يسمح ترخيص خط ثمانية؟", body: "يسمح باستخدامه مجاناً في المشاريع الشخصية والتجارية، مثل الشعارات والهويات والمطبوعات والمواقع والتطبيقات. ويمنع بيع ملفات الخط أو إعادة توزيعها أو تعديلها. هذا ملخص، والمرجع هو نص الترخيص المرفق مع الخط." },
+        { heading: "متى تختار بديلاً مفتوحاً؟", body: "إذا كنت تحتاج إلى ملف TTF، أو إلى خط يمكنك إرساله مع ملفات المشروع أو تضمينه في قالب تنشره، فالخطوط أدناه أنسب لأن ترخيصها يسمح بإعادة التوزيع." },
+      ],
+      faqs: [
+        { question: "هل خط ثمانية مجاني؟", answer: "نعم، هو مجاني للاستخدام الشخصي والتجاري وفق ترخيص ثمانية، ويُحمَّل من الموقع الرسمي فقط." },
+        { question: "هل يوجد خط ثمانية بصيغة TTF؟", answer: "تذكر صفحة المساعدة في ثمانية أن الخط متوفر بصيغة OTF ولا توجد نسخة TTF. تعمل OTF في الوورد وبرامج أدوبي وأغلب برامج التصميم." },
+        { question: "كيف أستخدم خط ثمانية في كانفا؟", answer: "حمّل الخط من الموقع الرسمي، ثم ارفعه إلى حسابك من خانة الخطوط. رفع الخطوط في كانفا متاح في الحسابات المدفوعة." },
+        { question: "هل يعمل خط ثمانية على الآيفون؟", answer: "تذكر ثمانية أن الخط مخصص لأجهزة ويندوز وماك، ولا تدعم رسمياً الآيفون والأندرويد. إذا كنت تصمم من الهاتف فجرّب أحد البدائل في هذه الصفحة." },
+        { question: "ما أقرب خط مجاني إلى خط ثمانية؟", answer: "من اختياراتنا، آي بي إم بلكس سانس عربي أقربها إلى طابعه العام، ثم نوتو سانس عربي. التشابه تقريبي، فقارنها على نصك." },
+        { question: "لماذا لا أجد ملف خط ثمانية في xfontat؟", answer: "لأن ترخيصه يمنع استضافة الملفات خارج موقع ثمانية. نحترم ذلك ونوجهك إلى المصدر الرسمي." },
+      ],
+    } },
   { slug: "sf-arabic", name: "SF Arabic", nameAr: "خط الآيفون",
     owner: { ar: "آبل", en: "Apple", fr: "Apple" },
     look: { ar: "سانس حديث نظيف هو خط واجهات الآيفون والآيباد والماك. ترخيصه من آبل مخصص لتطوير التطبيقات على منصاتها.", en: "A clean modern sans, the interface font of iPhone, iPad and Mac. Apple's licence limits it to developing apps for its platforms.", fr: "Une sans moderne et épurée, la police d'interface de l'iPhone, de l'iPad et du Mac. La licence d'Apple la limite au développement d'apps pour ses plateformes." },
@@ -206,6 +255,10 @@ export function alternativeCopy(original: FontAlternative, locale: Locale, count
       ],
     };
   }
+  if (original.guide) {
+    const { title, heading, description, intro, faqs } = original.guide;
+    return { title, heading, description, intro, faqs };
+  }
   return {
     title: `بديل ${original.nameAr} (${original.name}) المجاني — ${count} خطوط عربية مشابهة | xfontat`,
     heading: `بديل ${original.nameAr} (${original.name}) المجاني`,
@@ -239,7 +292,7 @@ export function alternativesHubCopy(locale: Locale) {
   return {
     title: "بدائل مجانية للخطوط العربية المدفوعة وخطوط النظام | xfontat",
     heading: "بدائل مجانية للخطوط العربية المدفوعة وخطوط النظام",
-    description: "خط الآيفون SF Arabic وتاهوما ودين نكست وهلفتيكا وجيزة برو وغيرها: لكل خط بديل عربي مجاني قريب منه بترخيص حر.",
+    description: "خط ثمانية وخط الآيفون SF Arabic وتاهوما ودين نكست وهلفتيكا وجيزة برو وغيرها: لكل خط بديل عربي مجاني قريب منه بترخيص حر.",
     intro: "خطوط النظام والخطوط التجارية لا تُحمَّل مجاناً. اختر الخط الذي تبحث عنه وسنقترح لك خطوطاً عربية مجانية قريبة منه في الأسلوب بترخيص حر، مع معاينة لنصك.",
   };
 }
